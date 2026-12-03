@@ -5,6 +5,27 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.91.1] — 2026-12-03
+
+### Fixed
+- The side panels (Projects list, Projects calendar and task panel, To Do right column, Notes side panel) no longer jump up a little when you scroll to the bottom of the page. They were sized to reach 12px from the bottom of the window, but the page keeps 32px free at the bottom, so a full-height panel didn't fit and got pushed up. They now stop 32px from the bottom.
+
+---
+
+## [0.91.0] — 2026-12-03
+
+### Added
+- A "Planned day" panel on the Timesheet, next to Log Time. It shows the selected day's work blocks and meetings in time order, with project, activity and goal or linked task. Tasks completed that day are listed below. Each line has "+ Notes" to add it to the notes box, and "Add all to notes" adds every line. Lines already in the notes show as Added. "Open plan" opens Plan Day for that date. The panel is hidden when the day has nothing planned or completed.
+
+### Changed
+- Projects tab: the project list on the left, the project header and the right panel now stay in place, and only the project content scrolls. A long project list scrolls inside its own panel.
+- Timesheet: the Active Projects card is gone. Projects are added and edited in the Projects tab. The group filter moved into the Log Time header, where it still decides which projects show.
+
+### Fixed
+- In browsers without the file sync feature, the app stopped part-way through starting up, leaving the group filters empty among other things. Startup now waits for the whole page script to load first.
+
+---
+
 ## [0.90.1] — 2026-11-27
 
 ### Changed

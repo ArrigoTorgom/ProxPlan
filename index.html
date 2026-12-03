@@ -636,7 +636,7 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .proj-nav-item.active{background:var(--primary-light);border-left-color:var(--primary);font-weight:600;}
 .proj-nav-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
 .proj-nav-meta{font-size:10px;color:var(--muted);margin-left:auto;flex-shrink:0;}
-.proj-main{display:flex;flex-direction:column;gap:12px;}.proj-main-col{min-width:0;overflow:hidden;}.proj-main-toolbar{display:none;margin-bottom:10px;}.proj-main-toolbar.visible{display:block;}.proj-main-toolbar button{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--text);cursor:pointer;}.projects-wrap.proj-sidebar-collapsed{grid-template-columns:1fr;}.projects-wrap.proj-sidebar-collapsed .proj-sidebar{display:none;}.proj-sidebar-backdrop{display:none;}
+.proj-main{display:flex;flex-direction:column;gap:12px;}.proj-main-col{min-width:0;overflow-x:clip;overflow-y:visible;}.proj-main-toolbar{display:none;margin-bottom:10px;}.proj-main-toolbar.visible{display:block;}.proj-main-toolbar button{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--text);cursor:pointer;}.projects-wrap.proj-sidebar-collapsed{grid-template-columns:1fr;}.projects-wrap.proj-sidebar-collapsed .proj-sidebar{display:none;}.proj-sidebar-backdrop{display:none;}
 .proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow:hidden;min-width:0;}
 .proj-card-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}.proj-card-toggle{background:none;border:none;cursor:pointer;color:var(--muted);font-size:10px;padding:2px 6px 2px 0;line-height:1;flex-shrink:0;}.proj-card.collapsed .proj-card-body{display:none;}.proj-card.collapsed .proj-links-hdr .btn{display:none;}
 .proj-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px;}
@@ -857,6 +857,24 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .no-projects{text-align:center;color:var(--muted);font-size:14px;padding:20px 0;}
 }
 .day-col.leave-day .day-events{background:rgba(34,197,94,.08);}
+.tsd-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.tsd-date{font-size:12px;font-weight:600;color:var(--text);}
+.tsd-acts{margin-left:auto;display:flex;gap:6px;}
+.tsd-sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:10px 0 2px;}
+.tsd-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--border);font-size:12px;}
+.tsd-tm{flex:0 0 108px;color:var(--muted);white-space:nowrap;padding-top:1px;}
+.tsd-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.tsd-nm{font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.tsd-nm i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;}
+.tsd-sb{color:var(--muted);}
+.tsd-tag{font-size:10px;font-weight:600;color:#7c3aed;background:rgba(124,58,237,.1);border-radius:8px;padding:0 6px;}
+.tsd-tag:empty{display:none;}
+.tsd-add{flex:0 0 auto;background:none;border:1px solid var(--border);border-radius:6px;font:inherit;font-size:11px;color:var(--muted);padding:2px 8px;cursor:pointer;white-space:nowrap;}
+.tsd-add:hover{color:var(--primary);border-color:var(--primary);}
+.tsd-add.on{color:#15803d;border-color:transparent;background:rgba(21,128,61,.1);}
+body.app-dark .tsd-add.on{color:#4ade80;background:rgba(34,197,94,.15);}
+body.app-dark .tsd-tag{color:#c4b5fd;background:rgba(167,139,250,.18);}
+@media(prefers-color-scheme:dark){body:not(.app-light) .tsd-add.on{color:#4ade80;background:rgba(34,197,94,.15);}body:not(.app-light) .tsd-tag{color:#c4b5fd;background:rgba(167,139,250,.18);}}
 .lv-chip{margin-left:auto;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;cursor:pointer;white-space:nowrap;}
 .lv-chip:hover{opacity:.85;}
 .lv-chip.neg{background:#fef2f2;border-color:#fecaca;color:#b91c1c;}
@@ -1085,7 +1103,7 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .task-row[draggable=true]{cursor:default;}
 .sort-bar{flex-wrap:wrap;}#taskSortBar{margin-top:12px;}
 .tasks-col-left{min-width:0;}
-.tasks-col-right{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 84px);overflow-y:auto;}
+.tasks-col-right{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;}
 .task-row.tk-c{cursor:pointer;}
 .task-row.tk-sel{background:var(--primary-light)!important;}
 .tk-ico{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--muted);}
@@ -1185,7 +1203,9 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .project-group.tk-cal{box-shadow:0 1px 2px rgba(0,0,0,.04);}.tk-cal-body{padding:12px 14px 14px;}.tk-mo+.tk-mo{margin-top:10px;}
 @media(max-width:920px){.tk-cal-body>*{max-width:540px;margin-left:auto;margin-right:auto;}.tk-mos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}.tk-mo+.tk-mo{margin-top:0;}}
 @media(max-width:480px){.tk-mos{gap:10px;}.tk-mos .tk-mt{font-size:11px;}.tk-mos .tk-d{font-size:10px;border-radius:4px;}.tk-mos .tk-mg b{font-size:8px;}.tk-cal-body{padding:10px 10px 12px;}}
-.proj-side{min-width:0;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 84px);overflow-y:auto;}
+@media(min-width:701px){#projSidebar{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;}}
+#projDetail>.proj-card:first-child{position:sticky;top:72px;z-index:6;box-shadow:0 -11px 0 1px var(--bg);}
+.proj-side{min-width:0;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;}
 .projects-wrap.proj-has-side{grid-template-columns:220px minmax(0,1fr) 320px;}
 .projects-wrap.proj-has-side.proj-sidebar-collapsed{grid-template-columns:minmax(0,1fr) 320px;}
 @media(max-width:1180px){.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed){grid-template-columns:minmax(0,1fr) 320px;}.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed) #projSidebar{display:none;}}
@@ -1196,7 +1216,7 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .nt-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;}
 .nt-wrap.has-side{grid-template-columns:minmax(0,1fr) 340px;}
 .nt-main{min-width:0;}
-.nt-side{min-width:0;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 84px);overflow-y:auto;}
+.nt-side{min-width:0;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;}
 .nt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;}
 .nt-bar input[type=search]{flex:1;min-width:140px;max-width:280px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;background:var(--card);color:var(--text);font-family:inherit;outline:none;}
 .nt-bar input[type=search]:focus{border-color:var(--primary);}
@@ -1823,16 +1843,8 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 <div class="tab-panel" id="panelTracker">
 <div class="tracker-wrap">
   <div class="tracker-col">
-  <div class="card">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div class="card-title" style="margin-bottom:0">Active Projects</div><select id="groupFilterTimesheet" class="sm-select" style="margin-left:auto" onchange="handleGroupFilterChange(this)"></select></div>
-    <div class="project-list" id="projectList"></div>
-    <div class="add-row">
-      <input type="text" id="newProjectInput" placeholder="Add project / tender name…" maxlength="60">
-      <button class="btn secondary-btn" onclick="addProject()">Add</button>
-    </div>
-  </div>
   <div class="card" id="tourLogTimeCard">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div class="card-title" style="margin-bottom:0">Log Time</div><span class="lv-chip unset" id="leaveChip" onclick="goToLeaveSettings()" title="Open leave settings"></span></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div class="card-title" style="margin-bottom:0">Log Time</div><div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="lv-chip unset" id="leaveChip" onclick="goToLeaveSettings()" title="Open leave settings"></span><select id="groupFilterTimesheet" class="sm-select" title="Show projects from this group" onchange="handleGroupFilterChange(this)"></select></div></div>
     <div class="date-mode-row">
       <input type="date" id="entryDate">
       <div class="mode-toggle">
@@ -1861,6 +1873,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
   </div>
   </div>
   <div class="tracker-col">
+  <div class="card" id="tsDayCard" style="display:none"></div>
   <div class="card">
     <div class="sum-hdr"><div class="card-title" style="margin-bottom:0">Hours by Project</div><div class="chart-view-wrap"><span class="chart-view-label">View by:</span><select id="chartViewSel" class="chart-view-sel" onchange="setChartView(this.value)"><option value="project">Project</option><option value="activity">Activity</option></select><div class="chart-type-toggle"><button id="cttBar" onclick="setChartType('bar')" class="btn secondary-btn sm act-toggle-btn">Bar</button><button id="cttPie" onclick="setChartType('pie')" class="btn secondary-btn sm act-toggle-btn">Pie</button></div></div></div>
     <div class="sum-period">
@@ -2093,7 +2106,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.90.1</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.91.1</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2101,7 +2114,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.90.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.91.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4676,7 +4689,54 @@ function dpDelete(){
 }
 
 // -- Import planned hours into Log Time --
+function tsdAddLine(txt){
+  var n=document.getElementById('entryNotes');if(!n||!txt)return;
+  var cur=n.value;
+  if(cur.split('\n').some(function(l){return l.trim()===txt;}))return;
+  n.value=cur.replace(/\s+$/,'')+(cur.trim()?'\n':'')+txt;
+}
+function tsdMark(){
+  var n=document.getElementById('entryNotes'),lines=n?n.value.split('\n').map(function(l){return l.trim();}):[];
+  document.querySelectorAll('#tsDayCard .tsd-add').forEach(function(b){var on=lines.indexOf(b.dataset.txt)>=0;b.classList.toggle('on',on);b.innerHTML=on?'&#10003; Added':'+ Notes';});
+  var all=document.getElementById('tsdAll');if(all){var left=[].some.call(document.querySelectorAll('#tsDayCard .tsd-add'),function(b){return!b.classList.contains('on');});all.disabled=!left;}
+}
+function tsdAdd(btn){tsdAddLine(btn.dataset.txt);saveDraft();tsdMark();}
+function tsdAddAll(){document.querySelectorAll('#tsDayCard .tsd-add').forEach(function(b){tsdAddLine(b.dataset.txt);});saveDraft();tsdMark();}
+function renderTsDay(ds){
+  var el=document.getElementById('tsDayCard');if(!el)return;
+  if(!ds){el.style.display='none';el.innerHTML='';return;}
+  function row(tm,name,col,tag,sub,txt){
+    return'<div class="tsd-row"><span class="tsd-tm">'+tm+'</span><div class="tsd-bd"><span class="tsd-nm">'+(col?'<i style="background:'+col+'"></i>':'')+'<span>'+escH(name)+'</span>'+(tag?'<span class="tsd-tag">'+tag+'</span>':'')+'</span>'+(sub?'<span class="tsd-sb">'+sub+'</span>':'')+'</div><button class="tsd-add" data-txt="'+escH(txt)+'" onclick="tsdAdd(this)" title="Add this line to the notes">+ Notes</button></div>';
+  }
+  var bl=getBlocksForDate(ds),byId={},plan=[];
+  bl.forEach(function(b){byId[b.id]=b;});
+  dpItemsForDate(ds,bl).forEach(function(it){
+    var tm=dpFmtTime(it.start)+' - '+dpFmtTime(it.end);
+    if(it.kind==='block'){
+      var b=byId[it.id];if(!b||b.away)return;
+      var note=dpBlockNote(b),sub=[b.activity?escH(b.activity):'',note?escH(note):''].filter(Boolean).join(' &middot; ');
+      plan.push(row(tm,b.proj||'No project',b.proj?projColorForName(b.proj):'','',sub,(b.proj||'Work')+(note?' - '+note:'')));
+    }else if(it.kind==='meeting'){
+      plan.push(row(tm,it.title,'','Meeting',it.sub?escH(it.sub):'',it.title+(it.sub?' ('+it.sub+')':'')));
+    }
+  });
+  var done=featOn('todo')?getTasks().filter(function(t){return t.done&&t.doneAt&&localIsoDate(new Date(t.doneAt))===ds;}).sort(function(a,c){return a.doneAt-c.doneAt;}):[];
+  var dn=done.map(function(t){
+    var d=new Date(t.doneAt),gp=t.project&&t.project!=='General';
+    return row(dpFmtTime(d.getHours()*60+d.getMinutes()),t.title,gp?projColorForName(t.project):'','',gp?escH(t.project):'','Completed: '+t.title+(gp?' ('+t.project+')':''));
+  });
+  if(!plan.length&&!dn.length){el.style.display='none';el.innerHTML='';return;}
+  var lbl=new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  el.innerHTML='<div class="tsd-hdr"><div class="card-title" style="margin-bottom:0">Planned day</div><span class="tsd-date">'+escH(lbl)+'</span><div class="tsd-acts">'
+    +(featOn('planday')?'<button class="btn secondary-btn sm" onclick="openDayPlan(\''+ds+'\')" title="Open Plan Day for this date">Open plan</button>':'')
+    +'<button class="btn primary-btn sm" id="tsdAll" onclick="tsdAddAll()" title="Add every line below to the notes">Add all to notes</button></div></div>'
+    +(plan.length?'<div class="tsd-sec">Plan</div>'+plan.join(''):'')
+    +(dn.length?'<div class="tsd-sec">Completed tasks</div>'+dn.join(''):'');
+  el.style.display='';
+  setTimeout(tsdMark,0);
+}
 function renderImportRow(date){
+  renderTsDay(date);
   var el=document.getElementById('importPlannedRow');
   if(!el)return;
   if(!featOn('planday')&&!featOn('meetings')){el.innerHTML='';return;}
@@ -4892,7 +4952,7 @@ function closeProjectEdit(){document.getElementById('projectEditModal').style.di
 function saveProjectEdit(){var origName=document.getElementById('peOrigName').value;var newName=document.getElementById('peName').value.trim();var code=document.getElementById('peCode').value.trim();var activity=document.getElementById('peActivity').value.trim();var groupId=document.getElementById('peGroup').value||undefined;var color=document.getElementById('peColor').value||undefined;if(!newName)return;var p=getProjects();if(!origName){if(getAllProjects().find(function(x){return x.name===newName;})){alert('A project with this name already exists.');return;}p.push({name:newName,code:code,activityType:activity,groupId:groupId,color:color,added:Date.now()});saveProjects(p);closeProjectEdit();_selectedProject=newName;tsDraftNow();renderProjects();tsRefreshGrid();renderSummary();if(currentTab==='tasks'){populateTaskProjectSelect();renderTasksPanel();}renderProjectsTab();renderGroupFilters();return;}var idx=p.findIndex(function(x){return x.name===origName;});if(idx<0)return;p[idx]=Object.assign({},p[idx],{name:newName,code:code,activityType:activity,groupId:groupId,color:color});saveProjects(p);if(origName!==newName){var logs=getLogs();logs.forEach(function(l){if(l.allocs&&l.allocs[origName]!==undefined){l.allocs[newName]=l.allocs[origName];delete l.allocs[origName];}});saveLogs(logs);var tasks=getTasks();var changed=false;tasks.forEach(function(t){if(t.project===origName){t.project=newName;changed=true;}});if(changed)saveTasks(tasks);ntRenameProject(origName,newName);genProjRename(origName,newName);}if(origName!==newName&&_selectedProject===origName)_selectedProject=newName;closeProjectEdit();tsDraftNow();if(origName!==newName)tsDraftRename(origName,newName);renderProjects();tsRefreshGrid();renderSummary();renderHistory();if(currentTab==='tasks'){populateTaskProjectSelect();renderTasksPanel();}if(currentTab==='projects'){renderProjectsTab();}}
 function renderColorSwatches(selected){var el=document.getElementById('peColorSwatches');if(!el)return;var html='<div class="palette-swatch'+(!selected?' active':'')+'" style="background:repeating-linear-gradient(45deg,#ccc,#ccc 3px,#fff 3px,#fff 6px)" title="Auto" onclick="selectPeColor(\'\')"></div>';html+=UNIQUE_COLORS.map(function(c){return'<div class="palette-swatch'+(selected===c?' active':'')+'" style="background:'+c+'" title="'+c+'" onclick="selectPeColor(\''+c+'\')"></div>';}).join('');el.innerHTML=html;}
 function selectPeColor(c){document.getElementById('peColor').value=c;renderColorSwatches(c);}
-function renderProjects(){var p=getVisibleProjects();var el=document.getElementById('projectList');if(p.length===0){el.innerHTML='<span style="color:var(--muted);font-size:13px">No projects yet</span>';return;}el.innerHTML=p.map(function(proj,i){var pc=projColor(proj,i);return'<div class="project-tag" style="border-color:'+pc+'40;background:'+pc+'12;cursor:pointer" onclick="openProjectEdit(\''+escA(proj.name)+'\')" title="'+escH(proj.name)+'"><span style="color:'+pc+';font-weight:700;font-size:11px">●</span><span class="project-tag-name">'+escH(proj.name)+'</span></div>';}).join('');}
+function renderProjects(){var p=getVisibleProjects();var el=document.getElementById('projectList');if(!el)return;if(p.length===0){el.innerHTML='<span style="color:var(--muted);font-size:13px">No projects yet</span>';return;}el.innerHTML=p.map(function(proj,i){var pc=projColor(proj,i);return'<div class="project-tag" style="border-color:'+pc+'40;background:'+pc+'12;cursor:pointer" onclick="openProjectEdit(\''+escA(proj.name)+'\')" title="'+escH(proj.name)+'"><span style="color:'+pc+';font-weight:700;font-size:11px">●</span><span class="project-tag-name">'+escH(proj.name)+'</span></div>';}).join('');}
 function setMode(m){
   var prev=trackerMode;
   trackerMode=m;
@@ -5853,7 +5913,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.90.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.91.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -10703,7 +10763,7 @@ document.getElementById('calNext').addEventListener('click',function(){clearTime
 renderEtfRule();});
 
 PLAN_SECTIONS.forEach(function(s){document.getElementById('sec-'+s).addEventListener('input',scheduleSave);});
-document.getElementById('newProjectInput').addEventListener('keydown',function(e){if(e.key==='Enter')addProject();});
+document.getElementById('entryNotes').addEventListener('input',function(){tsdMark();});
 document.getElementById('entryDate').value=todayStr();
 document.getElementById('entryDate').addEventListener('change',function(){
   applyDraftOrLog(this.value);
@@ -10744,6 +10804,7 @@ document.addEventListener('keydown',function(e){
   if(btn){e.preventDefault();btn.click();}
 });
 (async function(){
+  await null; // let the rest of the page script define its globals first (browsers without file sync never awaited)
   if(window.showSaveFilePicker){
     // a sync file that does not answer (permission or file stuck) must never stop the app from starting
     var _bootHandle=await _syncWait(getSyncHandle(),3000);
@@ -10770,7 +10831,7 @@ var TOUR_ALL=[
   {tab:'tracker',target:'#upNextPill',title:"Up Next",text:"This pill in the header shows what's on now or next - a planned block, a meeting, or the next task due. Click it for the full list and suggested tasks, or to jump into your day plan. Long names scroll when you hover over them. The bell beside it holds your reminders - tick them off or snooze them for an hour, the afternoon, tomorrow or next week, and use Manage there to add, edit or remove repeating and one-off reminders. You can type them in plain words, like 'every Friday 3pm submit timesheet'."},
   {tab:'tracker',target:'#tourLogTimeCard',title:"Log Time and Import",text:"Log hours by percent or by hours, per project. Planned time and project meetings can be pulled in with the Import banner - it never overwrites what you've already logged. Leave days show a green line, and the chip at the top shows your leave balance."},
   {tab:'tracker',target:'.history-controls',title:"Log History",text:"Switch between List and Week view - Week gives a grid by project and activity that's easy to copy into Replicon. Export either one as a CSV; project and tender codes are included when your projects have them."},
-  {tab:'tracker',target:'#projectList',title:"Active Projects",text:"Add projects here, click a pill to edit its name, color, code or group. Projects are archived rather than deleted, so nothing is ever silently lost."},
+
   {tab:'tasks',target:'.tasks-wrap',title:"To Do",text:"Type a task in plain words, like 'Send RFI @TenderX fri !high ~2h', and the chips show what was understood. Today lists what to do now - use the Today star to do a task today, or keep it there until done. Click any task to open its details on the right: subtasks, notes, estimate, due date, the Today list and who you are waiting on. With nothing selected, the right column is an outlook of the coming months - leave and public holidays in green, busy days shaded from your estimates; click a day to filter the list, or drop a task on it to reschedule. The week strip shows the next five working days. When you tick off a task with an estimate you can note how long it really took."},
   {tab:'projects',target:'#projectsWrap',title:"Projects",text:"Each project gets a rich Summary, Photos and Links, plus its own task list. Click a photo to open it and use the arrows to flip through the rest. Archive a project when you're done with it - Restore brings it straight back."},
   {tab:'settings',sec:'appearance',target:'.set-nav',title:"Settings",text:"Pick a section from the list on the left to see its settings - appearance, calendar import, your activity list, backup and sync, leave, reminders and the To Do limit. Restart this tour anytime from the button at the bottom."},
@@ -10857,8 +10918,8 @@ function applyDarkMode(mode){
 var _linkLabelW=parseInt(localStorage.getItem('plannerLinkLabelW')||'120');
 var _histColW=(function(){try{return JSON.parse(localStorage.getItem('plannerHistColW')||'{}');}catch(e){return{};}})();
 function applyHistColW(){
-  var dateW=_histColW.date||130;
-  var allocW=_histColW.alloc||280;
+  var hc=_histColW||{},dateW=hc.date||130;
+  var allocW=hc.alloc||280;
   var table=document.querySelector('.log-table');
   var tableW=table?table.getBoundingClientRect().width:0;
   var minNotes=120;
