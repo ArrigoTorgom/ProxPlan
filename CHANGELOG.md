@@ -5,6 +5,27 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.92.1] — 2026-12-03
+
+### Changed
+- Projects tab: the left-edge strip that shows or hides the project list now also appears on narrow windows (700px and under). It replaces the "Projects" button above the project header there too, so the list can be opened from anywhere on the page without scrolling back up. On narrow windows the list opens over the page and closes when you pick a project or click outside it.
+
+---
+
+## [0.92.0] — 2026-12-03
+
+### Added
+- Projects tab: a slim strip on the left edge shows or hides the project list. It stays in place as you scroll and replaces the "Projects" button that sat above the project header. On mid-size windows the strip opens the list over the page.
+
+### Changed
+- Timesheet: Planned day rows are now one line each, so every row is the same height. Long titles and descriptions are cut short and scroll when you hover over them.
+- Timesheet: on wide screens, Hours by project now sits under Log Time. On narrower windows, where the cards stack, the order is Log Time, Planned day, Hours by project, Log History.
+
+### Fixed
+- On mid-size windows (about 920 to 1180px), the project list that slides over the page stopped short of the bottom of the window. It now fills the full height again.
+
+---
+
 ## [0.91.1] — 2026-12-03
 
 ### Fixed

@@ -628,6 +628,16 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 
 /* \u2500\u2500 Projects Tab \u2500\u2500 */
 .projects-wrap{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start;padding:0;}
+.projects-wrap{position:relative;}
+.proj-rail{position:absolute;top:0;bottom:0;left:-15px;width:12px;}
+.proj-rail button{position:sticky;top:72px;display:flex;align-items:center;justify-content:center;width:12px;height:min(calc(100vh - 104px),100%);padding:0;border:none;border-radius:6px;background:rgba(127,127,127,.16);color:var(--muted);font-size:17px;font-weight:700;line-height:1;cursor:pointer;transition:background .12s,color .12s;}
+.proj-rail button:hover{background:var(--primary-light);color:var(--primary);}
+.proj-rail span{display:block;transition:transform .15s;}
+.projects-wrap.proj-sidebar-collapsed .proj-rail span{transform:rotate(180deg);}
+@media(min-width:921px) and (max-width:1180px){.projects-wrap.proj-has-side .proj-rail span{transform:rotate(180deg);}.projects-wrap.proj-has-side.proj-nav-open .proj-rail span{transform:none;}}
+
+.projects-wrap.proj-has-side.proj-nav-open #projSidebar{max-height:none;align-self:stretch;}
+.proj-main-toolbar,.proj-main-toolbar.visible{display:none!important;}
 .proj-sidebar{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
 .proj-sidebar-header{padding:10px 14px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);display:flex;align-items:center;}
 .proj-search-wrap input:focus{border-color:var(--primary)!important;}
@@ -857,6 +867,8 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .no-projects{text-align:center;color:var(--muted);font-size:14px;padding:20px 0;}
 }
 .day-col.leave-day .day-events{background:rgba(34,197,94,.08);}
+#panelTracker .tracker-col{min-width:0;}
+@media(max-width:1023px){#panelTracker .tracker-wrap{display:flex;flex-direction:column;}#panelTracker .tracker-col{display:contents;}#panelTracker .tracker-col>.card{order:5;}#panelTracker #tourLogTimeCard{order:1;}#panelTracker #tsDayCard{order:2;}#panelTracker #tsHoursCard{order:3;}}
 .tsd-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
 .tsd-date{font-size:12px;font-weight:600;color:var(--text);}
 .tsd-acts{margin-left:auto;display:flex;gap:6px;}
@@ -864,9 +876,11 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .tsd-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--border);font-size:12px;}
 .tsd-tm{flex:0 0 108px;color:var(--muted);white-space:nowrap;padding-top:1px;}
 .tsd-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-.tsd-nm{font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.tsd-nm{font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;min-width:0;}
 .tsd-nm i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;}
-.tsd-sb{color:var(--muted);}
+.tsd-sb{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tsd-nt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tsd-nm i,.tsd-tag{flex:0 0 auto;}
 .tsd-tag{font-size:10px;font-weight:600;color:#7c3aed;background:rgba(124,58,237,.1);border-radius:8px;padding:0 6px;}
 .tsd-tag:empty{display:none;}
 .tsd-add{flex:0 0 auto;background:none;border:1px solid var(--border);border-radius:6px;font:inherit;font-size:11px;color:var(--muted);padding:2px 8px;cursor:pointer;white-space:nowrap;}
@@ -1871,10 +1885,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
       <span class="save-msg" id="saveMsg">✓ Entry saved</span>
     </div>
   </div>
-  </div>
-  <div class="tracker-col">
-  <div class="card" id="tsDayCard" style="display:none"></div>
-  <div class="card">
+  <div class="card" id="tsHoursCard">
     <div class="sum-hdr"><div class="card-title" style="margin-bottom:0">Hours by Project</div><div class="chart-view-wrap"><span class="chart-view-label">View by:</span><select id="chartViewSel" class="chart-view-sel" onchange="setChartView(this.value)"><option value="project">Project</option><option value="activity">Activity</option></select><div class="chart-type-toggle"><button id="cttBar" onclick="setChartType('bar')" class="btn secondary-btn sm act-toggle-btn">Bar</button><button id="cttPie" onclick="setChartType('pie')" class="btn secondary-btn sm act-toggle-btn">Pie</button></div></div></div>
     <div class="sum-period">
       <label>Period:</label>
@@ -1887,6 +1898,9 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     </div>
     <div class="summary-grid" id="summaryGrid"></div>
   </div>
+  </div>
+  <div class="tracker-col">
+  <div class="card" id="tsDayCard" style="display:none"></div>
 
   <div class="card">
     <div class="card-title">Log History</div>
@@ -1936,6 +1950,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div><!-- end main-panels -->
 <div class="tab-panel" id="panelProjects">
 <div class="projects-wrap" id="projectsWrap">
+  <div class="proj-rail"><button onclick="toggleProjSidebar()" title="Show or hide the project list" aria-label="Show or hide the project list"><span>&#8249;</span></button></div>
   <div class="proj-sidebar" id="projSidebar">
     <div class="proj-sidebar-header">Active Projects<button onclick="toggleProjSidebar()" title="Collapse sidebar" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0 4px;line-height:1;margin-left:auto;display:flex;align-items:center">☰</button><button onclick="openAddProjectModal()" title="Add project" style="background:none;border:none;color:var(--primary);font-size:18px;font-weight:700;cursor:pointer;padding:0 0 0 6px;line-height:1">+</button></div>
     <div style="padding:8px 10px;border-bottom:1px solid var(--border)"><div style="position:relative"><input id="projSearchInput" type="text" placeholder="Search projects…" oninput="filterProjNav(this.value)" style="width:100%;box-sizing:border-box;font-size:12px;padding:5px 24px 5px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);outline:none" spellcheck="false"><button id="projSearchClear" onclick="clearProjSearch()" title="Clear search" style="display:none;position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:15px;line-height:1;padding:2px 5px">&#215;</button></div></div>
@@ -2106,7 +2121,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.91.1</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.92.1</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2114,7 +2129,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.91.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.92.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4706,7 +4721,7 @@ function renderTsDay(ds){
   var el=document.getElementById('tsDayCard');if(!el)return;
   if(!ds){el.style.display='none';el.innerHTML='';return;}
   function row(tm,name,col,tag,sub,txt){
-    return'<div class="tsd-row"><span class="tsd-tm">'+tm+'</span><div class="tsd-bd"><span class="tsd-nm">'+(col?'<i style="background:'+col+'"></i>':'')+'<span>'+escH(name)+'</span>'+(tag?'<span class="tsd-tag">'+tag+'</span>':'')+'</span>'+(sub?'<span class="tsd-sb">'+sub+'</span>':'')+'</div><button class="tsd-add" data-txt="'+escH(txt)+'" onclick="tsdAdd(this)" title="Add this line to the notes">+ Notes</button></div>';
+    return'<div class="tsd-row"><span class="tsd-tm">'+tm+'</span><div class="tsd-bd"><span class="tsd-nm">'+(col?'<i style="background:'+col+'"></i>':'')+'<span class="tsd-nt tr">'+escH(name)+'</span>'+(tag?'<span class="tsd-tag">'+tag+'</span>':'')+'</span>'+(sub?'<span class="tsd-sb tr">'+sub+'</span>':'')+'</div><button class="tsd-add" data-txt="'+escH(txt)+'" onclick="tsdAdd(this)" title="Add this line to the notes">+ Notes</button></div>';
   }
   var bl=getBlocksForDate(ds),byId={},plan=[];
   bl.forEach(function(b){byId[b.id]=b;});
@@ -5913,7 +5928,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.91.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.92.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
