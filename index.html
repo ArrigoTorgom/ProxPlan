@@ -438,7 +438,7 @@ body.app-dark .act-opt:hover{background:rgba(247,146,30,.15);}
 .proj-quick-add input:focus{border-color:var(--primary);}
 
 .proj-empty{font-size:12px;color:var(--muted);padding:8px 0;}
-.proj-none{padding:60px 20px;text-align:center;color:var(--muted);font-size:14px;}
+.proj-none{min-height:calc(100vh - 200px);box-sizing:border-box;padding:60px 20px;text-align:center;color:var(--muted);font-size:14px;}
 .proj-archived-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border-top:1px solid var(--border);margin-top:4px;}
 .proj-archived-header:hover{background:var(--bg);}
 .archived-item{opacity:.7;}
@@ -634,6 +634,8 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .proj-rail button:hover,.proj-rail button:focus-visible{opacity:1;background:var(--primary-light);color:var(--primary);}
 @media(hover:none){.proj-rail button{opacity:1;}}
 .proj-rail span{display:block;transition:transform .15s;}
+.proj-rail button.flash{animation:projRailFlash 1.8s ease-in-out 1;}
+@keyframes projRailFlash{20%,65%{opacity:1;background:var(--primary-light);color:var(--primary);}}
 .projects-wrap.proj-sidebar-collapsed .proj-rail span{transform:rotate(180deg);}
 @media(min-width:921px) and (max-width:1180px){.projects-wrap.proj-has-side .proj-rail span{transform:rotate(180deg);}.projects-wrap.proj-has-side.proj-nav-open .proj-rail span{transform:none;}}
 
@@ -869,7 +871,36 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 }
 .day-col.leave-day .day-events{background:rgba(34,197,94,.08);}
 #panelTracker .tracker-col{min-width:0;}
-@media(max-width:1023px){#panelTracker .tracker-wrap{display:flex;flex-direction:column;}#panelTracker .tracker-col{display:contents;}#panelTracker .tracker-col>.card{order:5;}#panelTracker #tourLogTimeCard{order:1;}#panelTracker #tsDayCard{order:2;}#panelTracker #tsHoursCard{order:3;}}
+#panelTracker.active .tracker-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start;}
+#panelTracker.active .tracker-col{display:contents;}
+#panelTracker #tsStrip{grid-column:1/-1;grid-row:1;}
+#panelTracker #tourLogTimeCard{grid-column:1;grid-row:2;}
+#panelTracker #tsDayCard{grid-column:2;grid-row:2;}
+#panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-column:1/-1;grid-row:3;}
+#panelTracker .tracker-wrap.ts-noday #tourLogTimeCard{grid-column:1/-1;}
+@media(max-width:1023px){#panelTracker.active .tracker-wrap{grid-template-columns:minmax(0,1fr);}#panelTracker #tsDayCard{grid-column:1;grid-row:3;}#panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-row:4;}}
+.tss-hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tss-hdr input[type=date]{border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:13px;outline:none;height:26px;box-sizing:border-box;}
+.tss-hdr input[type=date]:focus{border-color:var(--primary);}
+.tss-wk{margin-left:auto;font-size:12px;color:var(--muted);}
+.tss-wk b{color:var(--text);font-weight:600;}
+.tss-days{display:grid;gap:8px;margin-top:10px;}
+.tss-bar{height:5px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:4px;}
+.tss-bar i{display:block;height:100%;border-radius:3px;background:var(--border);}
+.tss-ok .tss-bar i{background:#16a34a;}
+.tss-ok .tk-cnt{color:#15803d;}
+.tss-short .tss-bar i{background:#d97706;}
+.tss-short .tk-cnt{color:#b45309;}
+.tss-draft .tss-bar i{background:#d97706;opacity:.5;}
+.tss-draft{border-style:dashed;}
+.tss-miss .tk-sub{color:var(--high);font-weight:600;}
+body.app-dark .tss-ok .tk-cnt{color:#4ade80;}
+body.app-dark .tss-short .tk-cnt{color:#fbbf24;}
+@media(prefers-color-scheme:dark){body:not(.app-light) .tss-ok .tk-cnt{color:#4ade80;}body:not(.app-light) .tss-short .tk-cnt{color:#fbbf24;}}
+.ts-btm-hdr{margin-bottom:12px;}
+.ts-btm-sw{display:inline-flex;}
+.ts-btm-sw button{padding:5px 12px;font-size:12px;}
+.tsd-empty{font-size:12px;color:var(--muted);padding:14px 0 6px;border-top:1px solid var(--border);}
 .tsd-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
 .tsd-date{font-size:12px;font-weight:600;color:var(--text);}
 .tsd-acts{margin-left:auto;display:flex;gap:6px;}
@@ -1863,10 +1894,19 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 <div class="tab-panel" id="panelTracker">
 <div class="tracker-wrap">
   <div class="tracker-col">
+  <div class="card ts-strip" id="tsStrip">
+    <div class="tss-hdr">
+      <button class="dp-nav-btn" onclick="tsShiftDay(-1)" title="Previous day">&#8249;</button>
+      <input type="date" id="entryDate">
+      <button class="dp-nav-btn" onclick="tsShiftDay(1)" title="Next day">&#8250;</button>
+      <button class="btn secondary-btn sm" id="tssToday" onclick="tsGoDate(todayStr())">Today</button>
+      <span class="tss-wk" id="tssWeek"></span>
+    </div>
+    <div class="tss-days" id="tssDays"></div>
+  </div>
   <div class="card" id="tourLogTimeCard">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div class="card-title" style="margin-bottom:0">Log Time</div><div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="lv-chip unset" id="leaveChip" onclick="goToLeaveSettings()" title="Open leave settings"></span><select id="groupFilterTimesheet" class="sm-select" title="Show projects from this group" onchange="handleGroupFilterChange(this)"></select></div></div>
     <div class="date-mode-row">
-      <input type="date" id="entryDate">
       <div class="mode-toggle">
         <button id="btnHrs" class="active" onclick="setMode('hrs')">hrs</button>
         <button id="btnPct" onclick="setMode('pct')">%</button>
@@ -1892,7 +1932,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     </div>
   </div>
   <div class="card" id="tsHoursCard">
-    <div class="sum-hdr"><div class="card-title" style="margin-bottom:0">Hours by Project</div><div class="chart-view-wrap"><span class="chart-view-label">View by:</span><select id="chartViewSel" class="chart-view-sel" onchange="setChartView(this.value)"><option value="project">Project</option><option value="activity">Activity</option></select><div class="chart-type-toggle"><button id="cttBar" onclick="setChartType('bar')" class="btn secondary-btn sm act-toggle-btn">Bar</button><button id="cttPie" onclick="setChartType('pie')" class="btn secondary-btn sm act-toggle-btn">Pie</button></div></div></div>
+    <div class="sum-hdr"><div class="mode-toggle ts-btm-sw"><button data-v="hist" onclick="tsBottom('hist')">Log history</button><button data-v="hours" onclick="tsBottom('hours')">Hours by project</button></div><div class="chart-view-wrap"><span class="chart-view-label">View by:</span><select id="chartViewSel" class="chart-view-sel" onchange="setChartView(this.value)"><option value="project">Project</option><option value="activity">Activity</option></select><div class="chart-type-toggle"><button id="cttBar" onclick="setChartType('bar')" class="btn secondary-btn sm act-toggle-btn">Bar</button><button id="cttPie" onclick="setChartType('pie')" class="btn secondary-btn sm act-toggle-btn">Pie</button></div></div></div>
     <div class="sum-period">
       <label>Period:</label>
       <select id="sumPeriod" onchange="renderSummary()">
@@ -1909,7 +1949,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
   <div class="card" id="tsDayCard" style="display:none"></div>
 
   <div class="card">
-    <div class="card-title">Log History</div>
+    <div class="ts-btm-hdr"><div class="mode-toggle ts-btm-sw"><button data-v="hist" onclick="tsBottom('hist')">Log history</button><button data-v="hours" onclick="tsBottom('hours')">Hours by project</button></div></div>
     <div class="history-controls">
       <input type="text" id="historySearch" placeholder="Filter by project…" oninput="renderHistory()">
       <select id="historyPeriod" class="sm-select" onchange="renderHistory()" title="Filter by period"><option value="all">All time</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
@@ -1965,7 +2005,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
   </div>
   <div class="proj-main-col" id="projMainCol">
     <div class="proj-main-toolbar" id="projMainToolbar"><button onclick="toggleProjSidebar()">☰ Projects</button></div>
-    <div class="proj-main" id="projDetail">
+    <div class="proj-main" id="projDetail" onclick="if(event.target.closest('.proj-none'))projRailFlash()">
       <div class="proj-none">Select a project from the list to view details.</div>
     </div>
   </div>
@@ -2127,7 +2167,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.93.1</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.94.0</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2135,7 +2175,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.93.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.94.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4247,7 +4287,7 @@ function dpToLog(){
   closeDayPlan();
   switchTab('tracker');
   var dr=getDraft(),tot=dpBlockTotalsForDate(ds);
-  var fresh=!getLogsForDate(ds)&&!(dr&&dr.date===ds&&tsDraftUsed(dr))&&Object.keys(tot).some(function(k){return tot[k].hours>0;});
+  var fresh=!getLogsForDate(ds)&&!(dr&&dr.date===ds&&tsDraftUsed(dr))&&!tsStash()[ds]&&Object.keys(tot).some(function(k){return tot[k].hours>0;});
   if(fresh&&dr&&dr.date===ds)localStorage.removeItem('plannerTimeDraft');
   document.getElementById('entryDate').value=ds;
   applyDraftOrLog(ds);
@@ -4725,7 +4765,9 @@ function tsdAdd(btn){tsdAddLine(btn.dataset.txt);saveDraft();tsdMark();}
 function tsdAddAll(){document.querySelectorAll('#tsDayCard .tsd-add').forEach(function(b){tsdAddLine(b.dataset.txt);});saveDraft();tsdMark();}
 function renderTsDay(ds){
   var el=document.getElementById('tsDayCard');if(!el)return;
-  if(!ds){el.style.display='none';el.innerHTML='';return;}
+  var tw=el.closest('.tracker-wrap');
+  if(!ds||(!featOn('planday')&&!featOn('todo'))){el.style.display='none';el.innerHTML='';if(tw)tw.classList.add('ts-noday');return;}
+  if(tw)tw.classList.remove('ts-noday');
   function row(tm,name,col,tag,sub,txt){
     return'<div class="tsd-row"><span class="tsd-tm">'+tm+'</span><div class="tsd-bd"><span class="tsd-nm">'+(col?'<i style="background:'+col+'"></i>':'')+'<span class="tsd-nt tr">'+escH(name)+'</span>'+(tag?'<span class="tsd-tag">'+tag+'</span>':'')+'</span>'+(sub?'<span class="tsd-sb tr">'+sub+'</span>':'')+'</div><button class="tsd-add" data-txt="'+escH(txt)+'" onclick="tsdAdd(this)" title="Add this line to the notes">+ Notes</button></div>';
   }
@@ -4746,15 +4788,91 @@ function renderTsDay(ds){
     var d=new Date(t.doneAt),gp=t.project&&t.project!=='General';
     return row(dpFmtTime(d.getHours()*60+d.getMinutes()),t.title,gp?projColorForName(t.project):'','',gp?escH(t.project):'','Completed: '+t.title+(gp?' ('+t.project+')':''));
   });
-  if(!plan.length&&!dn.length){el.style.display='none';el.innerHTML='';return;}
+  var empty=!plan.length&&!dn.length;
   var lbl=new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   el.innerHTML='<div class="tsd-hdr"><div class="card-title" style="margin-bottom:0">Planned day</div><span class="tsd-date">'+escH(lbl)+'</span><div class="tsd-acts">'
     +(featOn('planday')?'<button class="btn secondary-btn sm" onclick="openDayPlan(\''+ds+'\')" title="Open Plan Day for this date">Open plan</button>':'')
-    +'<button class="btn primary-btn sm" id="tsdAll" onclick="tsdAddAll()" title="Add every line below to the notes">Add all to notes</button></div></div>'
+    +(empty?'':'<button class="btn primary-btn sm" id="tsdAll" onclick="tsdAddAll()" title="Add every line below to the notes">Add all to notes</button>')+'</div></div>'
     +(plan.length?'<div class="tsd-sec">Plan</div>'+plan.join(''):'')
-    +(dn.length?'<div class="tsd-sec">Completed tasks</div>'+dn.join(''):'');
+    +(dn.length?'<div class="tsd-sec">Completed tasks</div>'+dn.join(''):'')
+    +(empty?'<div class="tsd-empty">Nothing planned or completed on this day.</div>':'');
   el.style.display='';
   setTimeout(tsdMark,0);
+}
+function tsStash(){try{return JSON.parse(localStorage.getItem('plannerTimeDrafts')||'{}')||{};}catch(e){return{};}}
+function tsStashSave(o){try{if(Object.keys(o).length)localStorage.setItem('plannerTimeDrafts',JSON.stringify(o));else localStorage.removeItem('plannerTimeDrafts');}catch(e){}}
+function tsStashDel(ds){var o=tsStash();if(o[ds]){delete o[ds];tsStashSave(o);}}
+function tsDraftDiffers(d){
+  if(!d||!d.date)return false;
+  var l=getLogsForDate(d.date);
+  if(!l)return tsDraftUsed(d);
+  if((d.mode||'pct')!==(l.mode||'pct'))return true;
+  if(String(d.notes||'').trim()!==String(l.notes||'').trim())return true;
+  var a=d.allocs||{},b=l.allocs||{},ks={},f=l.mode==='hrs'?'hrs':'pct';
+  Object.keys(a).concat(Object.keys(b)).forEach(function(k){ks[k]=1;});
+  function ex(x){return(x.extras||[]).filter(function(e){return(parseFloat(e.hrs)||0)>0||String(e.activity||'').trim();}).map(function(e){return(parseFloat(e.hrs)||0)+':'+String(e.activity||'').trim();}).join(',');}
+  return Object.keys(ks).some(function(k){
+    var x=a[k]||{},y=b[k]||{};
+    return(parseFloat(x.hrs)||0)!==(parseFloat(y[f])||0)||String(x.activity||'').trim()!==String(y.activity||'').trim()||ex(x)!==ex(y);
+  });
+}
+function tsDraftHrs(d,wh){var h=tsLoggedHrs(d);return d.mode==='hrs'?h:h*(parseFloat(d.totalHrs)||wh)/100;}
+function tsLoggedHrs(l){
+  if(!l)return 0;var a=l.allocs||{};
+  return Object.keys(a).reduce(function(s,k){var x=a[k]||{};return s+(parseFloat(x.hrs)||0)+(x.extras||[]).reduce(function(t,e){return t+(parseFloat(e.hrs)||0);},0);},0);
+}
+function tsH(v){return(Math.round(v*100)/100)+'h';}
+function tsGoDate(ds){
+  var el=document.getElementById('entryDate');if(!el||!ds)return;
+  if(el.value===ds){renderTsStrip();return;}
+  el.value=ds;el.dispatchEvent(new Event('change'));
+}
+function tsShiftDay(n){
+  var el=document.getElementById('entryDate'),d=new Date(((el&&el.value)||todayStr())+'T12:00:00');
+  d.setDate(d.getDate()+n);tsGoDate(localIsoDate(d));
+}
+function renderTsStrip(){
+  var box=document.getElementById('tssDays'),de=document.getElementById('entryDate');if(!box||!de)return;
+  var today=todayStr(),sel=de.value||today,p=new Date(sel+'T12:00:00'),mon=new Date(p);
+  mon.setDate(p.getDate()-((p.getDay()+6)%7));
+  var dr=getDraft(),stash=tsStash(),days=[],tot=0,tgt=0;
+  for(var i=0;i<7;i++){
+    var x=new Date(mon);x.setDate(mon.getDate()+i);var ds=localIsoDate(x);
+    if(i>=5&&ds!==sel&&!getLogsForDate(ds)&&!(workNet(ds)>0))continue;
+    days.push(ds);
+  }
+  box.style.gridTemplateColumns='repeat('+days.length+',minmax(0,1fr))';
+  box.innerHTML=days.map(function(ds){
+    var l=getLogsForDate(ds),wh=Math.max(0,l?tsLogWh(l,ds):workNet(ds)),lv=leaveDayInfo(ds);
+    var dd=(dr&&dr.date===ds)?dr:stash[ds],draft=!l&&dd&&tsDraftUsed(dd),edits=l&&dd&&tsDraftDiffers(dd);
+    var h=l?tsLoggedHrs(l):(draft?tsDraftHrs(dd,wh):0);
+    if(l)tot+=h;tgt+=wh;
+    var st='none',sub='';
+    if(l){st=(wh>0&&h<wh-0.01)?'short':'ok';if(edits)sub='Unsaved edits';}
+    else if(draft){st='draft';sub='Unsaved';}
+    else if(ds<today&&wh>0&&!lv){st='miss';sub='Not logged';}
+    if(ds===today)sub=sub?'Today &middot; '+sub:'Today';
+    if(lv)sub=escH((leaveTypeById(lv.type)||{label:'Leave'}).label)+(sub?' &middot; '+sub:'');
+    var cnt=(l||draft)?tsH(h)+(wh>0?' of '+tsH(wh):''):(wh>0?tsH(wh)+' to log':'Day off');
+    var pct=wh>0?Math.min(100,Math.round(h/wh*100)):(h>0?100:0);
+    var nm=new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'});
+    return'<div class="tk-day tss-'+st+(ds===today?' today':'')+(ds===sel?' on':'')+(lv?(lv.len==='half'?' leave-half':' leave'):'')+'" onclick="tsGoDate(\''+ds+'\')">'
+      +'<b>'+nm+'</b><span class="tk-sub">'+(sub||'&nbsp;')+'</span><span class="tk-cnt">'+cnt+'</span>'
+      +'<div class="tss-bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join('');
+  var wk=document.getElementById('tssWeek');
+  if(wk)wk.innerHTML='Week '+isoWeekNum(sel)[1]+' &middot; <b>'+tsH(tot)+'</b> of '+tsH(tgt)+' logged';
+  var tb=document.getElementById('tssToday');if(tb)tb.style.visibility=sel===today?'hidden':'';
+}
+function tsBottom(v){
+  if(v){try{localStorage.setItem('plannerTsBottom',v);}catch(e){}}
+  else{try{v=localStorage.getItem('plannerTsBottom');}catch(e){}}
+  v=v==='hours'?'hours':'hist';
+  var hc=document.getElementById('tsHoursCard'),ht=document.getElementById('historyListTable'),hi=ht&&ht.closest('.card');
+  if(hc)hc.style.display=v==='hours'?'':'none';
+  if(hi)hi.style.display=v==='hist'?'':'none';
+  document.querySelectorAll('.ts-btm-sw button').forEach(function(b){b.classList.toggle('active',b.dataset.v===v);});
+  if(v==='hours'&&typeof renderSummary==='function')renderSummary();
 }
 function renderImportRow(date){
   renderTsDay(date);
@@ -5009,6 +5127,11 @@ function applyProjSidebarState(){
   if(_projSidebarOpen){wrap.classList.remove('proj-sidebar-collapsed');if(toolbar)toolbar.classList.remove('visible');}
   else{wrap.classList.add('proj-sidebar-collapsed');if(toolbar)toolbar.classList.add('visible');}
 }
+function projRailFlash(){
+  var b=document.querySelector('.proj-rail button');if(!b)return;
+  b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+  b.onanimationend=function(){b.classList.remove('flash');};
+}
 function toggleProjSidebar(){
   var pw=document.getElementById('projectsWrap');
   if(pw&&pw.classList.contains('proj-has-side')&&window.innerWidth>920&&window.innerWidth<=1180){pw.classList.toggle('proj-nav-open');return;}
@@ -5141,7 +5264,7 @@ function tsWhText(){var e=document.getElementById('totalHrsText');if(!e)return;v
 function syncHours(){updateTotal();}
 // ── Timesheet draft autosave ──
 function getDraft(){try{return JSON.parse(localStorage.getItem('plannerTimeDraft')||'null');}catch(e){return null;}}
-function clearDraft(){localStorage.removeItem('plannerTimeDraft');}
+function clearDraft(){var d=getDraft();if(d&&d.date)tsStashDel(d.date);localStorage.removeItem('plannerTimeDraft');}
 
 function _makeActivityInput(proj){
   return '<div class="alloc-act-wrap"><input type="text" class="alloc-activity-input" data-project="'+proj+'" placeholder="Activity…" autocomplete="off" oninput="showActDropdown(this)" onfocus="showActDropdown(this)" onkeydown="(function(el,e){if(e.key===\'Tab\'){var dd=el.nextElementSibling;var f=dd&&dd.querySelector(\'.act-opt\');if(f&&dd.classList.contains(\'open\')){e.preventDefault();el.value=f.textContent;dd.classList.remove(\'open\');saveDraft();}}})(this,event)" onblur="(function(el){setTimeout(function(){closeActDropdown(el);},150);})(this)"><div class="act-dropdown"></div></div>';
@@ -5185,6 +5308,7 @@ function saveDraft(){
   });
   var draft={date:date,mode:trackerMode,totalHrs:document.getElementById('totalHoursInput').value,allocs:allocs,notes:document.getElementById('entryNotes').value};
   localStorage.setItem('plannerTimeDraft',JSON.stringify(draft));
+  renderTsStrip();
 }
 
 var _loadingExtras=false;
@@ -5216,6 +5340,13 @@ function _loadExtras(allocsData,mode,totalHrs){
 var _tsApplySeq=0;
 function applyDraftOrLog(date){
   var seq=++_tsApplySeq;
+  var _cur=getDraft(),_st=tsStash();
+  if(!_cur||_cur.date!==date){
+    if(_cur&&tsDraftDiffers(_cur))_st[_cur.date]=_cur;
+    if(_st[date]){localStorage.setItem('plannerTimeDraft',JSON.stringify(_st[date]));delete _st[date];}
+    tsStashSave(_st);
+  }
+  renderTsStrip();
   if(tsArchNames(date).join('|')!==(window._tsArchKey||''))renderAllocGrid(date);
   renderImportRow(date);
   renderLeaveDayRow(date);
@@ -5310,7 +5441,7 @@ function saveEntry(){
   document.getElementById('entryNotes').value='';
   updateTotal();
   var msg=document.getElementById('saveMsg');msg.classList.add('show');setTimeout(function(){msg.classList.remove('show');},2000);
-  clearDraft();renderHistory();renderSummary();renderCalendarShell();loadCalendarEvents();
+  tsStashDel(date);clearDraft();renderHistory();renderSummary();renderCalendarShell();loadCalendarEvents();
 }
 function clearEntry(){document.querySelectorAll('.alloc-input').forEach(function(i){i.value=0;});document.querySelectorAll('.alloc-activity-input').forEach(function(inp){inp.value='';});document.querySelectorAll('.alloc-extra-line').forEach(function(el){el.remove();});document.getElementById('entryNotes').value='';var _or=document.getElementById('otRow');if(_or)_or.style.display='none';updateTotal();clearDraft();}
 function deleteEntry(date){if(!confirm('Delete this entry?'))return;var logs=getLogs();var idx=logs.findIndex(function(l){return l.date===date;});if(idx<0)return;logs.splice(idx,1);saveLogs(logs);renderHistory();renderSummary();renderCalendarShell();loadCalendarEvents();}
@@ -5934,7 +6065,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.93.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.94.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6088,6 +6219,7 @@ function renderOtBar(){
   pan.innerHTML=h;
 }
 function renderHistory(){
+  renderTsStrip();
   renderOtBar();
   var lt=document.getElementById('historyListTable'),rp=document.getElementById('historyReplicon');
   var hs=document.getElementById('historySearch'),hp=document.getElementById('historyPeriod');
@@ -10821,6 +10953,7 @@ function attachDraftListeners(){
   document.addEventListener('input',function(e){if(e.target&&(e.target.classList.contains('alloc-input')||e.target.classList.contains('alloc-activity-input')||e.target.classList.contains('alloc-extra-input')))saveDraft();});
 }
 attachDraftListeners();
+tsBottom();
 // Restore any draft for today on load
 (function(){applyDraftOrLog(todayStr());})();
 applyFeatures();renderFeaturesSettings();setTimeout(featFirstRun,700);

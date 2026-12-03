@@ -5,6 +5,34 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.94.0] — 2026-12-03
+
+### Added
+- Timesheet: a day strip across the top of the tab shows this week's days, each with the hours logged against the working hours for that day and a progress bar. The colours show each day's state at a glance:
+  - green: logged in full
+  - amber: logged but short
+  - red "Not logged": a past working day with no entry
+  - dashed "Unsaved": hours typed but not saved yet
+  - Leave and public holidays are labelled.
+- Click a day to open it in Log Time. The ‹ › arrows step one day at a time, and the Today button jumps back to today. The date picker has moved into the strip. The strip header shows the week number and the total logged against the week's working hours. Weekends only appear when they are working days, have an entry, or are the selected day.
+
+### Changed
+- Timesheet layout: Log Time and Planned day now sit side by side under the day strip. Log History and Hours by project share one full-width card at the bottom, with a switch between them that remembers your choice. On narrower windows everything stacks in the same order.
+- Planned day now stays on screen with a short message when nothing is planned or completed that day, instead of disappearing.
+- Projects tab: the hint when you click the empty project area is softer. The left-edge strip now fades in once with its hover look, holds for a moment, and dims away, instead of flashing 3 times.
+
+### Fixed
+- Timesheet: unsaved hours for one day are no longer lost when you switch to another day before saving. Each day's unsaved work is kept and comes back when you return to that day; saving the day clears it. A logged day with unsaved changes shows "Unsaved edits" in the strip.
+
+---
+
+## [0.93.2] — 2026-12-03
+
+### Changed
+- Projects tab: when no project is showing ("Select a project…" or "Add a project…"), clicking anywhere in that empty area makes the left-edge strip flash orange 3 times. This shows where to open the hidden project list. The empty message area now fills the visible page so the whole space responds to a click.
+
+---
+
 ## [0.93.1] — 2026-12-03
 
 ### Changed
