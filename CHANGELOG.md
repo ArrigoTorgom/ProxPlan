@@ -5,6 +5,20 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.95.0] — 2026-12-03
+
+### Changed
+- Timesheet, Hours by project: when the card is wide (900px or more), it becomes a small dashboard with two panes side by side, "By project" and "By activity". Each pane has its own smaller pie with the legend beside it, or its own bars. On narrower windows the single chart and its "View by" picker are unchanged.
+- Timesheet, Log history list: the Allocations column now takes a share of the table width (46% by default) instead of a fixed 280px, so wide windows no longer leave all the extra space to Notes. The Date column is 170px so overtime badges such as "+1h 30m OT" fit. Dragging the column edges still works; the Allocations width is now remembered as a share of the table, and earlier dragged widths are reset once.
+- Timesheet, Log history week view: when the card is wide (860px or more), Saturday and Sunday get their own columns and a Code column shows each project's code. Narrower windows keep the compact Sat/Sun column without codes.
+- Timesheet layout: Log Time and Planned day now split 60:40, so Planned day is about two day-cells wide.
+- Timesheet: the day strip stays pinned at the top while you scroll the page.
+
+### Fixed
+- The app no longer fails to finish loading when "Hours by project" was the last view picked at the bottom of the Timesheet (it was drawing the chart before the chart settings had loaded).
+
+---
+
 ## [0.94.0] — 2026-12-03
 
 ### Added

@@ -871,14 +871,23 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 }
 .day-col.leave-day .day-events{background:rgba(34,197,94,.08);}
 #panelTracker .tracker-col{min-width:0;}
-#panelTracker.active .tracker-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start;}
+#panelTracker.active .tracker-wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start;}
 #panelTracker.active .tracker-col{display:contents;}
-#panelTracker #tsStrip{grid-column:1/-1;grid-row:1;}
+#panelTracker #tsStrip{grid-column:1/-1;grid-row:1;position:sticky;top:72px;z-index:6;box-shadow:0 -11px 0 1px var(--bg);}
 #panelTracker #tourLogTimeCard{grid-column:1;grid-row:2;}
 #panelTracker #tsDayCard{grid-column:2;grid-row:2;}
 #panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-column:1/-1;grid-row:3;}
 #panelTracker .tracker-wrap.ts-noday #tourLogTimeCard{grid-column:1/-1;}
 @media(max-width:1023px){#panelTracker.active .tracker-wrap{grid-template-columns:minmax(0,1fr);}#panelTracker #tsDayCard{grid-column:1;grid-row:3;}#panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-row:4;}}
+#tsHoursCard.sum-dash-on .chart-view-label,#tsHoursCard.sum-dash-on #chartViewSel{display:none;}
+.sum-dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;}
+.sum-pane{min-width:0;}
+.sum-pane-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.sum-dash .pie-wrap{flex-direction:row-reverse;justify-content:flex-end;gap:28px;}
+.sum-dash .pie-legend{flex:0 1 280px;min-width:0;}
+.sum-dash .pie-legend-label{flex:1;}
+.sum-dash .pie-svg-wrap{flex:0 0 150px;max-width:150px;}
+.sum-dash .sum-label{flex:0 0 130px;}
 .tss-hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .tss-hdr input[type=date]{border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:13px;outline:none;height:26px;box-sizing:border-box;}
 .tss-hdr input[type=date]:focus{border-color:var(--primary);}
@@ -2167,7 +2176,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.94.0</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.95.0</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2175,7 +2184,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.94.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.95.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4873,6 +4882,7 @@ function tsBottom(v){
   if(hi)hi.style.display=v==='hist'?'':'none';
   document.querySelectorAll('.ts-btm-sw button').forEach(function(b){b.classList.toggle('active',b.dataset.v===v);});
   if(v==='hours'&&typeof renderSummary==='function')renderSummary();
+  if(v==='hist'&&typeof renderHistory==='function'){renderHistory();applyHistColW();}
 }
 function renderImportRow(date){
   renderTsDay(date);
@@ -6065,7 +6075,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.94.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.95.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6135,14 +6145,16 @@ function renderHistoryReplicon(){
   function isoStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   var notesByDate={};
   days.forEach(function(d){var ds=isoStr(d);var log=getLogsForDate(ds);notesByDate[ds]=log?(log.notes||''):'';});
-  var groups=[[0],[1],[2],[3],[4],[5,6]];
+  var _rpEl=document.getElementById('historyReplicon'),wideW=!!(_rpEl&&_rpEl.clientWidth>=860),_codes={};
+  if(wideW)getAllProjects().forEach(function(p){_codes[p.name]=String(p.code||'').trim();});
+  var groups=wideW?[[0],[1],[2],[3],[4],[5],[6]]:[[0],[1],[2],[3],[4],[5,6]];
   function grpSum(r,g){return g.reduce(function(s,i){return s+(r.days[isoStr(days[i])]||0);},0);}
   var head=document.getElementById('histReplHead');
-  if(head)head.innerHTML='<th style="width:26%">Project</th><th style="width:26%">Activity</th>'+groups.map(function(g){
+  if(head)head.innerHTML=(wideW?'<th style="width:22%">Project</th><th style="width:9%">Code</th><th style="width:20%">Activity</th>':'<th style="width:26%">Project</th><th style="width:26%">Activity</th>')+groups.map(function(g){
     var notes=g.map(function(i){var n=notesByDate[isoStr(days[i])];return n?(g.length>1?DN[i]+': '+n:n):'';}).filter(Boolean).join('\n');
     var l1=g.length>1?'<span class="d-full">Sat/Sun</span><span class="d-short">S/S</span>':'<span class="d-full">'+DN[g[0]]+'</span><span class="d-short">'+DN[g[0]].charAt(0)+'</span>';
     var l2=g.length>1?(days[5].getDate()+'/'+days[6].getDate()):String(days[g[0]].getDate());
-    return'<th class="hist-repl-day'+(notes?' hist-repl-noted':'')+'" style="width:'+(g.length>1?8:6)+'%"'+(notes?' title="'+escH(notes)+'"':'')+'>'+l1+'<br>'+l2+'</th>';
+    return'<th class="hist-repl-day'+(notes?' hist-repl-noted':'')+'" style="width:'+(g.length>1?8:(wideW?5.5:6))+'%"'+(notes?' title="'+escH(notes)+'"':'')+'>'+l1+'<br>'+l2+'</th>';
   }).join('')+'<th style="width:10%;text-align:right">Total</th>';
   var _sp=otSplitOn();
   var byName=function(a,b){return a.proj.localeCompare(b.proj)||a.activity.localeCompare(b.activity);};
@@ -6150,21 +6162,21 @@ function renderHistoryReplicon(){
   var otRows=_sp?Object.values(w.otRows||{}).sort(byName):[];
   var tbody=document.getElementById('historyReplBody');
   if(!tbody)return;
-  if(!rows.length&&!otRows.length){tbody.innerHTML='<tr><td colspan="9"><div class="empty-state">No entries this week</div></td></tr>';return;}
+  if(!rows.length&&!otRows.length){tbody.innerHTML='<tr><td colspan="11"><div class="empty-state">No entries this week</div></td></tr>';return;}
   var ft=function(v){return _sp?String(parseFloat(v.toFixed(2))):v.toFixed(1);};
   var fh=function(v){return v>0.004?ft(v):'';};
   function section(rs,label){
     var bodyHtml=rs.map(function(r){
       var vals=groups.map(function(g){return'<td class="hist-repl-day">'+fh(grpSum(r,g))+'</td>';}).join('');
       var total=Object.values(r.days).reduce(function(s,v){return s+v;},0);
-      return'<tr><td>'+escH(r.proj)+'</td><td style="color:var(--muted)">'+(r.activity?escH(r.activity):'-')+'</td>'+vals+'<td style="text-align:right;font-weight:600">'+ft(total)+'</td></tr>';
+      return'<tr><td>'+escH(r.proj)+'</td>'+(wideW?'<td style="color:var(--muted)">'+(escH(_codes[r.proj]||'')||'-')+'</td>':'')+'<td style="color:var(--muted)">'+(r.activity?escH(r.activity):'-')+'</td>'+vals+'<td style="text-align:right;font-weight:600">'+ft(total)+'</td></tr>';
     }).join('');
     var grpTotals=groups.map(function(g){return rs.reduce(function(s,r){return s+grpSum(r,g);},0);});
     var grandTotal=grpTotals.reduce(function(s,v){return s+v;},0);
-    return bodyHtml+'<tr class="hist-repl-totals"><td colspan="2">'+label+'</td>'+grpTotals.map(function(t){return'<td class="hist-repl-day">'+fh(t)+'</td>';}).join('')+'<td style="text-align:right">'+ft(grandTotal)+'</td></tr>';
+    return bodyHtml+'<tr class="hist-repl-totals"><td colspan="'+(wideW?3:2)+'">'+label+'</td>'+grpTotals.map(function(t){return'<td class="hist-repl-day">'+fh(t)+'</td>';}).join('')+'<td style="text-align:right">'+ft(grandTotal)+'</td></tr>';
   }
   var out=section(rows,_sp?'Total, working hours':'Total');
-  if(otRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="9">Overtime: outside working hours, not for Replicon</td></tr>'+section(otRows,'Total overtime');
+  if(otRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="11">Overtime: outside working hours, not for Replicon</td></tr>'+section(otRows,'Total overtime');
   tbody.innerHTML=out;
 }
 // -- Overtime balance: overtime logged on past days, less what has been recovered (time off or paid out) --
@@ -6283,7 +6295,28 @@ function setChartView(v){
   localStorage.setItem('plannerChartView',v);
   renderSummary();
 }
+var _tsWideState='';
 function renderSummary(){
+  var grid=document.getElementById('summaryGrid'),card=document.getElementById('tsHoursCard');
+  if(!grid)return;
+  var wide=grid.clientWidth>=900;
+  if(card)card.classList.toggle('sum-dash-on',wide);
+  if(!wide){renderSummaryOne();return;}
+  var keep=_chartView,parts=[];
+  try{['project','activity'].forEach(function(v){_chartView=v;renderSummaryOne();parts.push(grid.innerHTML);});}
+  finally{_chartView=keep;_updateChartBtns();}
+  if(parts[0].indexOf('empty-state')>=0){grid.innerHTML=parts[0];return;}
+  grid.innerHTML='<div class="sum-dash"><div class="sum-pane"><div class="sum-pane-hd">By project</div>'+parts[0]+'</div><div class="sum-pane"><div class="sum-pane-hd">By activity</div>'+parts[1]+'</div></div>';
+}
+function tsWideRefresh(){
+  var hc=document.getElementById('tsHoursCard'),rp=document.getElementById('historyReplicon'),g=document.getElementById('summaryGrid');
+  var s=(g&&g.clientWidth>=900?'d':'-')+(rp&&rp.clientWidth>=860?'w':'-');
+  if(s===_tsWideState)return;_tsWideState=s;
+  if(hc&&hc.offsetParent)renderSummary();
+  if(rp&&rp.offsetParent)renderHistoryReplicon();
+}
+window.addEventListener('resize',function(){clearTimeout(window._tsWideT);window._tsWideT=setTimeout(tsWideRefresh,150);});
+function renderSummaryOne(){
   var period=document.getElementById('sumPeriod').value;
   var now=new Date();var cutoff=null;
   if(period!=='all'){cutoff=new Date(now);cutoff.setDate(cutoff.getDate()-parseInt(period));}
@@ -10953,7 +10986,7 @@ function attachDraftListeners(){
   document.addEventListener('input',function(e){if(e.target&&(e.target.classList.contains('alloc-input')||e.target.classList.contains('alloc-activity-input')||e.target.classList.contains('alloc-extra-input')))saveDraft();});
 }
 attachDraftListeners();
-tsBottom();
+setTimeout(function(){tsBottom();},0);
 // Restore any draft for today on load
 (function(){applyDraftOrLog(todayStr());})();
 applyFeatures();renderFeaturesSettings();setTimeout(featFirstRun,700);
@@ -11096,30 +11129,19 @@ function applyDarkMode(mode){
 var _linkLabelW=parseInt(localStorage.getItem('plannerLinkLabelW')||'120');
 var _histColW=(function(){try{return JSON.parse(localStorage.getItem('plannerHistColW')||'{}');}catch(e){return{};}})();
 function applyHistColW(){
-  var hc=_histColW||{},dateW=hc.date||130;
-  var allocW=hc.alloc||280;
-  var table=document.querySelector('.log-table');
-  var tableW=table?table.getBoundingClientRect().width:0;
-  var minNotes=120;
-  if(tableW>0){
-    var maxFixed=Math.max(120,tableW-minNotes);
-    var totalFixed=dateW+allocW;
-    if(totalFixed>maxFixed){
-      var scale=maxFixed/totalFixed;
-      dateW=Math.max(60,Math.round(dateW*scale));
-      allocW=Math.max(60,Math.round(allocW*scale));
-    }
-  }
+  var hc=_histColW||{},dateW=Math.min(240,hc.date||170),allocR=hc.allocR||0.46;
   document.documentElement.style.setProperty('--hist-date-w',dateW+'px');
-  document.documentElement.style.setProperty('--hist-alloc-w',allocW+'px');
+  document.documentElement.style.setProperty('--hist-alloc-w',(Math.round(allocR*1000)/10)+'%');
 }
 function startHistColDrag(e,which){
   e.preventDefault();e.stopPropagation();
   var startX=e.clientX;
-  var startW=which==='date'?(_histColW.date||130):(_histColW.alloc||280);
+  var th=e.target.parentNode,tbl=document.getElementById('historyListTable');
+  var startW=th?th.getBoundingClientRect().width:(which==='date'?170:280),tw=tbl?tbl.getBoundingClientRect().width:0;
   function onMove(ev){
     var w=Math.max(60,startW+(ev.clientX-startX));
-    _histColW[which]=w;
+    if(which==='date')_histColW.date=Math.min(240,w);
+    else if(tw>0){_histColW.allocR=Math.max(0.2,Math.min(0.72,w/tw));delete _histColW.alloc;}
     applyHistColW();
   }
   function onUp(){
