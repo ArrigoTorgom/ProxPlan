@@ -630,8 +630,9 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .projects-wrap{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start;padding:0;}
 .projects-wrap{position:relative;}
 .proj-rail{position:absolute;top:0;bottom:0;left:-15px;width:12px;}
-.proj-rail button{position:sticky;top:72px;display:flex;align-items:center;justify-content:center;width:12px;height:min(calc(100vh - 104px),100%);padding:0;border:none;border-radius:6px;background:rgba(127,127,127,.16);color:var(--muted);font-size:17px;font-weight:700;line-height:1;cursor:pointer;transition:background .12s,color .12s;}
-.proj-rail button:hover{background:var(--primary-light);color:var(--primary);}
+.proj-rail button{position:sticky;top:72px;display:flex;align-items:center;justify-content:center;width:12px;height:min(calc(100vh - 104px),100%);padding:0;border:none;border-radius:6px;background:rgba(127,127,127,.16);color:var(--muted);font-size:17px;font-weight:700;line-height:1;cursor:pointer;opacity:0;transition:background .12s,color .12s,opacity .15s;}
+.proj-rail button:hover,.proj-rail button:focus-visible{opacity:1;background:var(--primary-light);color:var(--primary);}
+@media(hover:none){.proj-rail button{opacity:1;}}
 .proj-rail span{display:block;transition:transform .15s;}
 .projects-wrap.proj-sidebar-collapsed .proj-rail span{transform:rotate(180deg);}
 @media(min-width:921px) and (max-width:1180px){.projects-wrap.proj-has-side .proj-rail span{transform:rotate(180deg);}.projects-wrap.proj-has-side.proj-nav-open .proj-rail span{transform:none;}}
@@ -1440,6 +1441,11 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 @media(max-width:560px){.tk-week{gap:4px;}.tk-day{padding:6px;}.tk-day .tk-sub{display:none;}.tk-day .tk-cnt{font-size:10px;}}
 .rem-mgr-item .rem-mgr-title{min-width:120px;}
 .dp-rem{position:absolute;right:6px;max-width:46%;height:16px;line-height:14px;font-size:10px;padding:0 7px 0 4px;border-radius:8px;background:var(--med-bg);color:var(--med);border:1px solid var(--med);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;z-index:3;transform:translateY(-8px);display:flex;align-items:center;gap:3px;}
+.dp-rem-tm{flex:none;}
+.dp-rem-t{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.dp-rem-row{position:absolute;right:6px;max-width:62%;display:flex;justify-content:flex-end;align-items:flex-start;gap:3px;z-index:3;transform:translateY(-8px);pointer-events:none;}
+.dp-rem-row .dp-rem{position:relative;right:auto;transform:none;max-width:none;flex:0 1 auto;min-width:0;pointer-events:auto;}
+.dp-rem-row .dp-rem-more{flex:none;padding:0 6px;font-weight:700;}
 .dp-rem svg{width:10px;height:10px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .rem-flash{animation:remFlash 1.3s ease;}
 @keyframes remFlash{0%{background:rgba(247,146,30,.4);}100%{background:transparent;}}
@@ -2121,7 +2127,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.92.1</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.93.1</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2129,7 +2135,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.92.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.93.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -5928,7 +5934,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.92.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.93.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -9648,11 +9654,35 @@ function remMarkerOn(r,ds){
   }
   return true;
 }
+function remPillHtml(r,st){
+  var t=remFmtTime(r.time);
+  return'<div class="dp-rem"'+(st?' style="'+st+'"':'')+' onmousedown="event.stopPropagation()" onclick="event.stopPropagation();remOpen(\''+escA(r.id)+'\')" title="Reminder: '+escH(t+' '+r.title)+'"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dp-rem-tm">'+escH(t)+'</span><span class="dp-rem-t">'+escH(r.title)+'</span></div>';
+}
+function remMore(e){
+  var ids=(e.currentTarget.dataset.ids||'').split(','),all=getReminders();
+  var items=ids.map(function(id){return all.filter(function(r){return r.id===id;})[0];}).filter(Boolean).map(function(r){
+    return{n:escH(remFmtTime(r.time)+'  '+r.title),h:'',fn:function(){remOpen(r.id);}};
+  });
+  tkMenu(e,'remmore',items);
+}
 function remMarkersHtml(ds){
-  return getReminders().filter(function(r){return remMarkerOn(r,ds);}).map(function(r){
+  var list=[];
+  getReminders().filter(function(r){return remMarkerOn(r,ds);}).forEach(function(r){
     var m=remTimeMin(r.time);
-    if(m===null||m<DP_GRID_START||m>DP_GRID_END)return'';
-    return'<div class="dp-rem" style="top:'+((m-DP_GRID_START)*DP_PX_PER_MIN)+'px" onmousedown="event.stopPropagation()" onclick="event.stopPropagation();remOpen(\''+escA(r.id)+'\')" title="Reminder: '+escH(r.title)+'"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'+escH(remFmtTime(r.time))+' '+escH(r.title)+'</div>';
+    if(m===null||m<DP_GRID_START||m>DP_GRID_END)return;
+    list.push({r:r,m:m});
+  });
+  list.sort(function(a,b){return a.m-b.m||String(a.r.title).localeCompare(String(b.r.title));});
+  /* pills are 16px tall: reminders closer than that share one row instead of stacking on top of each other */
+  var span=17/DP_PX_PER_MIN,groups=[];
+  list.forEach(function(x){var g=groups[groups.length-1];if(g&&x.m-g[0].m<span)g.push(x);else groups.push([x]);});
+  return groups.map(function(g){
+    var top=(g[0].m-DP_GRID_START)*DP_PX_PER_MIN;
+    if(g.length===1)return remPillHtml(g[0].r,'top:'+top+'px');
+    var shown=g.length>2?g.slice(0,2):g;
+    var h=shown.map(function(x){var off=Math.round((x.m-g[0].m)*DP_PX_PER_MIN);return remPillHtml(x.r,off?'margin-top:'+off+'px':'');}).join('');
+    if(g.length>2)h+='<div class="dp-rem dp-rem-more" data-ids="'+escH(g.map(function(x){return x.r.id;}).join(','))+'" onmousedown="event.stopPropagation()" onclick="remMore(event)" title="'+g.length+' reminders around '+escH(remFmtTime(g[0].r.time))+' - click to list them all">+'+(g.length-2)+'</div>';
+    return'<div class="dp-rem-row" style="top:'+top+'px">'+h+'</div>';
   }).join('');
 }
 

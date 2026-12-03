@@ -5,6 +5,21 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.93.1] — 2026-12-03
+
+### Changed
+- Projects tab: the left-edge strip that shows or hides the project list is now invisible until you hover over it (or reach it with the Tab key). The clickable area and its place on the far left are unchanged. On touch screens without a mouse it stays visible.
+
+---
+
+## [0.93.0] — 2026-12-03
+
+### Changed
+- Plan Day: reminders at the same or nearby times (less than about 20 minutes apart) no longer sit on top of each other. They line up side by side on the timeline at their own times, and each one can still be clicked. Every pill keeps its time visible and shortens the title to fit; hover a pill to see the full title.
+- When 3 or more reminders clash, the first 2 are shown with a "+N" pill. Click it for a list of all of them, then pick one to open it.
+
+---
+
 ## [0.92.1] — 2026-12-03
 
 ### Changed
