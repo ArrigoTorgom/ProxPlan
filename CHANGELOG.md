@@ -5,6 +5,31 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.97.0] — 2026-12-04
+
+### Added
+- Timesheet: a Balances card under Planned day shows two tiles.
+  - Leave balance: days today, plus what's left after booked leave (or what has been accrued and taken). It has a Details button that opens the leave breakdown in Settings, or a Set up leave button if no starting balance has been entered.
+  - Overtime balance: the balance with hours worked and recovered. "Clear or recover" opens the recovery panel inside the card.
+  - Each tile follows its feature switch, and the card hides when both Leave and Overtime are switched off.
+
+### Changed
+- The leave chip has moved out of the Log Time header, and the overtime balance has moved out of the Log history header, into the new Balances card.
+
+---
+
+## [0.96.0] — 2026-12-04
+
+### Changed
+- Timesheet, Log history list: when the table is narrower than 600px, the Notes column shrinks to a small button on each row instead of squeezing the notes into tall wrapped text.
+  - The button shows a note icon when the day has notes, or "⋯" when it doesn't.
+  - Hover it to see the note. Click it for a popup with the full note plus the Edit and Delete actions; the popup opens above the row when there's no room below.
+  - On narrow tables the Date column is also slimmer, and the overtime badge moves under the date.
+- Timesheet layout: the gap between Log Time and Planned day now lines up exactly with the gap between the 3rd and 4th day in the strip, measured live, including weeks that show a sixth day. When the strip shows all 7 days the split falls back to 50:50.
+- Timesheet day strip on narrower windows (1023px and under): the day cells are hidden, so the pinned strip is a single compact row with the arrows, date, Today, the week total, and a coloured pill for the selected day (for example "8h to log · Not logged" or "9h of 8h").
+
+---
+
 ## [0.95.0] — 2026-12-03
 
 ### Changed
