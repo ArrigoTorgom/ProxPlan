@@ -5,6 +5,17 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.98.6] — 2026-12-04
+
+### Changed
+- Timesheet: the day status on the folded strip ("5h of 8h · Today · Unsaved") is calmer and moved to the right, next to the week summary.
+  - It's now plain text with a small coloured dot (green logged, amber short or unsaved, red missing), instead of a tinted pill.
+  - Fixed a thick dashed orange border that the unsaved day-card style was adding to it by mistake.
+  - Also applies at narrower windows, where this status line always shows.
+- Planned day card: the "Import to Log Time" button now sits flush in the right end of the planned-hours box, so its right edge lines up with "Add all to notes" above it.
+
+---
+
 ## [0.98.5] — 2026-12-04
 
 ### Fixed

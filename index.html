@@ -908,14 +908,13 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .hnp-txt i{color:var(--muted);}
 .hnp-acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;}
 .hnp-acts:empty{display:none;}
-.tss-sel{display:none;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--bg);color:var(--muted);white-space:nowrap;}
-.tss-sel.tss-ok{color:#15803d;background:rgba(22,163,74,.12);}
-.tss-sel.tss-short,.tss-sel.tss-draft{color:#b45309;background:rgba(217,119,6,.12);}
-.tss-sel.tss-miss{color:var(--high);background:rgba(220,38,38,.1);}
-body.app-dark .tss-sel.tss-ok{color:#4ade80;}
-body.app-dark .tss-sel.tss-short,body.app-dark .tss-sel.tss-draft{color:#fbbf24;}
-@media(prefers-color-scheme:dark){body:not(.app-light) .tss-sel.tss-ok{color:#4ade80;}body:not(.app-light) .tss-sel.tss-short,body:not(.app-light) .tss-sel.tss-draft{color:#fbbf24;}}
-@media(max-width:1023px){#panelTracker .tss-days{display:none;}#panelTracker .tss-sel{display:inline-block;}}
+.tss-sel{display:none;margin-left:auto;font-size:12px;font-weight:500;padding:0;border:0;border-radius:0;background:none;color:var(--text);white-space:nowrap;}
+.tss-sel::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--border);margin-right:6px;vertical-align:1px;}
+.tss-sel.tss-ok::before{background:#16a34a;}
+.tss-sel.tss-short::before,.tss-sel.tss-draft::before{background:#d97706;}
+.tss-sel.tss-miss::before{background:var(--high);}
+#panelTracker #tsStrip.tss-min .tss-wk{margin-left:0;padding-left:12px;border-left:1px solid var(--border);}
+@media(max-width:1023px){#panelTracker .tss-days{display:none;}#panelTracker .tss-sel{display:inline-block;}#panelTracker .tss-wk{margin-left:0;padding-left:12px;border-left:1px solid var(--border);}}
 #panelTracker #tsStrip{padding-top:12px;padding-bottom:12px;}
 #panelTracker #tsStrip::after{content:'';display:none;position:absolute;left:-1px;right:-1px;bottom:calc(var(--tss-clip,0px) - 1px);height:12px;border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px;pointer-events:none;}
 #panelTracker #tsStrip.tss-clipping::after{display:block;}
@@ -942,7 +941,9 @@ body.app-dark .tsb-big.tsb-neg{color:#f87171;}
 #tourLogTimeCard .save-row{flex-wrap:wrap;row-gap:10px;}
 #tourLogTimeCard .lt-opts{order:9;margin-left:auto;display:flex;align-items:center;gap:8px;}
 #tourLogTimeCard .lt-opts .act-toggle-btn{padding:7px 10px;font-size:13px;}
-#tsDayCard .import-row{margin:6px 0 10px;padding:6px 6px 6px 12px;}
+#tsDayCard .import-row{margin:6px 0 10px;padding:0 0 0 12px;align-items:stretch;overflow:hidden;}
+#tsDayCard .import-row .import-text{align-self:center;padding:7px 0;}
+#tsDayCard .import-row .btn{border-radius:0;flex-shrink:0;}
 .tss-hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .tss-hdr input[type=date]{border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:13px;outline:none;height:26px;box-sizing:border-box;}
 .tss-hdr input[type=date]:focus{border-color:var(--primary);}
@@ -956,7 +957,7 @@ body.app-dark .tsb-big.tsb-neg{color:#f87171;}
 .tss-short .tss-bar i{background:#d97706;}
 .tss-short .tk-cnt{color:#b45309;}
 .tss-draft .tss-bar i{background:#d97706;opacity:.5;}
-.tss-draft{border-style:dashed;}
+.tss-days .tss-draft{border-style:dashed;}
 .tss-miss .tk-sub{color:var(--high);font-weight:600;}
 body.app-dark .tss-ok .tk-cnt{color:#4ade80;}
 body.app-dark .tss-short .tk-cnt{color:#fbbf24;}
@@ -2240,7 +2241,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.5</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.6</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2248,7 +2249,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.5%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.6%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6187,7 +6188,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.98.5';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.98.6';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
