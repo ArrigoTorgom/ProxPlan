@@ -321,6 +321,9 @@ body.app-dark .leave-pill{background:rgba(34,197,94,.12);color:#4ade80;}
 .hist-repl-table th:first-child,.hist-repl-table td:first-child{padding-left:8px;}
 .hist-repl-table th:last-child,.hist-repl-table td:last-child{padding-right:8px;}
 .hist-repl-table .hist-repl-day{text-align:center;}
+.hist-repl-table tr.hist-repl-aw td.hist-repl-day,.hist-repl-table tr.hist-repl-aw td:last-child{color:#b45309;}
+body.app-dark .hist-repl-table tr.hist-repl-aw td.hist-repl-day,body.app-dark .hist-repl-table tr.hist-repl-aw td:last-child{color:#fbbf24;}
+@media(prefers-color-scheme:dark){body:not(.app-light) .hist-repl-table tr.hist-repl-aw td.hist-repl-day,body:not(.app-light) .hist-repl-table tr.hist-repl-aw td:last-child{color:#fbbf24;}}
 .hist-repl-table tr.hist-repl-ot-head td{padding-top:16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--border);}
 #historyReplicon{container-type:inline-size;}
 .hist-repl-table .d-short{display:none;}
@@ -2025,7 +2028,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
         <button id="histViewList" class="active" onclick="setHistoryView('list')">List</button>
         <button id="histViewReplicon" onclick="setHistoryView('replicon')">Week</button>
       </div>
-      <button id="actToggleBtn" onclick="toggleActivityBadges()" class="btn secondary-btn sm act-toggle-btn" title="Show/hide activity in badges">Activity<span class="act-toggle-pill"><span class="act-toggle-knob"></span></span></button><button id="otSplitBtn" onclick="toggleOtSplit()" class="btn secondary-btn sm act-toggle-btn ft-overtime" style="display:none" title="Take hours beyond each day's working hours out of the weekly grid and list them separately as overtime, so the grid stays within what Replicon allows">Overtime separate<span class="act-toggle-pill"><span class="act-toggle-knob"></span></span></button><button class="btn secondary-btn sm" onclick="openExportModal()">Export</button>
+      <button id="actToggleBtn" onclick="toggleActivityBadges()" class="btn secondary-btn sm act-toggle-btn" title="Show/hide activity in badges">Activity<span class="act-toggle-pill"><span class="act-toggle-knob"></span></span></button><button id="otSplitBtn" onclick="toggleOtSplit()" class="btn secondary-btn sm act-toggle-btn ft-overtime" style="display:none" title="Fit each day to its working hours for Replicon: hours beyond them are listed separately as Overtime, and short days are topped up by the breaks and out-of-office time recorded in Plan Day, listed separately as a negative Away block">Split to working hours<span class="act-toggle-pill"><span class="act-toggle-knob"></span></span></button><button class="btn secondary-btn sm" onclick="openExportModal()">Export</button>
     </div>
     
     <table class="log-table" id="historyListTable">
@@ -2230,7 +2233,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.97.0</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.0</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2238,7 +2241,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.97.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6151,7 +6154,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.97.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.98.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6213,7 +6216,7 @@ function renderHistoryReplicon(){
   var parts=key.split('-W');
   var yr=parseInt(parts[0]),wn=parseInt(parts[1]);
   var b=weekBounds(wn,yr);
-  var w=weeks[key]||{num:wn,year:yr,bounds:b,rows:{},otRows:{}};
+  var w=weeks[key]||{num:wn,year:yr,bounds:b,rows:{},otRows:{},awRows:{}};
   var lbl=document.getElementById('histReplWeekLabel');
   if(lbl)lbl.textContent='Week '+wn+': '+fmtShort(b.mon)+' - '+fmtShort(b.fri);
   var DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -6236,23 +6239,28 @@ function renderHistoryReplicon(){
   var byName=function(a,b){return a.proj.localeCompare(b.proj)||a.activity.localeCompare(b.activity);};
   var rows=Object.values(w.rows).sort(byName);
   var otRows=_sp?Object.values(w.otRows||{}).sort(byName):[];
+  var awRows=_sp?Object.values(w.awRows||{}).sort(byName):[];
   var tbody=document.getElementById('historyReplBody');
   if(!tbody)return;
-  if(!rows.length&&!otRows.length){tbody.innerHTML='<tr><td colspan="11"><div class="empty-state">No entries this week</div></td></tr>';return;}
+  if(!rows.length&&!otRows.length&&!awRows.length){tbody.innerHTML='<tr><td colspan="11"><div class="empty-state">No entries this week</div></td></tr>';return;}
   var ft=function(v){return _sp?String(parseFloat(v.toFixed(2))):v.toFixed(1);};
   var fh=function(v){return v>0.004?ft(v):'';};
-  function section(rs,label){
+  function section(rs,label,neg){
+    var sg=neg?'&minus;':'';
+    var fx=function(v){var s=fh(v);return s?sg+s:'';};
+    var tx=function(v){return(v>0.004?sg:'')+ft(v);};
     var bodyHtml=rs.map(function(r){
-      var vals=groups.map(function(g){return'<td class="hist-repl-day">'+fh(grpSum(r,g))+'</td>';}).join('');
+      var vals=groups.map(function(g){return'<td class="hist-repl-day">'+fx(grpSum(r,g))+'</td>';}).join('');
       var total=Object.values(r.days).reduce(function(s,v){return s+v;},0);
-      return'<tr><td>'+escH(r.proj)+'</td>'+(wideW?'<td style="color:var(--muted)">'+(escH(_codes[r.proj]||'')||'-')+'</td>':'')+'<td style="color:var(--muted)">'+(r.activity?escH(r.activity):'-')+'</td>'+vals+'<td style="text-align:right;font-weight:600">'+ft(total)+'</td></tr>';
+      return'<tr'+(neg?' class="hist-repl-aw"':'')+'><td>'+escH(r.proj)+'</td>'+(wideW?'<td style="color:var(--muted)">'+(escH(_codes[r.proj]||'')||'-')+'</td>':'')+'<td style="color:var(--muted)">'+(r.activity?escH(r.activity):'-')+'</td>'+vals+'<td style="text-align:right;font-weight:600">'+tx(total)+'</td></tr>';
     }).join('');
     var grpTotals=groups.map(function(g){return rs.reduce(function(s,r){return s+grpSum(r,g);},0);});
     var grandTotal=grpTotals.reduce(function(s,v){return s+v;},0);
-    return bodyHtml+'<tr class="hist-repl-totals"><td colspan="'+(wideW?3:2)+'">'+label+'</td>'+grpTotals.map(function(t){return'<td class="hist-repl-day">'+fh(t)+'</td>';}).join('')+'<td style="text-align:right">'+ft(grandTotal)+'</td></tr>';
+    return bodyHtml+'<tr class="hist-repl-totals'+(neg?' hist-repl-aw':'')+'"><td colspan="'+(wideW?3:2)+'">'+label+'</td>'+grpTotals.map(function(t){return'<td class="hist-repl-day">'+fx(t)+'</td>';}).join('')+'<td style="text-align:right">'+tx(grandTotal)+'</td></tr>';
   }
   var out=section(rows,_sp?'Total, working hours':'Total');
   if(otRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="11">Overtime: outside working hours, not for Replicon</td></tr>'+section(otRows,'Total overtime');
+  if(awRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="11">Away: breaks and out of office used to top up short days, not for Replicon</td></tr>'+section(awRows,'Total away',true);
   tbody.innerHTML=out;
 }
 // -- Overtime balance: overtime logged on past days, less what has been recovered (time off or paid out) --
@@ -11394,7 +11402,7 @@ function weekBounds(wn,yr){var jan4=new Date(yr,0,4);var dow=(jan4.getDay()+6)%7
 function fmtShort(d){var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}
 function _fmtH(v){var s=parseFloat(v.toFixed(2));return s===0?'':String(s);}
 var _exportSelectedWeeks={};
-// split=true moves each day's hours beyond its working hours into otRows, shared out across that day's lines in proportion (the overtime is a day total, not tied to a project)
+// split=true fits each day to its working hours: hours beyond them move into otRows; a short day is topped up by the away time recorded in Plan Day (otAwayHrs, capped at the shortfall), kept in awRows. Both are shared out across that day's lines in proportion
 function computeExportWeeks(split){
   var logs=getLogs();
   var weeks={};
@@ -11408,7 +11416,7 @@ function computeExportWeeks(split){
   logs.forEach(function(l){
     var wk=isoWeekNum(l.date);
     var key=wk[0]+'-W'+String(wk[1]).padStart(2,'0');
-    if(!weeks[key]){var b=weekBounds(wk[1],wk[0]);weeks[key]={num:wk[1],year:wk[0],bounds:b,rows:{},otRows:{}};}
+    if(!weeks[key]){var b=weekBounds(wk[1],wk[0]);weeks[key]={num:wk[1],year:wk[0],bounds:b,rows:{},otRows:{},awRows:{}};}
     var W=weeks[key];
     var lines=[];
     Object.keys(l.allocs).forEach(function(proj){
@@ -11424,9 +11432,17 @@ function computeExportWeeks(split){
         norm=lines.map(function(x){return r2(x.h*wh/tot);});
         var diff=r2(wh-norm.reduce(function(s,v){return s+v;},0));
         if(diff!==0){var bi=0;lines.forEach(function(x,i){if(x.h>lines[bi].h)bi=i;});norm[bi]=Math.max(0,r2(norm[bi]+diff));}
+      }else{
+        var aw=r2(otAwayHrs(l.date,tot,wh));
+        if(aw>0.004){
+          var tg=r2(tot+aw);
+          norm=lines.map(function(x){return r2(x.h*tg/tot);});
+          var diff2=r2(tg-norm.reduce(function(s,v){return s+v;},0));
+          if(diff2!==0){var bj=0;lines.forEach(function(x,i){if(x.h>lines[bj].h)bj=i;});norm[bj]=r2(norm[bj]+diff2);}
+        }
       }
     }
-    lines.forEach(function(x,i){add(W,'rows',x.p,x.a,l.date,norm[i]);add(W,'otRows',x.p,x.a,l.date,r2(x.h-norm[i]));});
+    lines.forEach(function(x,i){add(W,'rows',x.p,x.a,l.date,norm[i]);add(W,'otRows',x.p,x.a,l.date,r2(x.h-norm[i]));add(W,'awRows',x.p,x.a,l.date,r2(norm[i]-x.h));});
   });
   return weeks;
 }
@@ -11460,7 +11476,7 @@ function exportByWeek(){
   var out=[];
   var _codes={};
   getAllProjects().forEach(function(p){var c=String(p.code||'').trim();if(c)_codes[p.name]=c;});
-  var hasCode=sortedKeys.some(function(k){return Object.values(weeks[k].rows).concat(Object.values(weeks[k].otRows||{})).some(function(r){return _codes[r.proj];});});
+  var hasCode=sortedKeys.some(function(k){return Object.values(weeks[k].rows).concat(Object.values(weeks[k].otRows||{})).concat(Object.values(weeks[k].awRows||{})).some(function(r){return _codes[r.proj];});});
   function lead(task,proj,billing,act,code){return hasCode?[task,proj,code,billing,act]:[task,proj,billing,act];}
   sortedKeys.forEach(function(key){
     var w=weeks[key];var b=w.bounds;
@@ -11485,6 +11501,16 @@ function exportByWeek(){
         out.push(lead('',r.proj,'',r.activity,_codes[r.proj]||'').concat(ovals).concat([_fmtH(ototal)]));
       });
     }
+    var _awr=Object.values(w.awRows||{}).sort(function(a,b){return a.proj.localeCompare(b.proj)||a.activity.localeCompare(b.activity);});
+    if(_awr.length){
+      var _neg=function(v){var s=_fmtH(v);return s?'-'+s:'';};
+      out.push(lead('Away: breaks and out of office used to top up short days, not for Replicon','','','','').concat(dayHdrs).concat(['Total']));
+      _awr.forEach(function(r){
+        var avals=days.map(function(d){return _neg(r.days[isoStr(d)]||0);});
+        var atotal=Object.values(r.days).reduce(function(s,v){return s+v;},0);
+        out.push(lead('',r.proj,'',r.activity,_codes[r.proj]||'').concat(avals).concat([_neg(atotal)]));
+      });
+    }
     out.push([]); // blank separator
   });
   var csv=out.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
@@ -11505,7 +11531,7 @@ function exportByWeek(){
       <label class="export-opt">
         <input type="radio" name="exportMode" value="week" onchange="toggleExportWeekPicker()">
         <div><div class="export-opt-title">By Week — Replicon</div>
-        <div class="export-opt-desc">One row per project entry, grouped by ISO week (e.g. Week 28: 6 Jul – 10 Jul 2026) — easy to copy into Replicon week by week. Includes a Code column when your projects have a Project / Tender Code</div><div class="export-opt-desc" id="exportOtNote" style="display:none;color:var(--primary);margin-top:4px">Overtime separate is on: hours beyond each day's working hours are listed in their own Overtime block under each week, not in the weekly rows.</div></div>
+        <div class="export-opt-desc">One row per project entry, grouped by ISO week (e.g. Week 28: 6 Jul – 10 Jul 2026) — easy to copy into Replicon week by week. Includes a Code column when your projects have a Project / Tender Code</div><div class="export-opt-desc" id="exportOtNote" style="display:none;color:var(--primary);margin-top:4px">Split to working hours is on: the weekly rows are fitted to each day's working hours. Hours beyond them are listed in an Overtime block, and breaks or out-of-office time used to top up short days in a negative Away block, under each week.</div></div>
       </label>
     </div>
     <div id="exportWeekPicker" style="display:none;margin-top:4px">

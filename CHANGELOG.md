@@ -5,6 +5,20 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.98.0] — 2026-12-04
+
+### Added
+- Log history, Week view: when the split toggle is on, a short day is now topped up to its working hours by the breaks and out-of-office time recorded in Plan Day. The top-up is shared across that day's projects in proportion, so the weekly rows match what Replicon expects.
+  - The top-up is listed under each week in a new negative Away block (shown in amber), below the Overtime block. Neither block is for Replicon.
+  - Only recorded away time counts, capped at the shortfall, using the same rule as the overtime balance. A short day with nothing recorded stays short, so a missed entry isn't hidden.
+
+### Changed
+- The "Overtime separate" toggle is now called "Split to working hours". Its tooltip and the note in the Export dialog explain both blocks.
+- The Replicon CSV export follows the toggle and includes the Away block with negative figures.
+- With the toggle off, the Week view still shows your real logged hours. The overtime balance is unchanged.
+
+---
+
 ## [0.97.0] — 2026-12-04
 
 ### Added
