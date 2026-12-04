@@ -5,6 +5,16 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.98.5] — 2026-12-04
+
+### Fixed
+- Snooze menus (reminders on This Week, task reminders and task date menus) no longer get cut off at the right edge of the window.
+  - When a menu would run off the right, it now lines up with the right edge of its button instead. The scrollbar is no longer counted as usable space.
+  - Opening "Pick a time..." re-checks the position, so the expanded menu also stays on screen, including when it opens above the button near the bottom of the window.
+- The activity drop-down, the Timesheet notes pop-up and the table right-click menu also leave room for the scrollbar.
+
+---
+
 ## [0.98.4] — 2026-12-04
 
 ### Changed

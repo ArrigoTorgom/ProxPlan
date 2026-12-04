@@ -2240,7 +2240,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.4</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.5</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2248,7 +2248,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.4%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.5%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4662,7 +4662,7 @@ function cbRender(inp,showAll){
   var r=inp.getBoundingClientRect(),h=Math.min(d.scrollHeight,200);
   var top=r.bottom+4;
   if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-4);
-  d.style.left=Math.max(8,Math.min(r.left,window.innerWidth-d.offsetWidth-8))+'px';
+  d.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-d.offsetWidth-8))+'px';
   d.style.top=top+'px';
   var hl=d.querySelector('.cb-hl');if(hl&&hl.scrollIntoView)hl.scrollIntoView({block:'nearest'});
 }
@@ -6187,7 +6187,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.98.4';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.98.5';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6436,7 +6436,7 @@ function histNotePop(e,btn){
   p.addEventListener('click',function(ev){ev.stopPropagation();if(ev.target.closest('button'))p.remove();});
   document.body.appendChild(p);
   var r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
-  p.style.left=Math.max(8,Math.min(r.right-w,window.innerWidth-w-8))+'px';
+  p.style.left=Math.max(8,Math.min(r.right-w,document.documentElement.clientWidth-w-8))+'px';
   p.style.top=(r.bottom+4+h>window.innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+'px';
 }
 document.addEventListener('click',function(){var p=document.getElementById('histNotePop');if(p)p.remove();});
@@ -6916,16 +6916,12 @@ function tkMenu(e,k,items,pick){
     var row=document.createElement('div');
     row.className='snz-pick';
     row.innerHTML='<input type="'+pick.type+'"'+(pick.attrs||'')+' value="'+(pick.value||'')+'"><button class="btn primary-btn sm">Set</button>';
-    pk.onclick=function(ev){ev.stopPropagation();row.classList.toggle('open');var i=row.querySelector('input');if(i)i.focus();};
+    pk.onclick=function(ev){ev.stopPropagation();row.classList.toggle('open');popFit(el);var i=row.querySelector('input');if(i)i.focus();};
     row.querySelector('button').onclick=function(ev){ev.stopPropagation();var v=row.querySelector('input').value;closeTkMenu();if(v!=='')pick.fn(v);};
     el.appendChild(pk);el.appendChild(row);
   }
   document.body.appendChild(el);
-  var r=btn.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
-  el.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
-  var top=r.bottom+4;
-  if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-4);
-  el.style.top=top+'px';
+  popFit(el,btn.getBoundingClientRect());
   _tkm={k:k,el:el,
     outside:function(ev){if(!el.contains(ev.target)&&!btn.contains(ev.target))closeTkMenu();},
     key:function(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();closeTkMenu();}}
@@ -8292,7 +8288,7 @@ function tblMenu(e){
   });
   document.body.appendChild(el);
   var w=el.offsetWidth,h=el.offsetHeight;
-  el.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-w-8))+'px';
+  el.style.left=Math.max(8,Math.min(e.clientX,document.documentElement.clientWidth-w-8))+'px';
   el.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-h-8))+'px';
   _tbl={el:el,
     out:function(ev){if(!el.contains(ev.target))tblClose();},
@@ -9601,6 +9597,19 @@ function remDone(id){
   remRefresh();
 }
 var _snm=null;
+// keep a popup menu fully on screen (vertical scrollbar excluded): under its button, left-aligned or right-aligned to it, above it when there is no room below; call again with no rect to re-fit after it grows
+function popFit(el,r){
+  if(r)el._anc=r;else r=el._anc;
+  if(!el||!r)return;
+  var de=document.documentElement,vw=de.clientWidth||window.innerWidth,vh=de.clientHeight||window.innerHeight;
+  el.style.maxHeight=(vh-16)+'px';el.style.overflowY='auto';
+  var w=el.offsetWidth,h=el.offsetHeight;
+  var left=r.left;if(left+w>vw-8)left=r.right-w;
+  left=Math.max(8,Math.min(left,vw-w-8));
+  var top=r.bottom+4;
+  if(top+h>vh-8)top=(r.top-h-4>=8)?r.top-h-4:Math.max(8,vh-h-8);
+  el.style.left=left+'px';el.style.top=top+'px';
+}
 function closeSnoozeMenu(){
   if(!_snm)return;
   document.removeEventListener('click',_snm.outside,true);
@@ -9644,15 +9653,11 @@ function openSnoozeMenu(e,id){
   row.className='snz-pick';
   var dflt=new Date(tom);
   row.innerHTML='<input type="datetime-local" value="'+snzIso(dflt)+'"><button class="btn primary-btn sm">Set</button>';
-  pk.onclick=function(ev){ev.stopPropagation();row.classList.toggle('open');};
+  pk.onclick=function(ev){ev.stopPropagation();row.classList.toggle('open');popFit(el);};
   row.querySelector('button').onclick=function(ev){ev.stopPropagation();remSnoozeTo(id,row.querySelector('input').value);};
   el.appendChild(pk);el.appendChild(row);
   document.body.appendChild(el);
-  var r=btn.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
-  var left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
-  var top=r.bottom+4;
-  if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-4);
-  el.style.left=left+'px';el.style.top=top+'px';
+  popFit(el,btn.getBoundingClientRect());
   _snm={id:id,el:el,
     outside:function(ev){if(!el.contains(ev.target)&&!btn.contains(ev.target))closeSnoozeMenu();},
     key:function(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();closeSnoozeMenu();}}
@@ -9965,7 +9970,7 @@ function openTaskRemindMenu(e,taskId){
   var row=document.createElement('div');
   row.className='snz-pick';
   row.innerHTML='<input type="datetime-local" value="'+localIsoDate(tm)+'T09:00"><button class="btn primary-btn sm">Set</button>';
-  pk.onclick=function(ev){ev.stopPropagation();row.classList.toggle('open');};
+  pk.onclick=function(ev){ev.stopPropagation();row.classList.toggle('open');popFit(el);};
   row.querySelector('button').onclick=function(ev){
     ev.stopPropagation();
     var v=row.querySelector('input').value;
@@ -9973,11 +9978,7 @@ function openTaskRemindMenu(e,taskId){
   };
   el.appendChild(pk);el.appendChild(row);
   document.body.appendChild(el);
-  var r=btn.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
-  el.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
-  var top=r.bottom+4;
-  if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-4);
-  el.style.top=top+'px';
+  popFit(el,btn.getBoundingClientRect());
   _trm={id:taskId,el:el,
     outside:function(ev){if(!el.contains(ev.target)&&!btn.contains(ev.target))closeTaskRemind();},
     key:function(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();closeTaskRemind();}}
