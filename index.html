@@ -916,6 +916,12 @@ body.app-dark .tss-sel.tss-ok{color:#4ade80;}
 body.app-dark .tss-sel.tss-short,body.app-dark .tss-sel.tss-draft{color:#fbbf24;}
 @media(prefers-color-scheme:dark){body:not(.app-light) .tss-sel.tss-ok{color:#4ade80;}body:not(.app-light) .tss-sel.tss-short,body:not(.app-light) .tss-sel.tss-draft{color:#fbbf24;}}
 @media(max-width:1023px){#panelTracker .tss-days{display:none;}#panelTracker .tss-sel{display:inline-block;}}
+#panelTracker #tsStrip.tss-min{padding-top:8px;padding-bottom:8px;}
+#panelTracker #tsStrip.tss-min .tss-days{display:none;}
+#panelTracker #tsStrip.tss-min .tss-sel{display:inline-block;cursor:pointer;}
+#panelTracker #tsStrip.tss-min .tss-sel:hover{text-decoration:underline;}
+#panelTracker #tsStrip.tss-min .tss-hdr{animation:tssMinIn .18s ease-out;}
+@keyframes tssMinIn{from{opacity:.4;}to{opacity:1;}}
 .ts-bal .card-title{margin-bottom:10px;}
 .tsb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
 .tsb-tile{border:1px solid var(--border);border-radius:8px;padding:10px 12px;min-width:0;}
@@ -1955,7 +1961,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
       <input type="date" id="entryDate">
       <button class="dp-nav-btn" onclick="tsShiftDay(1)" title="Next day">&#8250;</button>
       <button class="btn secondary-btn sm" id="tssToday" onclick="tsGoDate(todayStr())">Today</button>
-      <span class="tss-sel" id="tssSel"></span>
+      <span class="tss-sel" id="tssSel" onclick="tsStripPeek()"></span>
       <span class="tss-wk" id="tssWeek"></span>
     </div>
     <div class="tss-days" id="tssDays"></div>
@@ -2233,7 +2239,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.0</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.1</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2241,7 +2247,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4951,6 +4957,7 @@ function renderTsStrip(){
   var sp=document.getElementById('tssSel'),sc=box.querySelector('.tk-day.on');
   if(sp&&sc){var sub=sc.querySelector('.tk-sub').textContent.split(String.fromCharCode(160)).join('').trim();sp.className='tss-sel '+(sc.className.match(/tss-[a-z]+/)||[''])[0];sp.innerHTML=escH(sc.querySelector('.tk-cnt').textContent)+(sub?' &middot; '+escH(sub):'');}
   tsAlignSplit();
+  tsStripMin(true);
 }
 function tsBottom(v){
   if(v){try{localStorage.setItem('plannerTsBottom',v);}catch(e){}}
@@ -6154,7 +6161,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.98.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.98.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6420,6 +6427,26 @@ function tsAlignSplit(){
     w.style.gridTemplateColumns=(Math.round(((a.right+b.left)/2-wr.left-gap/2)*10)/10)+'px minmax(0,1fr)';
   }else w.style.gridTemplateColumns='minmax(0,1fr) minmax(0,1fr)';
 }
+var _tsMin=false;
+function tsStripMin(force){
+  var s=document.getElementById('tsStrip'),w=s&&s.closest('.tracker-wrap');
+  if(!s||!w||!s.offsetParent)return;
+  var on=w.getBoundingClientRect().top<(parseFloat(getComputedStyle(s).top)||72)-24;
+  if(on===_tsMin&&force!==true)return;
+  _tsMin=on;
+  s.classList.remove('tss-min');s.style.marginBottom='';
+  if(!on)return;
+  var h=s.offsetHeight,mb=parseFloat(getComputedStyle(s).marginBottom)||0;
+  s.classList.add('tss-min');
+  s.style.marginBottom=(mb+Math.max(0,h-s.offsetHeight))+'px';
+}
+function tsStripPeek(){
+  var s=document.getElementById('tsStrip'),w=s&&s.closest('.tracker-wrap');
+  if(!s||!w||!s.classList.contains('tss-min'))return;
+  window.scrollBy({top:w.getBoundingClientRect().top-(parseFloat(getComputedStyle(s).top)||72),behavior:'smooth'});
+}
+window.addEventListener('scroll',function(){tsStripMin();},{passive:true});
+window.addEventListener('resize',function(){tsStripMin(true);});
 function tsObserve(){
   if(!window.ResizeObserver)return;
   var ro=new ResizeObserver(function(){tsAlignSplit();tsHistCompact();});

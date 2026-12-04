@@ -5,6 +5,15 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.98.1] — 2026-12-04
+
+### Changed
+- Timesheet: the day strip now folds down to its top row once you scroll past it, at any window width. The day cards are hidden and the selected day's status shows as a small pill. Scrolling back up unfolds it.
+  - The page content doesn't jump when it folds or unfolds.
+  - Click the day pill while it's folded to scroll back up and see all the days.
+
+---
+
 ## [0.98.0] — 2026-12-04
 
 ### Added
