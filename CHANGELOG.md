@@ -5,6 +5,38 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.98.4] — 2026-12-04
+
+### Changed
+- Timesheet: the day strip now folds smoothly. The day cards slide away under the date row at the same rate you scroll and fade out as they go, instead of snapping shut at one point. Scrolling back up brings them back the same way.
+  - Nothing else on the page moves while it folds, which removes the jitter.
+  - The strip is also a little slimmer (less padding above and below).
+  - Once it's fully folded, click the day pill to scroll back up to the full strip, as before.
+
+---
+
+## [0.98.3] — 2026-12-04
+
+### Changed
+- Timesheet: the Log Time card is shorter.
+  - The working hours ("Working hours 8h") now sit in the Log Time title bar.
+  - The hrs / % and Activity toggles moved to the right end of the Save Entry row.
+  - The Import from planned hours bar moved into the Planned day card, under its title, with an "Import to Log Time" button. It only shows when there are planned hours for the day.
+  - If the Planned day card is turned off, the Import bar shows in Log Time as before.
+
+---
+
+## [0.98.2] — 2026-12-04
+
+### Fixed
+- Timesheet: Import from planned hours now creates a separate line for each activity booked under the same project that day. Before, all of a project's hours went onto its first activity.
+  - The activity with the most hours goes on the project's main line and the others are added as extra lines. Blocks with the same activity are added together.
+  - Hours planned without an activity get their own line, so you can fill the activity in.
+  - The import bar says how many activities it will create, e.g. "across 2 projects, 3 activities". Importing again replaces the project's lines rather than adding duplicates.
+  - With Activity switched off in Log Time, each project still imports as a single total.
+
+---
+
 ## [0.98.1] — 2026-12-04
 
 ### Changed
