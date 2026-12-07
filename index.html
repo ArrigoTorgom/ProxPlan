@@ -360,6 +360,8 @@ body.app-dark .hist-repl-table tr.hist-repl-aw td.hist-repl-day,body.app-dark .h
 .alloc-row.dragging{opacity:.4;}
 .alloc-label-arch{display:flex;align-items:baseline;gap:6px;}
 .alloc-lname{overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.alloc-code{font-size:11.5px;color:var(--muted);margin-left:8px;font-weight:500;letter-spacing:.2px;}
+#tourLogTimeCard .alloc-line{padding-right:0;}
 .alloc-archtag{flex:0 0 auto;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0 6px;line-height:1.5;}
 .alloc-row.drop-top::before,.alloc-row.drop-bottom::before{content:'';position:absolute;left:4px;right:4px;height:2px;background:var(--primary);border-radius:1px;z-index:5;}
 .alloc-row.drop-top::before{top:-1px;}
@@ -881,6 +883,22 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 #panelTracker #tsSide{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:14px;min-width:0;}
 #panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-column:1/-1;grid-row:3;}
 #panelTracker .tracker-wrap.ts-noday.ts-nobal #tourLogTimeCard{grid-column:1/-1;}
+@media(min-width:1024px){
+#panelTracker.active .tracker-wrap{column-gap:0;}
+#panelTracker #tourLogTimeCard{align-self:stretch;border-radius:10px 0 0 10px;}
+#panelTracker #tsSide{gap:0;align-self:stretch;background:var(--card);border:1px solid var(--border);border-left:0;border-radius:0 10px 10px 0;box-shadow:3px 1px 3px -2px rgba(0,0,0,.06);}
+#panelTracker #tsSide>.card{border:0;border-radius:0;box-shadow:none;background:none;margin:0;}
+#panelTracker #tourLogTimeCard{border-right:0;margin-right:-1px;}
+#panelTracker #tsSide{position:relative;}
+#panelTracker #tsSide::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:1px;background:linear-gradient(to bottom,transparent,var(--border) 12%,var(--border) 88%,transparent);opacity:.6;pointer-events:none;}
+#panelTracker #tsSide>#tsDayCard{position:relative;}
+#panelTracker #tsSide>#tsDayCard::after{content:'';position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(to right,transparent,var(--border) 10%,var(--border) 90%,transparent);opacity:.6;pointer-events:none;}
+#panelTracker .tracker-wrap.ts-nobal #tsSide>#tsDayCard::after{display:none;}
+body.app-dark #panelTracker #tsSide::before,body.app-dark #panelTracker #tsSide>#tsDayCard::after{opacity:1;}
+@media(prefers-color-scheme:dark){body:not(.app-light) #panelTracker #tsSide::before,body:not(.app-light) #panelTracker #tsSide>#tsDayCard::after{opacity:1;}}
+#panelTracker .tracker-wrap.ts-noday.ts-nobal #tsSide{display:none;}
+#panelTracker .tracker-wrap.ts-noday.ts-nobal #tourLogTimeCard{border-radius:10px;border-right:1px solid var(--border);margin-right:0;}
+}
 @media(max-width:1023px){#panelTracker.active .tracker-wrap{grid-template-columns:minmax(0,1fr);}#panelTracker #tsSide{grid-column:1;grid-row:3;}#panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-row:4;}}
 #tsHoursCard.sum-dash-on .chart-view-label,#tsHoursCard.sum-dash-on #chartViewSel{display:none;}
 .sum-dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;}
@@ -1174,7 +1192,9 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .tk-bar div{height:100%;background:var(--primary);border-radius:3px;}
 .tk-meter.near .tk-bar div{background:#f59e0b;}
 .tk-meter.over .tk-bar div{background:var(--high);}
-.tk-week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 12px;}
+.tk-week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:10px 0 12px;position:sticky;top:62px;z-index:6;background:var(--bg);transition:box-shadow .15s;}
+.tk-week:empty{padding:0;}
+.tk-week.tk-pinned{box-shadow:0 10px 10px -10px rgba(0,0,0,.18);}
 .tk-day{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;transition:border-color .12s,background .12s;}
 .tk-day:hover{border-color:var(--primary);}
 .tk-day b{font-size:12px;font-weight:600;color:var(--text);}
@@ -2241,7 +2261,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.98.7</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.2</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2249,7 +2269,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.98.7%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.2%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -5341,7 +5361,7 @@ function tsArchNames(date){
     return h>0;
   });
 }
-function renderAllocGrid(_ad){var p=getVisibleProjects();var _an=tsArchNames(_ad||(document.getElementById('entryDate')||{}).value);window._tsArchKey=_an.join('|');if(_an.length){var _allp=getProjects();_an.forEach(function(_n){var _q=_allp.find(function(x){return x.name===_n;});if(_q)p=p.concat([Object.assign({},_q,{_arch:1})]);});}var grid=document.getElementById('allocGrid');var tr=document.getElementById('totalRow');if(p.length===0){grid.innerHTML='<div class="no-projects">Add projects above to start logging</div>';tr.style.display='none';return;}tr.style.display='flex';grid.innerHTML=p.map(function(proj,i){var n=proj.name;var unit=trackerMode==='pct'?'%':'h';return'<div class="alloc-row'+(proj._arch?' alloc-arch':'')+'" data-project="'+escA(n)+'">'+'<div class="proj-drag-handle"'+(proj._arch?' style="visibility:hidden"':' onmousedown="startProjDrag(event,\''+escA(n)+'\')"')+' title="Drag to reorder">⋮⋮</div>'+(proj._arch?'<span class="alloc-label alloc-label-arch" title="'+escH(n)+' (archived project)"><span class="alloc-lname">'+escH(n)+'</span><span class="alloc-archtag">archived</span></span>':'<span class="alloc-label" title="'+escH(n)+'">'+escH(n)+'</span>')+'<div class="alloc-lines">'+'<div class="alloc-line">'+'<div class="alloc-act-col">'+
+function renderAllocGrid(_ad){var p=getVisibleProjects();var _an=tsArchNames(_ad||(document.getElementById('entryDate')||{}).value);window._tsArchKey=_an.join('|');if(_an.length){var _allp=getProjects();_an.forEach(function(_n){var _q=_allp.find(function(x){return x.name===_n;});if(_q)p=p.concat([Object.assign({},_q,{_arch:1})]);});}var grid=document.getElementById('allocGrid');var tr=document.getElementById('totalRow');if(p.length===0){grid.innerHTML='<div class="no-projects">Add projects above to start logging</div>';tr.style.display='none';return;}tr.style.display='flex';grid.innerHTML=p.map(function(proj,i){var n=proj.name;var unit=trackerMode==='pct'?'%':'h';return'<div class="alloc-row'+(proj._arch?' alloc-arch':'')+'" data-project="'+escA(n)+'">'+'<div class="proj-drag-handle"'+(proj._arch?' style="visibility:hidden"':' onmousedown="startProjDrag(event,\''+escA(n)+'\')"')+' title="Drag to reorder">⋮⋮</div>'+(proj._arch?'<span class="alloc-label alloc-label-arch" title="'+escH(n)+' (archived project)"><span class="alloc-lname">'+escH(n)+'</span>'+(proj.code?'<span class="alloc-code">'+escH(proj.code)+'</span>':'')+'<span class="alloc-archtag">archived</span></span>':'<span class="alloc-label" title="'+escH(n)+(proj.code?' ('+escH(proj.code)+')':'')+'">'+escH(n)+(proj.code?'<span class="alloc-code">'+escH(proj.code)+'</span>':'')+'</span>')+'<div class="alloc-lines">'+'<div class="alloc-line">'+'<div class="alloc-act-col">'+
 '<div class="alloc-act-wrap"><input type="text" class="alloc-activity-input" data-project="'+escA(n)+'" placeholder="Activity\u2026" autocomplete="off" oninput="showActDropdown(this)" onfocus="showActDropdown(this)" onkeydown="(function(el,e){if(e.key===\'Tab\'){var dd=el.nextElementSibling;var f=dd&&dd.querySelector(\'.act-opt\');if(f&&dd.classList.contains(\'open\')){e.preventDefault();el.value=f.textContent;dd.classList.remove(\'open\');saveDraft();}}})(this,event)" onblur="(function(el){setTimeout(function(){closeActDropdown(el);},150);})(this)"><div class="act-dropdown"></div></div>'
 +'<button class="add-extra-btn" onclick="addExtraLine(this,\''+ escA(n) +'\')">+</button>'+'</div>'+'<div class="alloc-input-wrap"><input type="number" class="alloc-input" data-project="'+escA(n)+'" min="0" max="'+(trackerMode==='pct'?100:24)+'" step="'+(trackerMode==='pct'?5:0.5)+'" value="0" oninput="updateTotal()" onfocus="if(parseFloat(this.value)===0)this.value=\'\' " onblur="if(this.value===\'\')this.value=\'0\'"><span class="alloc-unit">'+unit+'</span></div>'+'</div>'+'</div>'+'</div>'}).join('');updateTotal();document.querySelectorAll('.alloc-act-col').forEach(function(el){el.style.display=_simpleLog?'none':'';});
 document.querySelectorAll('.add-extra-btn').forEach(function(el){el.style.display=_simpleLog?'none':'';});
@@ -6189,7 +6209,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.98.7';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.99.2';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6451,7 +6471,7 @@ function tsAlignSplit(){
   if(window.innerWidth<=1023){w.style.gridTemplateColumns='';return;}
   if(cs.length===5||cs.length===6){
     var a=cs[2].getBoundingClientRect(),b=cs[3].getBoundingClientRect();if(!a.width)return;
-    var wr=w.getBoundingClientRect(),gap=parseFloat(getComputedStyle(w).columnGap)||14;
+    var wr=w.getBoundingClientRect(),gap=0; // one card at >=1024px: no column gap, the divider sits on the gap centre
     w.style.gridTemplateColumns=(Math.round(((a.right+b.left)/2-wr.left-gap/2)*10)/10)+'px minmax(0,1fr)';
   }else w.style.gridTemplateColumns='minmax(0,1fr) minmax(0,1fr)';
 }
@@ -6482,8 +6502,14 @@ function tsStripPeek(){
   if(!s||!w||!s.classList.contains('tss-min'))return;
   window.scrollBy({top:w.getBoundingClientRect().top-(parseFloat(getComputedStyle(s).top)||72),behavior:'smooth'});
 }
-window.addEventListener('scroll',function(){tsStripMin();},{passive:true});
-window.addEventListener('resize',function(){tsStripMin(true);});
+// To Do strip: soft shadow under it once it is pinned below the header
+function tkWeekPin(){
+  var s=document.getElementById('taskWeekStrip');if(!s||!s.offsetParent)return;
+  var on=window.scrollY>0&&s.getBoundingClientRect().top<=(parseFloat(getComputedStyle(s).top)||62)+0.5;
+  if(on!==s.classList.contains('tk-pinned'))s.classList.toggle('tk-pinned',on);
+}
+window.addEventListener('scroll',function(){tsStripMin();tkWeekPin();},{passive:true});
+window.addEventListener('resize',function(){tsAlignSplit();tsStripMin(true);});
 function tsObserve(){
   if(!window.ResizeObserver)return;
   var ro=new ResizeObserver(function(){tsAlignSplit();tsHistCompact();});
@@ -7221,6 +7247,14 @@ function tkCommit(){var a=document.activeElement;if(a&&a.closest&&a.closest('#ta
 function tkRowDown(e,id){
   if(e.button!==0)return;
   if(e.target.closest&&e.target.closest('button,input,textarea,select,a,.task-cb,.tk-click,.subtask-cb'))return;
+  // narrow screens open the detail as an overlay that covers the page, so wait for a plain click (no drag) before opening it
+  if(window.matchMedia&&window.matchMedia('(max-width:920px)').matches){
+    var x0=e.clientX,y0=e.clientY,row=e.currentTarget;
+    var done=function(){document.removeEventListener('mouseup',up,true);document.removeEventListener('dragstart',done,true);};
+    var up=function(ev){done();if(Math.abs(ev.clientX-x0)<6&&Math.abs(ev.clientY-y0)<6&&row&&row.contains(ev.target))tkSelect(id);};
+    document.addEventListener('mouseup',up,true);document.addEventListener('dragstart',done,true);
+    return;
+  }
   tkSelect(id);
 }
 function tkSelect(id){

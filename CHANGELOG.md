@@ -5,6 +5,54 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.99.2] — 2026-12-07
+
+### Fixed
+- Timesheet: the centre divider of the combined card no longer looks like two lines.
+  - The two halves of the card used to meet at a fractional pixel position, leaving a faint seam right next to the divider. The halves now overlap by a pixel so there's no seam.
+  - The right half's shadow no longer spills onto Log Time.
+  - Both inner dividers are lighter and fade out towards their ends.
+
+---
+
+## [0.99.1] — 2026-12-07
+
+### Changed
+- Timesheet, Log Time: the activity and hours fields now line up on the right with the All Groups filter and the Subtotal, closing the empty gap before the divider.
+- Log Time lines show each project's code (where one is set) in small grey text after the project name, including archived projects.
+- The divider lines inside the combined card are softer and stop short of the card's outer border at both ends. In dark mode they keep full strength, because the dark border colour is already subtle.
+
+---
+
+## [0.99.0] — 2026-12-07
+
+### Changed
+- Timesheet (windows 1024px and wider): Log Time, Planned day and Balances are now one card instead of three, lined up with the day strip above.
+  - The divider between Log Time and the right-hand side sits on the centre of the gap between the Wed and Thu day cards, and stays there as the window is resized.
+  - "Log Time" lines up with the left edge of the Mon card. The right-hand content (Notes buttons, Add all to notes, balance tiles) lines up with the right edge of the Fri card.
+  - Planned day and Balances are separated by a thin line rather than a gap.
+  - If both Planned day and Balances are switched off, Log Time fills the card on its own. Narrower windows keep the separate stacked cards.
+
+---
+
+## [0.98.9] — 2026-12-07
+
+### Fixed
+- To Do, narrow windows (920px and under): dragging a task onto a day works again. The task detail used to open as an overlay as soon as you pressed on a task, so its backdrop covered the day strip before the drag began.
+  - In narrow windows the detail now opens only on a plain click. Pressing and dragging leaves it closed.
+  - Wider windows are unchanged: the detail still opens in the side column as soon as you press.
+
+---
+
+## [0.98.8] — 2026-12-07
+
+### Changed
+- To Do: the weekday strip now stays pinned under the header as you scroll, so you can drag tasks onto upcoming days from anywhere in the list.
+  - The capacity bar, the overdue/done counts and the Add task bar scroll away above it at the same rate as the page, with no snapping. Scrolling back to the top brings them back.
+  - A soft shadow under the strip shows when it's pinned. It lines up with the top of the Calendar.
+
+---
+
 ## [0.98.7] — 2026-12-07
 
 ### Changed
