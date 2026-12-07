@@ -5,6 +5,14 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.98.7] — 2026-12-07
+
+### Changed
+- Timesheet, Planned day card: "Open plan" and "Add all to notes" moved from the title bar to a row at the bottom of the card, aligned right. The header is now just the title and date.
+- The "Import to Log Time" banner is back to its earlier look: a padded box with a rounded button.
+
+---
+
 ## [0.98.6] — 2026-12-04
 
 ### Changed
