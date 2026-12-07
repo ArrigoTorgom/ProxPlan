@@ -5,6 +5,39 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.99.5] — 2026-12-07
+
+### Added
+- Sync warning: when the sync file stops working, Planner now tells you straight away instead of waiting for you to find it in Settings.
+  - **This Week:** a red banner sits above the reminders.
+    - "Sync paused" appears when Planner needs your permission again, which often happens after the browser restarts.
+    - "Sync file not reachable" appears when the file can't be saved or read, for example because it was moved, renamed or locked.
+  - **Reminder bell:** turns red on every tab. Its popup shows the warning at the top. The bell still appears when Reminders are switched off.
+  - **Resume sync / Try again:** asks for permission, then reads the file first so newer data from another device isn't overwritten, then saves. Once sync works again, the warning clears and a confirmation shows briefly.
+  - **Settings:** goes to Backup & Sync. That page's resume button now uses the same safe read-first step.
+
+---
+
+## [0.99.4] — 2026-12-07
+
+### Fixed
+- Notes: 4th-level list items have their own marker. Bullets go dot, circle, square, dash; numbers go 1. → a. → i. → 1). Before, level 4 repeated level 3's square bullet, and level 4 numbers restarted as "1." like level 1.
+- Notes PDF export: sub-level list items are no longer dropped. Each level keeps its own indent and marker, as in the note.
+- Notes "Copy for email": sub-levels are nested properly so mail apps indent them, with a marker per level. The plain-text copy indents each sub-level.
+
+---
+
+## [0.99.3] — 2026-12-07
+
+### Fixed
+- Sync file: Planner no longer reloads by itself while you're writing a note.
+  - Planner saves to the sync file whenever its window drops out of view. If you came back within a second or so, the "is the file newer?" check could catch Planner's own save before Planner had noted it, treat it as news, and reload the page.
+  - Each save now carries a tag for this browser, so Planner never mistakes its own save for one from another device.
+  - A check now waits for any save still in progress, and runs once when "back in view" and "got focus" happen together.
+- Planner never reloads while you're typing (in any field or note) or while a note is open. If newer data from another device arrives then, a small "Reload" bar appears instead.
+
+---
+
 ## [0.99.2] — 2026-12-07
 
 ### Fixed

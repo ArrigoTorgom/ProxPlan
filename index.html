@@ -1525,7 +1525,9 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 .proj-desc-area ul ul,.proj-desc-area ol ol,.proj-desc-area ul ol,.proj-desc-area ol ul,.nt-cbody ul ul,.nt-cbody ol ol,.nt-cbody ul ol,.nt-cbody ol ul{margin:0;}
 .proj-desc-area ol ol,.nt-cbody ol ol{list-style-type:lower-alpha;}
 .proj-desc-area ol ol ol,.nt-cbody ol ol ol{list-style-type:lower-roman;}
-.proj-desc-area ol ol ol ol,.nt-cbody ol ol ol ol{list-style-type:decimal;}
+@counter-style pp-paren{system:extends decimal;suffix:") ";}
+.proj-desc-area ol ol ol ol,.nt-cbody ol ol ol ol{list-style-type:pp-paren;}
+.proj-desc-area ul ul ul ul,.nt-cbody ul ul ul ul{list-style-type:"\2013  ";}
 .proj-desc-area table,.nt-cbody table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:4px 0;}
 .proj-desc-area td,.proj-desc-area th,.nt-cbody td,.nt-cbody th{border:1px solid var(--border);padding:3px 8px;vertical-align:top;min-width:36px;text-align:left;}
 .proj-desc-area th,.nt-cbody th{background:var(--bg);font-weight:700;}
@@ -1597,6 +1599,37 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 .upnext-bell svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .upnext-bell b{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;border-radius:8px;background:#e24b4a;color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 3px;}
 .upnext-bell.has b{display:flex;}
+.upnext-bell.sync-bad{background:#dc2626;border-color:#fecaca;box-shadow:0 0 0 3px rgba(220,38,38,.35);}
+.upnext-bell.sync-bad:hover{background:#b91c1c;}
+.upnext-bell.sync-bad b{background:#fff;color:#b91c1c;}
+body.feat-off-reminders #upNextBell.sync-bad{display:flex!important;}
+body.feat-off-reminders #upNextBell b{display:none!important;}
+body.feat-off-reminders #remPop.open{display:block!important;}
+.sync-warn{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:8px;padding:9px 14px;margin-bottom:8px;font-size:12px;color:#b91c1c;}
+.sync-warn>svg,.sync-pop .sp-t svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sync-warn .sw-t{flex:1;min-width:220px;line-height:1.45;}
+.sync-warn .sw-t b{font-weight:700;margin-right:6px;}
+.sync-warn .sw-t span{color:#7f1d1d;}
+.sync-btn{flex-shrink:0;background:none;border:1px solid #ef4444;border-radius:5px;color:#b91c1c;cursor:pointer;padding:3px 10px;font-size:11px;font-weight:600;font-family:inherit;}
+.sync-btn:hover{background:#fee2e2;}
+.sync-btn.sw-go{background:#dc2626;border-color:#dc2626;color:#fff;}
+.sync-btn.sw-go:hover{background:#b91c1c;border-color:#b91c1c;}
+.sync-pop{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:8px;padding:8px 10px;margin-bottom:10px;color:#b91c1c;}
+.sync-pop .sp-t{font-weight:700;display:flex;gap:6px;align-items:center;}
+.sync-pop .sp-s{color:#7f1d1d;margin:3px 0 8px;line-height:1.45;}
+.sync-pop .sp-a{display:flex;gap:6px;justify-content:flex-end;}
+body.app-dark .sync-warn,body.app-dark .sync-pop{background:rgba(220,38,38,.13);border-color:rgba(248,113,113,.35);border-left-color:#ef4444;color:#fca5a5;}
+body.app-dark .sync-warn .sw-t span,body.app-dark .sync-pop .sp-s{color:#fecaca;}
+body.app-dark .sync-btn{border-color:rgba(248,113,113,.55);color:#fca5a5;}
+body.app-dark .sync-btn:hover{background:rgba(248,113,113,.14);}
+body.app-dark .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;color:#fff;}
+@media(prefers-color-scheme:dark){
+body:not(.app-light) .sync-warn,body:not(.app-light) .sync-pop{background:rgba(220,38,38,.13);border-color:rgba(248,113,113,.35);border-left-color:#ef4444;color:#fca5a5;}
+body:not(.app-light) .sync-warn .sw-t span,body:not(.app-light) .sync-pop .sp-s{color:#fecaca;}
+body:not(.app-light) .sync-btn{border-color:rgba(248,113,113,.55);color:#fca5a5;}
+body:not(.app-light) .sync-btn:hover{background:rgba(248,113,113,.14);}
+body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;color:#fff;}
+}
 .rem-chk{width:16px;height:16px;border:1.5px solid var(--border);border-radius:50%;flex-shrink:0;margin-top:1px;cursor:pointer;background:transparent;padding:0;}
 .rem-chk:hover{border-color:#22c55e;background:rgba(34,197,94,.15);}
 .rem-snz{font-size:11px;padding:1px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;margin-left:auto;flex-shrink:0;line-height:1.6;font-family:inherit;}
@@ -1933,6 +1966,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 
 <div class="main-panels">
 <div class="tab-panel active" id="panelPlanner">
+  <div id="syncWarnZone"></div>
   <div id="reminderZone" class="user-rem-zone"></div>
   <div class="planner-grid">
     <div class="section-card span-2">
@@ -2261,7 +2295,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.2</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.5</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2269,7 +2303,7 @@ body.app-dark .qs-k.qs-task{color:#4ade80;background:rgba(34,197,94,.15);border-
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.2%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.5%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4190,6 +4224,7 @@ function renderUpNext(){
   var s=upNextCompute(),label='Nothing planned',state='',shortLbl='Free';
   var _bell=document.getElementById('upNextBell'),_bc=document.getElementById('upNextBellCount');
   if(_bell){_bell.classList.toggle('has',s.reminders.length>0);_bell.title=s.reminders.length?(s.reminders.length+' reminder'+(s.reminders.length>1?'s':'')+' due'):'Reminders';}
+  if(_bell&&syncBad())_bell.title=syncWarnInfo().t+' - click for details';
   if(_bc)_bc.textContent=s.reminders.length>9?'9+':String(s.reminders.length);
   var dayOff=s.leave&&s.leave.len!=='half'&&!(s.next.length&&s.next[0].date===s.today)&&!s.now.length;
   if(s.now.length){label='Now: '+s.now[0].title+' \u00b7 until '+dpFmtTime(s.now[0].end);state='now';shortLbl='Now';}
@@ -4241,7 +4276,9 @@ function renderRemPop(s){
   if(!pop)return;
   s=s||upNextCompute();
   var pend=getReminders().filter(isReminderPending).sort(function(a,b){return remTimeMin(a.time)-remTimeMin(b.time);});
-  var h='<div class="dp-side-sec" style="margin-top:0">Due now</div>'+(s.reminders.length?s.reminders.map(remPopRow).join(''):'<div class="dp-side-note">Nothing due.</div>');
+  var sy=syncBad()?syncPopHtml():'';
+  if(!featOn('reminders')){pop.innerHTML=sy;return;}
+  var h=sy+'<div class="dp-side-sec" style="margin-top:0">Due now</div>'+(s.reminders.length?s.reminders.map(remPopRow).join(''):'<div class="dp-side-note">Nothing due.</div>');
   if(pend.length){
     h+='<div class="dp-side-sec">Later today</div>'+pend.map(function(r){
       var id=escA(r.id);
@@ -6209,7 +6246,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.99.2';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.99.5';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -8502,6 +8539,13 @@ function pdfRGB(c,def){
   return m?[m[1]/255,m[2]/255,m[3]/255]:def;
 }
 function pdfNum(n){return(Math.round(n*100)/100).toString();}
+// list markers per level, as in the note: bullets disc, circle, square, dash; numbers 1. a. i. 1)
+function pdfUlMark(d){return d<=1?{bullet:String.fromCharCode(0x2022)}:d===2?{mark:'circle'}:d===3?{mark:'square'}:{bullet:String.fromCharCode(0x2013)};}
+function pdfOlMark(k,d){
+  if(d===2)return String.fromCharCode(97+(k-1)%26)+'.';
+  if(d===3){var r='',n=k,R=[[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']];R.forEach(function(p){while(n>=p[0]){r+=p[1];n-=p[0];}});return r+'.';}
+  return k+(d>=4?')':'.');
+}
 // the note's HTML as paragraphs of styled text runs
 function pdfBlocks(html){
   var d=new DOMParser().parseFromString('<body>'+html+'</body>','text/html'),blocks=[],cur=null,BUL=String.fromCharCode(0x2022);
@@ -8528,11 +8572,14 @@ function pdfBlocks(html){
       if((m=/(?:^|;)\s*color\s*:\s*([^;]+)/i.exec(sty)))s.fg=m[1].trim();
       if(tn==='UL'||tn==='OL'){
         cur=null;
-        var k=0;
+        var k=0,dep=lvl+1;
         Array.prototype.forEach.call(c.children,function(li){
+          // Chrome puts an indented sub-list straight inside its parent list, not inside the item above
+          if(li.tagName==='UL'||li.tagName==='OL'){walk({childNodes:[li]},s,dep);cur=null;return;}
           if(li.tagName!=='LI')return;
-          nb({level:lvl+1,bullet:tn==='OL'?(++k)+'.':BUL});
-          walk(li,s,lvl+1);
+          ++k;
+          nb(Object.assign({level:dep},tn==='OL'?{bullet:pdfOlMark(k,dep)}:pdfUlMark(dep)));
+          walk(li,s,dep);
         });
         cur=null;
         return;
@@ -8610,7 +8657,12 @@ function pdfLayout(n,imgs){
       room(lead);
       var base=y-size,x=PDF_M+indent;
       while(ln.length&&ln[ln.length-1].sp)ln.pop();
-      if(li===0&&opt.bullet)pg.ops.push('BT /F1 '+size+' Tf 0.3 g '+pdfNum(x-12)+' '+pdfNum(base)+' Td '+pdfLit(opt.bullet)+' Tj ET');
+      if(li===0&&opt.mark){
+        var mx=x-10.2,my=base+size*0.33,mr=1.75,mk=mr*0.5523;
+        if(opt.mark==='square')pg.ops.push('0.3 g '+pdfNum(mx-1.6)+' '+pdfNum(my-1.6)+' 3.2 3.2 re f');
+        else pg.ops.push('0.3 G 0.65 w '+[mx+mr,my,'m',mx+mr,my+mk,mx+mk,my+mr,mx,my+mr,'c',mx-mk,my+mr,mx-mr,my+mk,mx-mr,my,'c',mx-mr,my-mk,mx-mk,my-mr,mx,my-mr,'c',mx+mk,my-mr,mx+mr,my-mk,mx+mr,my,'c'].map(function(v){return typeof v==='number'?pdfNum(v):v;}).join(' ')+' S');
+      }
+      else if(li===0&&opt.bullet)pg.ops.push('BT /F1 '+size+' Tf 0.3 g '+pdfNum(opt.bullet.length>1?x-3.5-pdfW(opt.bullet,0)*size:x-12)+' '+pdfNum(base)+' Td '+pdfLit(opt.bullet)+' Tj ET');
       if(li===0&&opt.box){
         var bx=PDF_M,by=base-1;
         pg.ops.push('0.45 G 0.7 w '+pdfNum(bx)+' '+pdfNum(by)+' 8 8 re S');
@@ -8653,7 +8705,7 @@ function pdfLayout(n,imgs){
   pg.ops.push('0.82 G 0.8 w '+PDF_M+' '+pdfNum(y)+' m '+pdfNum(PDF_W-PDF_M)+' '+pdfNum(y)+' l S');
   y-=12;
   pdfBlocks(ntClean(n.body)).forEach(function(b){
-    para(b.runs.length?b.runs:[{t:' ',st:{}}],{indent:b.level?b.level*18:0,bullet:b.bullet,gap:0});
+    para(b.runs.length?b.runs:[{t:' ',st:{}}],{indent:b.level?b.level*18:0,bullet:b.bullet,mark:b.mark,gap:0});
   });
   if(items.length){
     y-=8;
@@ -8772,7 +8824,7 @@ function ntHtmlText(h){
       if(c.nodeType!==1)return;
       var t=c.tagName;
       if(t==='BR'){out+='\n';return;}
-      if(t==='LI'){out=out.replace(/ +$/,'');if(out&&out.slice(-1)!=='\n')out+='\n';out+='- ';w(c);return;}
+      if(t==='LI'){out=out.replace(/ +$/,'');if(out&&out.slice(-1)!=='\n')out+='\n';var dep=0,p=c;while((p=p.parentElement)&&p!==d.body)if(p.tagName==='UL'||p.tagName==='OL')dep++;out+=new Array(dep).join('    ')+'- ';w(c);return;}
       if(t==='TR'){if(out&&out.slice(-1)!=='\n')out+='\n';w(c);return;}
       if(t==='TD'||t==='TH'){if(c.previousElementSibling)out+=' | ';w(c);return;}
       var blk=/^(DIV|P|UL|OL|TABLE)$/.test(t);
@@ -8796,7 +8848,13 @@ function ntEmailParts(n,imgs){
   var body=ntClean(n.body),d=new DOMParser().parseFromString('<body>'+body+'</body>','text/html');
   Array.prototype.forEach.call(d.body.querySelectorAll('[style]'),function(e){var st=e.getAttribute('style')||'';if(/background-color/.test(st)&&!/(^|;)\s*color:/.test(st))e.setAttribute('style',st+'color:#233b46;');});
   Array.prototype.forEach.call(d.body.querySelectorAll('mark'),function(m){m.setAttribute('style','background-color:#fff2a8;color:#233b46;');});
-  Array.prototype.forEach.call(d.body.querySelectorAll('ul,ol'),function(l){l.setAttribute('style','margin:2px 0;padding-left:22px;');});
+  // Chrome puts an indented sub-list straight inside its parent list: move it into the item above so mail apps indent it
+  Array.prototype.slice.call(d.body.querySelectorAll('ul>ul,ul>ol,ol>ul,ol>ol')).forEach(function(l){var p=l.previousElementSibling;if(p&&p.tagName==='LI')p.appendChild(l);});
+  Array.prototype.forEach.call(d.body.querySelectorAll('ul,ol'),function(l){
+    var dep=0,p=l;while((p=p.parentElement)&&p!==d.body)if(p.tagName==='UL'||p.tagName==='OL')dep++;
+    var ty=(l.tagName==='OL'?['decimal','lower-alpha','lower-roman','decimal']:['disc','circle','square','disc'])[Math.min(dep,3)];
+    l.setAttribute('style','margin:2px 0;padding-left:22px;list-style-type:'+ty+';'+(l.tagName==='UL'&&dep>=3?'list-style-type:"\\2013  ";':''));
+  });
   Array.prototype.forEach.call(d.body.querySelectorAll('table'),function(t){t.setAttribute('style','border-collapse:collapse;margin:4px 0;');});
   Array.prototype.forEach.call(d.body.querySelectorAll('td,th'),function(c){c.setAttribute('style','border:1px solid #bbb;padding:3px 8px;vertical-align:top;'+(c.tagName==='TH'?'background-color:#f0f0f0;font-weight:bold;':''));});
   Array.prototype.forEach.call(d.body.querySelectorAll('div,p,li'),function(e){e.setAttribute('style',(e.getAttribute('style')||'')+'margin:0;padding:0;');});
@@ -10216,7 +10274,7 @@ function importAllData(){
         if(!data.version){alert('Invalid backup file.');return;}
         if(!confirm('This will overwrite all current planner data. Continue?'))return;
         Object.keys(data).forEach(function(k){
-          if(k==='version'||k==='exported'||k==='savedAt')return;
+          if(k==='version'||k==='exported'||k==='savedAt'||k==='writer')return;
           var v=data[k];
           localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
         });
@@ -10230,7 +10288,13 @@ function importAllData(){
 }
 
 // -- Cross-device sync via a local file (File System Access API, Chrome/Edge only) --
-var SYNC_INTERNAL_KEYS=['_syncStamp','_photoManifestStamp','_ntSideOff','_setSec','_calCol','_rtLast'];
+var SYNC_INTERNAL_KEYS=['_syncStamp','_photoManifestStamp','_ntSideOff','_setSec','_calCol','_rtLast','_syncDev'];
+// this browser's id: tags each save to the sync file, so a later check can tell its own save from another device's
+function syncDevId(){
+  var id=_origGetItem.call(localStorage,'_syncDev');
+  if(!id){id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);_origSetItem.call(localStorage,'_syncDev',id);}
+  return id;
+}
 function buildSyncPayload(){
   var data={version:1,savedAt:Date.now()};
   for(var i=0;i<localStorage.length;i++){
@@ -10284,7 +10348,43 @@ function snapshotBeforeOverwrite(){
 }
 // resolves with the promise's value, or '__timeout' if it takes longer than ms
 function _syncWait(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r('__timeout');},ms);})]);}
-var _syncNeedsReconnect=false;
+var _syncNeedsReconnect=false,_syncWErr='',_syncRErr='',_syncFileName='';
+// -- Sync warning: red banner on This Week + red reminder bell while the sync file is paused or unreachable --
+var SYNC_WARN_SVG='<svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
+function syncBad(){return!!(_syncNeedsReconnect||_syncWErr||_syncRErr);}
+function syncWarnInfo(){
+  var f=_syncFileName||'the sync file';
+  if(_syncNeedsReconnect)return{t:'Sync paused',s:'Planner needs your permission to save to '+f+'. Until you resume, changes are only kept in this browser.',go:'Resume sync'};
+  return{t:'Sync file not reachable',s:f+' could not be '+(_syncWErr?'saved':'read')+'. It may have been moved, renamed or locked. Until it is fixed, changes are only kept in this browser.',go:'Try again'};
+}
+function syncPopHtml(){
+  var w=syncWarnInfo();
+  return'<div class="sync-pop" role="alert"><div class="sp-t">'+SYNC_WARN_SVG+escH(w.t)+'</div><div class="sp-s">'+escH(w.s)+'</div><div class="sp-a"><button type="button" class="sync-btn" onclick="syncWarnSettings()">Settings</button><button type="button" class="sync-btn sw-go" onclick="syncWarnFix()">'+w.go+'</button></div></div>';
+}
+function renderSyncWarn(){
+  var bad=syncBad(),z=document.getElementById('syncWarnZone'),bell=document.getElementById('upNextBell');
+  if(z){
+    if(!bad)z.innerHTML='';
+    else{var w=syncWarnInfo();z.innerHTML='<div class="sync-warn" role="alert">'+SYNC_WARN_SVG+'<div class="sw-t"><b>'+escH(w.t)+'</b><span>'+escH(w.s)+'</span></div><button type="button" class="sync-btn sw-go" onclick="syncWarnFix()">'+w.go+'</button><button type="button" class="sync-btn" onclick="syncWarnSettings()">Settings</button></div>';}
+  }
+  if(bell)bell.classList.toggle('sync-bad',bad);
+  try{renderUpNext();}catch(e){}
+}
+// one click: ask for permission (needs this click), then read first (newer data from another device wins), then save
+async function syncWarnFix(){
+  closeUpNext();
+  var h=await getSyncHandle();
+  if(!h){_syncNeedsReconnect=false;_syncWErr=_syncRErr='';renderSyncStatus();return;}
+  try{var p=await _syncWait(h.requestPermission({mode:'readwrite'}),60000);if(p!=='granted'){renderSyncStatus();return;}}catch(e){}
+  _syncNeedsReconnect=false;_syncWErr=_syncRErr='';
+  await syncNow();
+  renderSyncStatus();
+  if(!syncBad())remToast('Sync resumed - '+(_syncFileName||'the sync file')+' is up to date');
+}
+function syncWarnSettings(){
+  closeUpNext();switchTab('settings');setSection('backup');
+  setTimeout(function(){var r=document.getElementById('syncStatusRow');if(r&&r.scrollIntoView)r.scrollIntoView({block:'center'});},60);
+}
 var _syncLastSyncedAt=null;
 async function connectSyncFile(){
   if(!window.showSaveFilePicker){alert('Sync via local file requires Chrome or Edge.');return;}
@@ -10309,38 +10409,54 @@ async function disconnectSyncFile(){
       tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error);};
     });
   }catch(e){}
-  _syncNeedsReconnect=false;_syncLastSyncedAt=null;
+  _syncNeedsReconnect=false;_syncWErr=_syncRErr='';_syncLastSyncedAt=null;
   renderSyncStatus();
 }
-async function writeSyncFile(force){
+var _syncWriteP=null,_syncCheckP=null;
+// one save at a time; a sync-file check waits for the save in flight, so it never mistakes a half-finished own save for news
+function writeSyncFile(force){
+  var run=function(){return _writeSyncFileNow(force);};
+  var p=(_syncWriteP||Promise.resolve()).then(run,run);
+  _syncWriteP=p;
+  p.then(function(){if(_syncWriteP===p)_syncWriteP=null;});
+  return p;
+}
+async function _writeSyncFileNow(force){
   var handle=await getSyncHandle();if(!handle)return;
+  _syncFileName=handle.name||'';
   try{
     var perm=await _syncWait(handle.queryPermission({mode:'readwrite'}),3000);
     if(perm!=='granted'&&force)perm=await handle.requestPermission({mode:'readwrite'});
     if(perm!=='granted'){_syncNeedsReconnect=true;renderSyncStatus();return;}
     var payload=buildSyncPayload();
+    payload.writer=syncDevId();
     var writable=await handle.createWritable();
     await writable.write(JSON.stringify(payload,null,2));
     await writable.close();
     _origSetItem.call(localStorage,'_syncStamp',String(payload.savedAt));
-    _syncNeedsReconnect=false;_syncLastSyncedAt=payload.savedAt;
-  }catch(e){}
+    _syncNeedsReconnect=false;_syncWErr='';_syncLastSyncedAt=payload.savedAt;
+  }catch(e){_syncWErr=(e&&e.name)||'error';}
   renderSyncStatus();
 }
 async function readSyncFile(){
+  if(_syncWriteP)await _syncWait(_syncWriteP,15000);
   var handle=await getSyncHandle();if(!handle)return false;
+  _syncFileName=handle.name||'';
   try{
     var perm=await _syncWait(handle.queryPermission({mode:'read'}),3000);
     if(perm!=='granted'){_syncNeedsReconnect=true;renderSyncStatus();return false;}
-    var file=await _syncWait(handle.getFile(),6000);if(file==='__timeout')return false;
-    var text=await _syncWait(file.text(),6000);if(text==='__timeout')return false;
+    var file=await _syncWait(handle.getFile(),6000);if(file==='__timeout'){_syncRErr='timeout';renderSyncWarn();return false;}
+    var text=await _syncWait(file.text(),6000);if(text==='__timeout'){_syncRErr='timeout';renderSyncWarn();return false;}
     var remote;try{remote=JSON.parse(text);}catch(e){return false;}
+    if(_syncRErr){_syncRErr='';renderSyncWarn();}
     var localStamp=Number(_origGetItem.call(localStorage,'_syncStamp')||0);
     if(!remote.savedAt||remote.savedAt<=localStamp)return false;
+    // our own save (this browser already holds that data): just note it, nothing to load
+    if(remote.writer&&remote.writer===syncDevId()){_origSetItem.call(localStorage,'_syncStamp',String(remote.savedAt));_syncLastSyncedAt=remote.savedAt;return false;}
     await snapshotBeforeOverwrite();
     _applyingRemoteSync=true;
     Object.keys(remote).forEach(function(k){
-      if(k==='version'||k==='exported'||k==='savedAt')return;
+      if(k==='version'||k==='exported'||k==='savedAt'||k==='writer')return;
       var v=remote[k];
       localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));
     });
@@ -10348,10 +10464,12 @@ async function readSyncFile(){
     _applyingRemoteSync=false;
     _syncLastSyncedAt=remote.savedAt;
     return true;
-  }catch(e){_applyingRemoteSync=false;return false;}
+  }catch(e){_applyingRemoteSync=false;_syncRErr=(e&&e.name)||'error';renderSyncWarn();return false;}
 }
 function _syncIsSafeToReload(){
   var ae=document.activeElement;
+  if(ae&&ae!==document.body&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))return false;
+  var nb=document.getElementById('ntBody');if(nb&&nb.getClientRects().length)return false;
   if(ae){
     if(ae.classList&&(ae.classList.contains('alloc-input')||ae.classList.contains('alloc-activity-input')||ae.classList.contains('alloc-extra-input')))return false;
     if(ae.id==='entryNotes'||ae.id==='totalHoursInput')return false;
@@ -10363,16 +10481,32 @@ function _syncIsSafeToReload(){
 }
 async function syncNow(){
   var applied=await readSyncFile();
-  if(applied&&_syncIsSafeToReload()){location.reload();return;}
+  if(applied){_syncAfterApply();return;}
   await writeSyncFile(true);
+}
+// newer data from another device was loaded: reload to show it, unless you are typing or a note is open
+function _syncAfterApply(){if(_syncIsSafeToReload())location.reload();else syncShowReloadBar();}
+function syncShowReloadBar(){
+  if(document.getElementById('syncUpd'))return;
+  var d=document.createElement('div');
+  d.id='syncUpd';d.className='pwa-upd';d.setAttribute('role','status');
+  d.innerHTML='<span>Newer data from your sync file was loaded. Reload to show it.</span><button class="btn primary-btn sm" type="button" id="syncUpdGo">Reload</button><button class="btn secondary-btn sm" type="button" id="syncUpdLater">Later</button>';
+  document.body.appendChild(d);
+  document.getElementById('syncUpdGo').onclick=function(){location.reload();};
+  document.getElementById('syncUpdLater').onclick=function(){if(d.parentNode)d.parentNode.removeChild(d);};
 }
 async function _syncOnFocusOrVisible(){
   if(!_syncBootDone)return;
-  var handle=await getSyncHandle();if(!handle)return;
-  var applied=await readSyncFile();
-  if(applied&&_syncIsSafeToReload())location.reload();
+  if(_syncCheckP)return _syncCheckP; // focus and visibilitychange usually fire together: check once
+  _syncCheckP=(async function(){
+    var handle=await getSyncHandle();if(!handle)return;
+    var applied=await readSyncFile();
+    if(applied)_syncAfterApply();
+  })();
+  try{await _syncCheckP;}catch(e){}finally{_syncCheckP=null;}
 }
 function renderSyncStatus(){
+  renderSyncWarn();
   var el=document.getElementById('syncStatusRow');if(!el)return;
   if(!window.showSaveFilePicker){el.innerHTML='<span style="font-size:12px;color:var(--muted)">Not available in this browser.</span>';return;}
   getSyncHandle().then(function(handle){
@@ -10380,8 +10514,8 @@ function renderSyncStatus(){
       el.innerHTML='<button class="btn secondary-btn sm" onclick="connectSyncFile()">Connect sync file</button>';
       return;
     }
-    if(_syncNeedsReconnect){
-      el.innerHTML='<button class="btn secondary-btn sm" style="color:var(--high);border-color:var(--high)" onclick="writeSyncFile(true)">Permission needed - click to resume sync</button> <button class="btn secondary-btn sm" onclick="disconnectSyncFile()">Disconnect</button>';
+    if(syncBad()){
+      el.innerHTML='<button class="btn secondary-btn sm" style="color:var(--high);border-color:var(--high)" onclick="syncWarnFix()">'+(_syncNeedsReconnect?'Permission needed - click to resume sync':'Sync file not reachable - click to try again')+'</button> <button class="btn secondary-btn sm" onclick="disconnectSyncFile()">Disconnect</button>'+(_syncNeedsReconnect?'':'<div style="flex-basis:100%;font-size:11px;color:var(--muted)">If it keeps failing, Disconnect, then Connect sync file and pick the file again.</div>');
       return;
     }
     var when=_syncLastSyncedAt?new Date(_syncLastSyncedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'--';
@@ -11239,6 +11373,7 @@ document.addEventListener('keydown',function(e){
   }
   _syncBootDone=true;
   initAppearance();
+  renderSyncWarn();
   renderPlanner();
   renderEtfRule();
   renderProjects();
