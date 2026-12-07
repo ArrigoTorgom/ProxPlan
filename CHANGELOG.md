@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.99.6] — 2026-12-07
+
+### Fixed
+- Note PDF export: arrows (→ ← ↑ ↓ ↔ ⇒), math signs (≥ ≤ ≈ ≠ ∞ √ Σ), Greek letters (Δ Ω α β μ π σ) and ticks and crosses (✓ ✔ ✗ ✘ ✅ ❌ ★) now print properly instead of showing as "?". They work in bold, italic and wrapped lines. Emoji with no printable equivalent still show as "?".
+
+---
+
 ## [0.99.5] — 2026-12-07
 
 ### Added

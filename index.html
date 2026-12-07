@@ -2295,7 +2295,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.5</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.6</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2303,7 +2303,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.5%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.6%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6246,7 +6246,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.99.5';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.99.6';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -8506,13 +8506,20 @@ function ntItemTask(id,iid){
 var PDF_W=595.28,PDF_H=841.89,PDF_M=50;
 var PDF_MAP={0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F};
 var _pdfCx=null,_pdfWc={};
+// characters Helvetica lacks, shown with the built-in Symbol (F5) and ZapfDingbats (F6) fonts: unicode -> [code, width/1000, font]
+var PDF_XF={0x2192:[0xAE,987,5],0x2190:[0xAC,987,5],0x2191:[0xAD,603,5],0x2193:[0xAF,603,5],0x2194:[0xAB,1042,5],0x27A1:[0xAE,987,5],0x2B05:[0xAC,987,5],0x2B06:[0xAD,603,5],0x2B07:[0xAF,603,5],
+  0x21D2:[0xDE,987,5],0x21D0:[0xDC,987,5],0x21D1:[0xDD,603,5],0x21D3:[0xDF,603,5],0x21D4:[0xDB,1042,5],
+  0x2264:[0xA3,549,5],0x2265:[0xB3,549,5],0x2260:[0xB9,549,5],0x2248:[0xBB,549,5],0x221E:[0xA5,713,5],0x2212:[0x2D,549,5],0x221A:[0xD6,549,5],0x2211:[0xE5,713,5],0x2234:[0x5C,863,5],0x2202:[0xB6,494,5],0x221D:[0xB5,713,5],0x2208:[0xCE,713,5],0x22C5:[0xD7,250,5],0x2219:[0xD7,250,5],
+  0x0394:[0x44,612,5],0x2206:[0x44,612,5],0x03A9:[0x57,768,5],0x2126:[0x57,768,5],0x03A3:[0x53,592,5],0x03B1:[0x61,631,5],0x03B2:[0x62,549,5],0x03B3:[0x67,411,5],0x03B4:[0x64,494,5],0x03B5:[0x65,439,5],0x03B8:[0x71,521,5],0x03BB:[0x6C,549,5],0x03BC:[0x6D,576,5],0x03C0:[0x70,549,5],0x03C1:[0x72,549,5],0x03C3:[0x73,603,5],0x03C4:[0x74,439,5],0x03C6:[0x66,521,5],0x03C9:[0x77,686,5],
+  0x2713:[0x33,760,6],0x2714:[0x34,768,6],0x2705:[0x34,768,6],0x2715:[0x35,792,6],0x2716:[0x36,759,6],0x2717:[0x37,707,6],0x2718:[0x38,708,6],0x274C:[0x38,708,6],0x2605:[0x48,816,6],0x2B50:[0x48,816,6],0x25CF:[0x6C,791,6],0x25A0:[0x6E,761,6],0x25B2:[0x73,892,6],0x25BC:[0x74,892,6],0x25C6:[0x75,788,6]};
 function pdfCx(){if(!_pdfCx)_pdfCx=document.createElement('canvas').getContext('2d');return _pdfCx;}
 // keep only characters the standard PDF fonts can show; anything else becomes ?
 function pdfClean(s){
   return Array.from(String(s)).map(function(ch){
     var c=ch.codePointAt(0);
     if(c<32)return' ';
-    return((c<256&&!(c>=0x80&&c<=0x9F))||PDF_MAP[c])?ch:'?';
+    if(c===0xFE0F||c===0xFE0E||c===0x200D)return''; // emoji style marks: no glyph of their own
+    return((c<256&&!(c>=0x80&&c<=0x9F))||PDF_MAP[c]||PDF_XF[c])?ch:'?';
   }).join('');
 }
 function pdfLit(s){
@@ -8521,12 +8528,25 @@ function pdfLit(s){
     return(k===40||k===41||k===92)?'\\'+String.fromCharCode(k):String.fromCharCode(k);
   }).join('')+')';
 }
+// text-showing ops for one run: switches to Symbol / ZapfDingbats for the characters Helvetica lacks (Tj moves on by itself)
+function pdfShow(s,f,size){
+  var out=[],cur=0,buf='';
+  function flush(){if(buf)out.push('/F'+cur+' '+size+' Tf ('+buf+') Tj');buf='';}
+  Array.from(pdfClean(s)).forEach(function(ch){
+    var c=ch.codePointAt(0),g=PDF_XF[c],fn=g?g[2]:f,k=g?g[0]:(PDF_MAP[c]||c);
+    if(fn!==cur){flush();cur=fn;}
+    buf+=(k===40||k===41||k===92)?'\\'+String.fromCharCode(k):String.fromCharCode(k);
+  });
+  flush();
+  return out.join(' ');
+}
 function pdfW(text,font){
   var key=font+'|'+text,v=_pdfWc[key];
   if(v!==undefined)return v;
+  var xw=0,plain=Array.from(text).filter(function(ch){var g=PDF_XF[ch.codePointAt(0)];if(g){xw+=g[1]/1000;return false;}return true;}).join('');
   var cx=pdfCx();
   cx.font=(font&2?'italic ':'')+(font&1?'bold ':'')+"1000px Arial, Helvetica, 'Liberation Sans', sans-serif";
-  v=cx.measureText(text).width/1000;
+  v=(plain?cx.measureText(plain).width/1000:0)+xw;
   return(_pdfWc[key]=v);
 }
 function pdfRGB(c,def){
@@ -8679,7 +8699,7 @@ function pdfLayout(n,imgs){
       segs.forEach(function(s){
         var st=s.st;
         if(st.bg){var bg=pdfRGB(st.bg,null);if(bg)pg.ops.push(bg.map(pdfNum).join(' ')+' rg '+pdfNum(x)+' '+pdfNum(base-size*0.22)+' '+pdfNum(s.w)+' '+pdfNum(size*1.2)+' re f');}
-        pg.ops.push('BT /F'+(s.font+1)+' '+size+' Tf '+s.fg.map(pdfNum).join(' ')+' rg '+pdfNum(x)+' '+pdfNum(base)+' Td '+pdfLit(s.t)+' Tj ET');
+        pg.ops.push('BT '+s.fg.map(pdfNum).join(' ')+' rg '+pdfNum(x)+' '+pdfNum(base)+' Td '+pdfShow(s.t,s.font+1,size)+' ET');
         if(st.u||st.link)pg.ops.push(s.fg.map(pdfNum).join(' ')+' RG 0.6 w '+pdfNum(x)+' '+pdfNum(base-1.6)+' m '+pdfNum(x+s.w)+' '+pdfNum(base-1.6)+' l S');
         if(st.s)pg.ops.push(s.fg.map(pdfNum).join(' ')+' RG 0.6 w '+pdfNum(x)+' '+pdfNum(base+size*0.3)+' m '+pdfNum(x+s.w)+' '+pdfNum(base+size*0.3)+' l S');
         if(st.link)pg.annots.push({r:[x,base-3,x+s.w,base+size],u:st.link});
@@ -8741,7 +8761,7 @@ function pdfAssemble(pages,imgs,title){
     if(stream){push(enc('\nstream\n'));push(stream);push(enc('\nendstream'));}
     push(enc('\nendobj\n'));
   }
-  var id=7,imgIds=imgs.map(function(){return++id;});
+  var id=9,imgIds=imgs.map(function(){return++id;});
   var info=pages.map(function(p){var o={content:++id,annots:p.annots.map(function(){return++id;}),page:++id};return o;});
   push(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
   obj(1,'<</Type/Catalog/Pages 2 0 R>>');
@@ -8749,6 +8769,8 @@ function pdfAssemble(pages,imgs,title){
   ['Helvetica','Helvetica-Bold','Helvetica-Oblique','Helvetica-BoldOblique'].forEach(function(f,k){obj(3+k,'<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>');});
   var hx='';for(i=0;i<title.length;i++)hx+=('0000'+title.charCodeAt(i).toString(16)).slice(-4);
   var d=new Date(),p2=function(v){return('0'+v).slice(-2);};
+  obj(8,'<</Type/Font/Subtype/Type1/BaseFont/Symbol/Encoding <</Differences [163/lessequal 165/infinity 171/arrowboth/arrowleft/arrowup/arrowright/arrowdown 179/greaterequal 181/proportional/partialdiff 185/notequal 187/approxequal 206/element 214/radical/dotmath 219/arrowdblboth/arrowdblleft/arrowdblup/arrowdblright/arrowdbldown 229/summation]>>>>');
+  obj(9,'<</Type/Font/Subtype/Type1/BaseFont/ZapfDingbats>>');
   obj(7,'<</Title <FEFF'+hx+'>/Creator (ProxPlan)/Producer (ProxPlan)/CreationDate (D:'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds())+')>>');
   imgs.forEach(function(im,k){obj(imgIds[k],'<</Type/XObject/Subtype/Image/Width '+im.w+'/Height '+im.h+'/ColorSpace/'+(im.c===1?'DeviceGray':'DeviceRGB')+'/BitsPerComponent 8/Filter/DCTDecode/Length '+im.data.length+'>>',im.data);});
   pages.forEach(function(p,k){
@@ -8756,7 +8778,7 @@ function pdfAssemble(pages,imgs,title){
     obj(o.content,'<</Length '+body.length+'>>',body);
     p.annots.forEach(function(a,j){obj(o.annots[j],'<</Type/Annot/Subtype/Link/Rect ['+a.r.map(pdfNum).join(' ')+']/Border [0 0 0]/A <</S/URI/URI '+pdfLit(encodeURI(a.u))+'>>>>');});
     var xo=p.im.map(function(ix){return'/Im'+(ix+1)+' '+imgIds[ix]+' 0 R';}).join(' ');
-    obj(o.page,'<</Type/Page/Parent 2 0 R/MediaBox [0 0 '+PDF_W+' '+PDF_H+']/Resources <</Font <</F1 3 0 R/F2 4 0 R/F3 5 0 R/F4 6 0 R>>'+(xo?'/XObject <<'+xo+'>>':'')+'>>/Contents '+o.content+' 0 R'+(o.annots.length?'/Annots ['+o.annots.map(function(a){return a+' 0 R';}).join(' ')+']':'')+'>>');
+    obj(o.page,'<</Type/Page/Parent 2 0 R/MediaBox [0 0 '+PDF_W+' '+PDF_H+']/Resources <</Font <</F1 3 0 R/F2 4 0 R/F3 5 0 R/F4 6 0 R/F5 8 0 R/F6 9 0 R>>'+(xo?'/XObject <<'+xo+'>>':'')+'>>/Contents '+o.content+' 0 R'+(o.annots.length?'/Annots ['+o.annots.map(function(a){return a+' 0 R';}).join(' ')+']':'')+'>>');
   });
   var xref=off,s='xref\n0 '+(id+1)+'\n0000000000 65535 f \n';
   for(i=1;i<=id;i++)s+=('0000000000'+offs[i]).slice(-10)+' 00000 n \n';
