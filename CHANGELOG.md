@@ -1,7 +1,25 @@
 # ProXPlan Changelog
 
 All notable changes to ProXPlan are documented here.
-Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions add features, major version 1.0 marks production-stable release.
+Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and small polish, minor versions (1.x.0) add features, and a major version (2.0.0) is kept for changes to the data or sync file that need everyone on the same version. See "Versioning" at the end.
+
+---
+
+## [1.0.0] — 2026-12-08
+
+### First stable release
+Planner moves from 0.99.8 to 1.0.0. Nothing in the app changes in this release apart from the version number. It marks Planner as stable for everyday use and ready to share with the wider team.
+
+What Planner 1.0 covers:
+- **This Week:** a weekly calendar with Priority, This Week, Last Week & Follow Ups and Notes boxes, reminders, plan-the-day, and Outlook meetings imported from .ics files (drag and drop or browse).
+- **Timesheet:** time per project and day, with leave and overtime tracking.
+- **To Do:** tasks by week with a pinned week strip.
+- **Projects:** a summary, tasks, notes and photos for each project. Pasted pictures go to Photos.
+- **Notes:** rich-text notes with tags, project links, tables, pasted pictures, search and PDF export.
+- **Settings:** choose which features to show, light or dark mode, a sync file shared across your computers with a warning when it stops working, backups, and install as a desktop app that also works offline.
+
+### Changed
+- Version numbering from here on: bug fixes go to 1.0.1, 1.0.2 and so on, new features go to 1.1.0, 1.2.0 and so on, and 2.0.0 is kept for a change to the data or sync file.
 
 ---
 
@@ -2663,15 +2681,14 @@ _Note: published a second time after GitHub's hosting step failed on the first a
 
 ---
 
-## Versioning Roadmap
+## Versioning
 
-| Version | Theme |
-|---------|-------|
-| 0.9.x | Bug fixes from active testing |
-| 0.10 | Outlook calendar enabled for all users; any remaining UX polish |
-| 0.11 | Potential shared/multi-user data layer |
-| 1.0 | Stable production release — all core features working, Outlook integrated, no known critical bugs |
+Planner reached 1.0.0 on 2026-12-08. From then on:
 
-**Patch increments (0.9 → 0.9.1):** bug fixes, copy tweaks, minor visual adjustments — no new functionality.  
-**Minor increments (0.9 → 0.10):** new tab, new feature, meaningful workflow addition.  
-**Major increment (0 → 1):** production milestone — stable, tested, Outlook integrated.
+| Change | Example | Next version |
+|--------|---------|--------------|
+| Bug fix, copy tweak, small visual polish | 1.0.0 → 1.0.1 | Patch |
+| New feature, new tab, meaningful workflow addition (fixes since the last release included) | 1.0.3 → 1.1.0 | Minor |
+| Change to the data or sync file that needs everyone on the same version | 1.4.2 → 2.0.0 | Major |
+
+Before 1.0, the 0.x releases (0.1 to 0.99.8) covered development and active testing. Some features in that period were released as patch versions.
