@@ -2296,7 +2296,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.7</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V0.99.8</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2304,7 +2304,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.7%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V0.99.8%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6247,7 +6247,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V0.99.7';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V0.99.8';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -11289,15 +11289,30 @@ function evIcsReset(show){
 function icsEditable(t){return!!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]'));}
 function icsHasFiles(e){var t=e.dataTransfer&&e.dataTransfer.types;return!!t&&[].indexOf.call(t,'Files')>=0;}
 function icsDropShow(on){var el=document.getElementById('icsDrop');if(el)el.classList.toggle('on',!!on);}
-document.addEventListener('dragenter',function(e){if(!icsHasFiles(e)||icsEditable(e.target))return;_icsDragN++;icsDropShow(true);});
-document.addEventListener('dragover',function(e){if(!icsHasFiles(e)||icsEditable(e.target))return;e.preventDefault();e.dataTransfer.dropEffect='copy';});
-document.addEventListener('dragleave',function(e){if(!icsHasFiles(e))return;_icsDragN=Math.max(0,_icsDragN-1);if(!_icsDragN)icsDropShow(false);});
+// a file dragged anywhere over Planner (text boxes too) shows the import overlay; dragover repeats while the drag is over the page,
+// so the overlay stays up until it stops (left the window, dropped or cancelled). Only pictures over a text box are left alone.
+var _icsDragT=null;
+function icsSkip(e){
+  if(!icsEditable(e.target))return false;
+  var it=e.dataTransfer&&e.dataTransfer.items;if(!it||!it.length)return false;
+  return[].every.call(it,function(i){return i.kind==='file'&&/^image\//.test(i.type);});
+}
+function icsDragOff(){clearTimeout(_icsDragT);_icsDragT=null;icsDropShow(false);}
+function icsDragOn(){icsDropShow(true);clearTimeout(_icsDragT);_icsDragT=setTimeout(icsDragOff,800);}
+document.addEventListener('dragenter',function(e){if(!icsHasFiles(e)||icsSkip(e))return;e.preventDefault();icsDragOn();});
+document.addEventListener('dragover',function(e){if(!icsHasFiles(e)||icsSkip(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';icsDragOn();});
+document.addEventListener('dragleave',function(e){
+  if(!icsHasFiles(e))return;
+  var w=document.documentElement;
+  if(e.clientX<=0||e.clientY<=0||e.clientX>=w.clientWidth||e.clientY>=w.clientHeight)icsDragOff();
+});
 document.addEventListener('drop',function(e){
-  if(!icsHasFiles(e)||icsEditable(e.target))return;
-  e.preventDefault();_icsDragN=0;icsDropShow(false);
+  if(!icsHasFiles(e)||icsSkip(e)){icsDragOff();return;}
+  e.preventDefault();icsDragOff();
   icsOpenFiles(e.dataTransfer.files);
 });
-window.addEventListener('blur',function(){_icsDragN=0;icsDropShow(false);});
+document.addEventListener('dragend',icsDragOff);
+window.addEventListener('blur',icsDragOff);
 document.addEventListener('paste',function(e){
   if(icsEditable(e.target))return;
   var cd=e.clipboardData;if(!cd)return;

@@ -5,6 +5,16 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.99.8] — 2026-12-08
+
+### Fixed
+- Dragging a calendar (.ics) file or Outlook meeting onto Planner now works reliably.
+  - Before, the "Drop .ics calendar files to import" overlay could vanish partway through a drag. This happened after the pointer passed over a text box, such as the This Week Priority or Notes boxes, leaving only the plain "Copy" cursor.
+  - Dropping onto a text box used to do nothing. It now opens the import too.
+  - The overlay now stays up for the whole drag and closes as soon as you drop, cancel or leave the window.
+
+---
+
 ## [0.99.7] — 2026-12-08
 
 ### Changed
