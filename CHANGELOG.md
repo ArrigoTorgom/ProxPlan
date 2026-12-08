@@ -5,6 +5,16 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches are bug fixes, minor versions
 
 ---
 
+## [0.99.7] — 2026-12-08
+
+### Changed
+- Notes: as you scroll down, the "Jot a note" bar scrolls away and the search, project and tag filters stay pinned under the header with a soft shadow, just like the To Do week strip.
+
+### Added
+- Projects: pasting a picture into a project's Summary now adds it to that project's Photos, the same as pasting a picture into a note. A short message confirms it. Pasting text works as before.
+
+---
+
 ## [0.99.6] — 2026-12-07
 
 ### Fixed
