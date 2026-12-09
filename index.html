@@ -308,7 +308,7 @@ body.app-dark .leave-pill{background:rgba(34,197,94,.12);color:#4ade80;}
 .tour-overlay{position:fixed;inset:0;z-index:1100;display:none;pointer-events:auto;}
 .tour-overlay.open{display:block;}
 .tour-spotlight{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(20,30,35,.65);pointer-events:none;z-index:1101;transition:top .2s,left .2s,width .2s,height .2s;}
-.tour-card{position:fixed;width:300px;max-width:calc(100vw - 24px);background:var(--card);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.32);padding:16px;z-index:1102;}
+.tour-card{position:fixed;width:320px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;box-sizing:border-box;background:var(--card);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.32);padding:16px;z-index:1102;}
 .tour-card-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;}
 .tour-card-text{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px;}
 .tour-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;}
@@ -648,6 +648,10 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .proj-main-toolbar,.proj-main-toolbar.visible{display:none!important;}
 .proj-sidebar{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
 .proj-sidebar-header{padding:10px 14px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);display:flex;align-items:center;}
+.pj-hd-btn{margin:-4px 0 -4px auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--primary);font-size:16px;font-weight:700;line-height:1;cursor:pointer;transition:background .12s,border-color .12s;}
+.pj-hd-btn:hover{background:var(--primary-light);border-color:var(--primary);}
+.pj-hd-btn:focus{outline:none;}
+.pj-hd-btn:focus-visible{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-light);}
 .proj-search-wrap input:focus{border-color:var(--primary)!important;}
 .proj-nav-item{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--text);transition:background .1s;border-left:3px solid transparent;}
 .proj-nav-item:hover{background:var(--bg);}
@@ -2127,7 +2131,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 <div class="projects-wrap" id="projectsWrap">
   <div class="proj-rail"><button onclick="toggleProjSidebar()" title="Show or hide the project list" aria-label="Show or hide the project list"><span>&#8249;</span></button></div>
   <div class="proj-sidebar" id="projSidebar">
-    <div class="proj-sidebar-header">Active Projects<button onclick="toggleProjSidebar()" title="Collapse sidebar" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0 4px;line-height:1;margin-left:auto;display:flex;align-items:center">☰</button><button onclick="openAddProjectModal()" title="Add project" style="background:none;border:none;color:var(--primary);font-size:18px;font-weight:700;cursor:pointer;padding:0 0 0 6px;line-height:1">+</button></div>
+    <div class="proj-sidebar-header">Active Projects<button class="pj-hd-btn" onclick="openAddProjectModal()" title="Add project" aria-label="Add project">+</button></div>
     <div style="padding:8px 10px;border-bottom:1px solid var(--border)"><div style="position:relative"><input id="projSearchInput" type="text" placeholder="Search projects…" oninput="filterProjNav(this.value)" style="width:100%;box-sizing:border-box;font-size:12px;padding:5px 24px 5px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);outline:none" spellcheck="false"><button id="projSearchClear" onclick="clearProjSearch()" title="Clear search" style="display:none;position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:15px;line-height:1;padding:2px 5px">&#215;</button></div></div>
     <div style="padding:8px 10px;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center"><select id="groupFilterProjects" class="sm-select" style="flex:1" onchange="handleGroupFilterChange(this)"></select><button onclick="openGroupsModal()" title="Manage groups" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 7px;font-size:11px;color:var(--muted);cursor:pointer">Manage</button></div>
     <div id="projNavList"></div>
@@ -2296,7 +2300,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.0</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.1</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2304,7 +2308,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -3767,7 +3771,7 @@ function dpBlockTotalsForDate(ds){
     if(!totals[proj].activity&&activity)totals[proj].activity=activity;
     var ak=String(activity||'').trim();totals[proj].acts[ak]=(totals[proj].acts[ak]||0)+hrs;
   }
-  getBlocksForDate(ds).forEach(function(b){if(!b.away)add(b.proj,b.activity,b.dur/60);});
+  getBlocksForDate(ds).forEach(function(b){if(!b.away)add(b.proj,dpBlockAct(b),b.dur/60);});
   getManualEvents().filter(function(e){return e.date===ds&&e.proj&&e.startTime&&e.endTime;}).forEach(function(e){
     var s=evMinFromTime(e.startTime),en=evMinFromTime(e.endTime);
     if(en>s)add(e.proj,e.activity,(en-s)/60);
@@ -3780,6 +3784,8 @@ var dpDate=null,dpBlocks=[],dpSelectedBlock=null,dpNewRange=null,dpResizing=null
 
 // what a block says about itself: its own goal, or the linked task's title when no goal is set
 function dpBlockNote(b){if(b.goal)return b.goal;var t=b.taskId?tkTask(b.taskId):null;return t?t.title:'';}
+// a block's activity: its own, or the linked task's when the block has none
+function dpBlockAct(b){if(b.activity)return b.activity;var t=b.taskId?tkTask(b.taskId):null;return(t&&t.activity)||'';}
 function dpSnap(min){return Math.round(min/DP_SNAP)*DP_SNAP;}
 function dpFmtTime(min){var h=Math.floor(min/60)%24,m=min%60;var ap=h>=12?'PM':'AM';var h12=h%12;if(h12===0)h12=12;return h12+(m?':'+String(m).padStart(2,'0'):'')+ap;}
 function dpFmtDur(min){var h=Math.floor(min/60),m=min%60;return(h?h+'h':'')+(h&&m?' ':'')+(m?m+'m':'');}
@@ -4788,9 +4794,9 @@ function renderDpEditor(){
   var _ak=isNew?((dpNewRange&&dpNewRange.kind)||''):(b.away||''),_aw=_ak==='break'||_ak==='ooo',_an=_ak==='ooo'?'out of office':(b.sched?dpAwayLabel(b).toLowerCase():'break');
   el.innerHTML='<div class="dp-editor-title">'+(_ak==='meeting'?'New meeting':(_aw?(isNew?'New ':'Edit ')+_an:(isNew?'New block':'Edit block')))+'<span class="dp-editor-time">'+dpFmtTime(b.start)+' - '+dpFmtTime(b.start+b.dur)+' ('+dpFmtDur(b.dur)+')</span>'+(isNew?'':'<span class="dp-saved" id="dpSaved" aria-live="polite"></span>')+'</div>'
     +dpKindChips(isNew,b,_ak)+(_ak==='meeting'?dpMeetingBody((dpNewRange&&dpNewRange.mt)||{}):_aw?(b.sched?dpSchedBody(b):dpAwayBody(b,_ak)):'<div class="dp-editor-grid"><input type="text" id="dpProj" class="cb-input" data-cb="proj" placeholder="Type to search projects..." autocomplete="off" value="'+escH(b.proj||'')+'" data-valid="'+escH(b.proj||'')+'" oninput="cbInput(this)" onfocus="cbFocus(this)" onkeydown="cbKey(event,this)" onblur="cbBlur(this)">'
-    +'<input type="text" id="dpActivity" class="cb-input" data-cb="act" placeholder="Type to search activities..." autocomplete="off" value="'+escH(b.activity||'')+'" data-valid="'+escH(b.activity||'')+'" oninput="cbInput(this)" onfocus="cbFocus(this)" onkeydown="cbKey(event,this)" onblur="cbBlur(this)">'
-    +'<input type="text" id="dpGoal" placeholder="Goal for this block (optional)" value="'+escH(b.goal||'')+'" onchange="dpCommit()" onkeydown="if(event.key===\'Enter\')this.blur()">'
     +dpTaskSel(b)
+    +'<input type="text" id="dpGoal" placeholder="Goal for this block (optional)" value="'+escH(b.goal||'')+'" onchange="dpCommit()" onkeydown="if(event.key===\'Enter\')this.blur()">'
+    +'<input type="text" id="dpActivity" class="cb-input" data-cb="act" placeholder="Type to search activities..." autocomplete="off" value="'+escH(dpBlockAct(b))+'" data-valid="'+escH(dpBlockAct(b))+'" oninput="cbInput(this)" onfocus="cbFocus(this)" onkeydown="cbKey(event,this)" onblur="cbBlur(this)">'
     +'</div>')
     +'<div class="dp-editor-actions">'
     +(isNew?'':'<button class="dp-btn danger" onclick="dpDelete()">'+(b.sched?'Remove for this day':'Delete')+'</button>')
@@ -4822,8 +4828,9 @@ function dpRefreshTaskSel(){
   if(w.firstChild)s.parentNode.replaceChild(w.firstChild,s);
 }
 function dpLinkTask(id){
-  var t=id?tkTask(id):null,pe=document.getElementById('dpProj'),ge=document.getElementById('dpGoal');
+  var t=id?tkTask(id):null,pe=document.getElementById('dpProj'),ge=document.getElementById('dpGoal'),ae=document.getElementById('dpActivity');
   if(t){
+    if(ae&&t.activity&&!(ae.dataset.valid||'')){ae.value=t.activity;ae.dataset.valid=t.activity;}
     
     if(pe&&!(pe.dataset.valid||'')&&getActiveProjects().some(function(p){return p.name===t.project;})){pe.value=t.project;pe.dataset.valid=t.project;}
   }
@@ -4929,7 +4936,7 @@ function renderTsDay(ds){
     var tm=dpFmtTime(it.start)+' - '+dpFmtTime(it.end);
     if(it.kind==='block'){
       var b=byId[it.id];if(!b||b.away)return;
-      var note=dpBlockNote(b),sub=[b.activity?escH(b.activity):'',note?escH(note):''].filter(Boolean).join(' &middot; ');
+      var note=dpBlockNote(b),_ba=dpBlockAct(b),sub=[_ba?escH(_ba):'',note?escH(note):''].filter(Boolean).join(' &middot; ');
       plan.push(row(tm,b.proj||'No project',b.proj?projColorForName(b.proj):'','',sub,(b.proj||'Work')+(note?' - '+note:'')));
     }else if(it.kind==='meeting'){
       plan.push(row(tm,it.title,'','Meeting',it.sub?escH(it.sub):'',it.title+(it.sub?' ('+it.sub+')':'')));
@@ -6247,7 +6254,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.0.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.0.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -11486,28 +11493,43 @@ function renderTourStep(){
   document.getElementById('tourProgress').textContent=(_tourStep+1)+' of '+TOUR_STEPS.length;
   document.getElementById('tourBackBtn').style.visibility=_tourStep===0?'hidden':'visible';
   document.getElementById('tourNextBtn').textContent=(_tourStep===TOUR_STEPS.length-1)?'Finish':'Next';
+  _tourScrolled=false;
   requestAnimationFrame(positionTourSpotlight);
 }
+var _tourScrolled=false;
 function positionTourSpotlight(){
   if(!_tourActive)return;
   var step=TOUR_STEPS[_tourStep];
   var spot=document.getElementById('tourSpotlight');
   var card=document.getElementById('tourCard');
   var target=step.target?document.querySelector(step.target):null;
+  if(target){var _tr=target.getBoundingClientRect();if(!_tr.width&&!_tr.height)target=null;} // hidden: show the card in the middle
   if(target){
+    var de=document.documentElement,vw=de.clientWidth,vh=de.clientHeight,m=12,gap=16,pad=8;
     var r=target.getBoundingClientRect();
-    var pad=8;
-    spot.style.top=(r.top-pad)+'px';
-    spot.style.left=(r.left-pad)+'px';
-    spot.style.width=(r.width+pad*2)+'px';
-    spot.style.height=(r.height+pad*2)+'px';
-    var cardW=300;
-    var cardTop=r.bottom+16;
-    if(cardTop+220>window.innerHeight)cardTop=Math.max(12,r.top-16-220);
-    var cardLeft=Math.min(Math.max(12,r.left),window.innerWidth-cardW-12);
+    // a target that is off screen or cut off is scrolled up to just under the header (once per step, so you can still scroll by hand)
+    if(!_tourScrolled){
+      _tourScrolled=true;
+      if(r.top<0||r.bottom>vh){window.scrollTo({top:Math.max(0,window.scrollY+r.top-72),behavior:'instant'});r=target.getBoundingClientRect();}
+    }
+    // the spotlight covers only the part of the target that is on screen
+    var t=Math.max(r.top-pad,4),b=Math.min(r.bottom+pad,vh-4),l=Math.max(r.left-pad,4),rt=Math.min(r.right+pad,vw-4);
+    if(b<t)b=t;if(rt<l)rt=l;
+    spot.style.top=t+'px';
+    spot.style.left=l+'px';
+    spot.style.width=(rt-l)+'px';
+    spot.style.height=(b-t)+'px';
+    // the card goes below, above, right or left of it, wherever it fits whole; a target that fills the screen gets the card in its bottom-right corner
     card.style.transform='none';
-    card.style.top=cardTop+'px';
-    card.style.left=cardLeft+'px';
+    var cw=card.offsetWidth,ch=card.offsetHeight,ct,cl;
+    var cL=function(x){return Math.min(Math.max(m,x),vw-cw-m);},cT=function(y){return Math.min(Math.max(m,y),vh-ch-m);};
+    if(b+gap+ch<=vh-m){ct=b+gap;cl=cL(l);}
+    else if(t-gap-ch>=m){ct=t-gap-ch;cl=cL(l);}
+    else if(rt+gap+cw<=vw-m){cl=rt+gap;ct=cT(t);}
+    else if(l-gap-cw>=m){cl=l-gap-cw;ct=cT(t);}
+    else{cl=vw-cw-m-8;ct=vh-ch-m-8;}
+    card.style.top=Math.max(m,ct)+'px';
+    card.style.left=Math.max(m,cl)+'px';
   } else {
     var cx=window.innerWidth/2,cy=window.innerHeight/2;
     spot.style.top=cy+'px';
@@ -11520,6 +11542,7 @@ function positionTourSpotlight(){
   }
 }
 window.addEventListener('resize',function(){if(_tourActive)positionTourSpotlight();});
+window.addEventListener('scroll',function(){if(_tourActive)positionTourSpotlight();},{passive:true});
 function applyDarkMode(mode){
   document.body.classList.remove('app-dark','app-light');
   if(mode==='dark')document.body.classList.add('app-dark');

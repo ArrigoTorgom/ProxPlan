@@ -5,6 +5,22 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.0.1] — 2026-12-09
+
+### Fixed
+- Take the tour: the tour card and its Skip, Back and Next buttons now always stay on screen, even when a page holds a lot of content.
+  - If a highlighted area is off screen or cut off, the page scrolls to it first.
+  - The card goes wherever it fits whole: below, above, beside the area, or in the corner when the area fills the screen.
+  - Long cards scroll inside themselves instead of running off the bottom.
+  - The highlight follows if you scroll during the tour.
+- Plan Day: linking a task to a planned block now brings in the task's activity when the block has none. Before, only planning a task with + Plan did this, so picking it from the task list left the activity empty. Blocks already linked to a task without an activity now use the task's activity in the Timesheet import too.
+
+### Changed
+- Plan Day block editor fields are reordered: Project (top left), Task (top right), Goal (bottom left), Activity (bottom right).
+- Projects: the ☰ button in the Active Projects header is removed, because the bar beside the list already shows and hides it. The + (add project) button is now a plain box with a neat highlight when selected.
+
+---
+
 ## [1.0.0] — 2026-12-08
 
 ### First stable release
