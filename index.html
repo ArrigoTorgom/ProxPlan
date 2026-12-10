@@ -1360,6 +1360,20 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .nt-tg{background:none;border:1px solid var(--border);border-radius:12px;padding:2px 10px;font-size:11px;cursor:pointer;color:var(--muted);font-family:inherit;}
 .nt-tg:hover{border-color:var(--primary);color:var(--primary);}
 .nt-tg.on{background:var(--primary);border-color:var(--primary);color:#fff;}
+.nt-bar .nt-tags{flex:1 1 0;min-width:160px;flex-wrap:nowrap;overflow:hidden;}
+.nt-bar .nt-tg{flex-shrink:0;}
+.nt-tgmore{font-weight:600;}
+.nt-tagpop{width:240px;padding:8px;}
+.nt-tagpop input{width:100%;box-sizing:border-box;height:28px;border:1px solid var(--border);border-radius:8px;padding:0 10px;font-size:12px;background:var(--bg);color:var(--text);font-family:inherit;outline:none;margin:0 0 6px;}
+.nt-tagpop input:focus{border-color:var(--primary);}
+.nt-taglist{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:1px;}
+.nt-tl{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:none;border-radius:6px;padding:5px 8px;font-size:12px;color:var(--text);cursor:pointer;font-family:inherit;text-align:left;}
+.nt-tl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nt-tl b{font-weight:600;font-size:11px;color:var(--muted);flex-shrink:0;}
+.nt-tl:hover{background:var(--primary-light);}
+.nt-tl.on{background:var(--primary);color:#fff;}
+.nt-tl.on b{color:#fff;}
+.nt-tl-none{font-size:12px;color:var(--muted);padding:6px 8px;}
 .nt-bar input[type=search],.nt-bar select,.nt-tg{height:28px;box-sizing:border-box;}
 .nt-bar input[type=search]{padding:0 10px;}.nt-bar select{padding:0 8px;}.nt-tg{display:inline-flex;align-items:center;padding:0 12px;}.nt-tags{align-items:center;}
 #taskSortBar .sort-btn,#taskSortBar select{height:28px;box-sizing:border-box;}#taskSortBar .sort-btn{display:inline-flex;align-items:center;padding:0 14px;}#taskSortBar select{padding:0 8px;}
@@ -2300,7 +2314,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.3</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.4</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2308,7 +2322,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.3%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.4%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6254,7 +6268,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.0.3';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.0.4';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -8029,11 +8043,64 @@ function renderNotesBar(){
   var h='<input type="search" id="ntSearch" placeholder="Search notes" value="'+escH(_ntQ)+'" oninput="_ntQ=this.value;renderNotesBoard()" autocomplete="off">'
     +'<select id="ntProjSel" class="sm-select" onchange="_ntProj=this.value;renderNotesTab()"><option value="*">All projects</option><option value="-"'+(_ntProj==='-'?' selected':'')+'>No project</option>'
     +projs.map(function(p){return'<option value="'+escH(p)+'"'+(_ntProj===p?' selected':'')+'>'+escH(p)+'</option>';}).join('')+'</select>';
-  var tk=Object.keys(tags).sort();
+  var tk=ntTagOrder(tags);
   if(_ntTag&&!tags[_ntTag])_ntTag='';
-  if(tk.length)h+='<span class="nt-tags">'+tk.map(function(t){return'<button class="nt-tg'+(_ntTag===t?' on':'')+'" onclick="ntFilterTag(\''+escA(t)+'\')">#'+escH(t)+'</button>';}).join('')+'</span>';
+  if(tk.length)h+='<span class="nt-tags">'+tk.map(function(t){return'<button class="nt-tg'+(_ntTag===t?' on':'')+'" title="'+tags[t]+(tags[t]===1?' note':' notes')+'" onclick="ntFilterTag(\''+escA(t)+'\')">#'+escH(t)+'</button>';}).join('')+'<button class="nt-tg nt-tgmore" style="display:none" onclick="ntTagMore(event)" title="All tags - search or pick one"></button></span>';
   el.innerHTML=h;
+  ntTagsFit();
 }
+// -- Notes tag row: one line, most used first; what does not fit sits behind a +N pill (a selected tag always stays in view) --
+function ntTagCounts(){var tags={};getNotes().forEach(function(n){(n.tags||[]).forEach(function(t){tags[t]=(tags[t]||0)+1;});});return tags;}
+function ntTagOrder(tags){return Object.keys(tags).sort(function(a,b){return tags[b]-tags[a]||a.localeCompare(b);});}
+function ntTagsFit(){
+  var box=document.querySelector('#ntBar .nt-tags');if(!box)return;
+  var more=box.querySelector('.nt-tgmore'),bs=[].slice.call(box.querySelectorAll('.nt-tg:not(.nt-tgmore)'));
+  bs.forEach(function(b){b.style.display='';});more.style.display='none';more.classList.remove('on');
+  var W=box.clientWidth,gap=5;if(!W)return;
+  var w=bs.map(function(b){return b.offsetWidth;}),all=0;
+  w.forEach(function(x,i){all+=x+(i?gap:0);});
+  if(all<=W)return;
+  more.style.display='';
+  var sel=-1;bs.forEach(function(b,i){if(b.classList.contains('on'))sel=i;});
+  var k,i,tot;
+  for(k=bs.length-1;k>0;k--){
+    more.textContent='+'+(bs.length-k);
+    tot=more.offsetWidth;for(i=0;i<k;i++)tot+=w[i]+gap;
+    if(sel>=k)tot+=w[sel]-w[k-1];
+    if(tot<=W)break;
+  }
+  more.textContent='+'+(bs.length-k);
+  bs.forEach(function(b,i){var show=i<k;if(sel>=k&&k>0){if(i===k-1)show=false;if(i===sel)show=true;}b.style.display=show?'':'none';});
+  if(sel>=0&&k===0)more.classList.add('on');
+}
+function ntTagMore(e){
+  e.stopPropagation();
+  var p=document.getElementById('ntTagPop');
+  if(p&&p.style.display==='block'){ntTagPopClose();return;}
+  if(!p){p=document.createElement('div');p.id='ntTagPop';p.className='rt-pop nt-tagpop';document.body.appendChild(p);}
+  p.innerHTML='<input type="search" id="ntTagQ" placeholder="Search tags" autocomplete="off" oninput="ntTagList()"><div id="ntTagList" class="nt-taglist"></div>';
+  ntTagList();
+  var b=e.currentTarget.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+  p.style.display='block';
+  p.style.left=Math.max(8,Math.min(b.right-p.offsetWidth,vw-p.offsetWidth-8))+'px';
+  p.style.top=(b.bottom+6)+'px';
+  document.getElementById('ntTagQ').focus();
+}
+function ntTagList(){
+  var el=document.getElementById('ntTagList'),qe=document.getElementById('ntTagQ');if(!el||!qe)return;
+  var q=qe.value.trim().toLowerCase().replace(/^#/,''),tags=ntTagCounts();
+  var ks=ntTagOrder(tags).filter(function(t){return!q||t.toLowerCase().indexOf(q)>=0;});
+  el.innerHTML=ks.length?ks.map(function(t){return'<button type="button" class="nt-tl'+(_ntTag===t?' on':'')+'" onclick="ntTagPopClose();ntFilterTag(\''+escA(t)+'\')"><span>#'+escH(t)+'</span><b>'+tags[t]+'</b></button>';}).join(''):'<div class="nt-tl-none">No tags match</div>';
+}
+function ntTagPopClose(){var p=document.getElementById('ntTagPop');if(p)p.style.display='none';}
+document.addEventListener('mousedown',function(e){var p=document.getElementById('ntTagPop');if(p&&p.style.display==='block'&&!p.contains(e.target)&&!(e.target.closest&&e.target.closest('.nt-tgmore')))ntTagPopClose();},true);
+document.addEventListener('keydown',function(e){
+  var p=document.getElementById('ntTagPop');if(!p||p.style.display!=='block')return;
+  if(e.key==='Escape'){ntTagPopClose();e.stopPropagation();}
+  else if(e.key==='Enter'&&e.target&&e.target.id==='ntTagQ'){var f=p.querySelector('.nt-tl');if(f){e.preventDefault();f.click();}}
+},true);
+window.addEventListener('scroll',function(e){var p=document.getElementById('ntTagPop');if(p&&p.style.display==='block'&&!(e.target&&e.target.closest&&e.target.closest('#ntTagPop')))ntTagPopClose();},true);
+window.addEventListener('resize',function(){ntTagPopClose();ntTagsFit();});
 function ntFilterTag(t){_ntTag=(_ntTag===t)?'':t;renderNotesTab();}
 function renderNotesBoard(){
   var el=document.getElementById('ntBoard');

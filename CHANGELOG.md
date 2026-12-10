@@ -5,6 +5,17 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.0.4] — 2026-12-10
+
+### Changed
+- Notes: the tag filters beside search now fit on a single row, with the most used tags first.
+  - Tags that don't fit sit behind a "+N" pill. Click it to see every tag with its note count, type to search, and press Enter or click to filter.
+  - The tag you're filtering by always stays visible on the row.
+  - Hovering over a tag shows how many notes use it.
+  - The row refits when the window is resized.
+
+---
+
 ## [1.0.3] — 2026-12-10
 
 ### Changed
