@@ -5,6 +5,27 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.0.3] — 2026-12-10
+
+### Changed
+- Notes and project Summary: the highlight button (H) now works both ways.
+  - On highlighted text it removes the highlight, so you no longer need to open the colour list and pick "No highlight".
+  - If only part of the selection is highlighted, it highlights all of it.
+  - The colour list beside the button works as before.
+
+---
+
+## [1.0.2] — 2026-12-10
+
+### Changed
+- Notes: once a note has a project, its Task list shows only that project's open tasks, the same as the Plan Day block editor. "General" tasks also show if they are booked to that project. With no project, every open task is listed as before.
+- Notes: picking a task for a note with no project fills in the task's project.
+
+### Fixed
+- Notes and Plan Day: when a task was already linked and was the only one on its project, the first option in the Task list read "No open tasks on this project", even though it is the option that unlinks the task. It now reads "No task" in Notes and "Link to a task (optional)" in Plan Day, and the "No open tasks" message only shows when nothing is linked.
+
+---
+
 ## [1.0.1] — 2026-12-09
 
 ### Fixed

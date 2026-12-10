@@ -2300,7 +2300,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.1</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.3</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2308,7 +2308,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.3%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4816,7 +4816,7 @@ function dpTaskSel(b){
     if(ap!==cp)return ap-cp;
     return(a.dueDate||'9').localeCompare(c.dueDate||'9')||String(a.title).localeCompare(String(c.title));
   });
-  var opts='<option value="">'+(proj&&!list.some(function(t){return t.id!==cur;})?'No open tasks on this project':'Link to a task (optional)')+'</option>'+list.map(function(t){
+  var opts='<option value="">'+(proj&&!cur&&!list.length?'No open tasks on this project':'Link to a task (optional)')+'</option>'+list.map(function(t){
     var nm=String(t.title||'');
     return'<option value="'+escA(t.id)+'"'+(t.id===cur?' selected':'')+'>'+escH(nm.length>46?nm.slice(0,46)+'...':nm)+(t.project&&t.project!==proj&&t.project!=='General'?' ('+escH(t.project)+')':'')+(t.done?' - done':'')+'</option>';
   }).join('');
@@ -6254,7 +6254,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.0.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.0.3';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -7567,10 +7567,33 @@ function rtLoadLast(){
   try{var s=JSON.parse(localStorage.getItem('_rtLast')||'{}');['hi','fc'].forEach(function(k){if(s&&ntColor(s[k]))d[k]=s[k];});}catch(e){}
   return d;
 }
-function rtApplyLast(kind,ctx,name){rtClose();_rtCtx={ctx:ctx,name:name};rtPick(kind,_rtLast[kind]);}
+function rtApplyLast(kind,ctx,name){rtClose();_rtCtx={ctx:ctx,name:name};rtPick(kind,kind==='hi'&&rtSelHi()?'':_rtLast[kind]);}
+// true when all the selected text (or the text at the cursor) already has a highlight
+function rtSelHi(){
+  var s=window.getSelection();if(!s||!s.rangeCount)return false;
+  var r=s.getRangeAt(0),ca=r.commonAncestorContainer;if(ca.nodeType!==1)ca=ca.parentNode;
+  var ed=ca&&ca.closest&&ca.closest('[contenteditable]');if(!ed||!ed.isContentEditable)return false;
+  function hi(n){
+    for(var e=n.nodeType===1?n:n.parentNode;e&&ed.contains(e);e=e.parentNode){
+      var b=e.style&&e.style.backgroundColor;
+      if(b&&b!=='transparent'&&b!=='initial'&&b!=='inherit'&&!/^rgba\(.*,\s*0\)$/.test(b))return true;
+      if(e===ed)break;
+    }
+    return false;
+  }
+  if(r.collapsed)return hi(r.startContainer);
+  var w=document.createTreeWalker(ca,4,null,false),t,any=false;
+  while((t=w.nextNode())){
+    if(!r.intersectsNode(t)||!/\S/.test(t.nodeValue))continue;
+    if(t===r.startContainer&&r.startOffset>=t.nodeValue.length)continue;
+    if(t===r.endContainer&&r.endOffset===0)continue;
+    any=true;if(!hi(t))return false;
+  }
+  return any;
+}
 function rtColorBtns(ctx,name){
   function btn(kind,label,title){
-    return'<span class="rt-split"><button type="button" class="proj-desc-btn proj-desc-swatch" data-rt="'+kind+'" onmousedown="event.preventDefault()" onclick="rtApplyLast(\''+kind+'\',\''+ctx+'\',\''+escA(name||'')+'\')" title="'+title+' - click to apply the last colour used"><svg viewBox="0 0 16 16"><text x="3.5" y="12" font-size="11" font-weight="700" fill="currentColor">'+label+'</text></svg><span class="proj-desc-bar" style="background:'+_rtLast[kind]+'"></span></button>'
+    return'<span class="rt-split"><button type="button" class="proj-desc-btn proj-desc-swatch" data-rt="'+kind+'" onmousedown="event.preventDefault()" onclick="rtApplyLast(\''+kind+'\',\''+ctx+'\',\''+escA(name||'')+'\')" title="'+title+(kind==='hi'?' - click to highlight with the last colour used, or click on highlighted text to remove it':' - click to apply the last colour used')+'"><svg viewBox="0 0 16 16"><text x="3.5" y="12" font-size="11" font-weight="700" fill="currentColor">'+label+'</text></svg><span class="proj-desc-bar" style="background:'+_rtLast[kind]+'"></span></button>'
       +'<button type="button" class="proj-desc-btn rt-caret" data-rt="'+kind+'" onmousedown="event.preventDefault()" onclick="rtOpen(event,\''+kind+'\',\''+ctx+'\',\''+escA(name||'')+'\')" title="Choose a different colour" aria-label="Choose a different '+title.toLowerCase()+'"><svg viewBox="0 0 16 16"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button></span>';
   }
   return btn('hi','H','Highlight colour')+btn('fc','A','Text colour');
@@ -8421,8 +8444,9 @@ function ntEditorHtml(n,inline){
   var evs=n.date?getManualEvents().filter(function(e){return e.date===n.date;}):[];
   var eOpts='<option value="">No meeting</option>'+evs.map(function(e){return'<option value="'+escH(e.id)+'"'+ntOptSel(e.id,n.eventId)+'>'+escH((e.startTime?e.startTime+' ':'')+e.title)+'</option>';}).join('');
   var tasks=getTasks().filter(function(t){return!t.done||t.id===n.taskId;});
+  if(n.project)tasks=tasks.filter(function(t){return t.id===n.taskId||t.project===n.project||tkBlockProj(t)===n.project;});
   tasks.sort(function(a,b){var ap=a.project===n.project?0:1,bp=b.project===n.project?0:1;return ap-bp||String(a.title).localeCompare(String(b.title));});
-  var tOpts='<option value="">No task</option>'+tasks.map(function(t){return'<option value="'+escH(t.id)+'"'+ntOptSel(t.id,n.taskId)+'>'+escH(t.title.length>40?t.title.slice(0,40)+'...':t.title)+(t.project&&t.project!==n.project?' ('+escH(t.project)+')':'')+'</option>';}).join('');
+  var tOpts='<option value="">'+(n.project&&!n.taskId&&!tasks.length?'No open tasks on this project':'No task')+'</option>'+tasks.map(function(t){return'<option value="'+escH(t.id)+'"'+ntOptSel(t.id,n.taskId)+'>'+escH(t.title.length>40?t.title.slice(0,40)+'...':t.title)+(t.project&&t.project!==n.project?' ('+escH(t.project)+')':'')+'</option>';}).join('');
   var sw=NT_COLORS.map(function(c){return'<button class="nt-sw c-'+c+((n.color||'')===c?' on':'')+'" onclick="ntUpdate(\''+id+'\',{color:\''+c+'\'})" title="'+NT_COLOR_NAMES[c]+'" aria-label="'+NT_COLOR_NAMES[c]+'"></button>';}).join('');
   var tags=(n.tags||[]).map(function(t){return'<span class="nt-tag">#'+escH(t)+'<b class="x" onclick="ntTagDel(\''+id+'\',\''+escA(t)+'\')" title="Remove">&times;</b></span>';}).join('');
   var itHtml=items.map(function(i){
@@ -8448,7 +8472,7 @@ function ntEditorHtml(n,inline){
     +(items.length?'<div class="tk-pb"><div style="width:'+Math.round(done/items.length*100)+'%"></div></div>':'')
     +itHtml
     +'<input type="text" id="ntItemAdd" class="tk-subadd" placeholder="+ Add checklist item" onkeydown="if(event.key===\'Enter\')ntItemAdd(\''+id+'\')">';
-  var links='<div class="tk-g2" style="margin-top:10px"><label>Project<select onchange="ntUpdate(\''+id+'\',{project:this.value})">'+pOpts+'</select></label><label class="ft-todo">Task<select onchange="ntUpdate(\''+id+'\',{taskId:this.value})">'+tOpts+'</select></label></div>'
+  var links='<div class="tk-g2" style="margin-top:10px"><label>Project<select onchange="ntUpdate(\''+id+'\',{project:this.value})">'+pOpts+'</select></label><label class="ft-todo">Task<select onchange="ntLinkTask(\''+id+'\',this.value)">'+tOpts+'</select></label></div>'
     +'<div class="tk-g2"><label>Date<input type="date" value="'+escH(n.date||'')+'" onchange="ntUpdate(\''+id+'\',{date:this.value,eventId:\'\'})"></label>'+(featOn('meetings')?'<label>Meeting<select onchange="ntUpdate(\''+id+'\',{eventId:this.value})"'+(n.date?'':' disabled')+'>'+eOpts+'</select></label>':'')+'</div>'
     +'<div class="tk-l">Tags</div><div class="nt-tagrow">'+tags+'<input type="text" id="ntTagIn" class="nt-tagin" placeholder="+ tag" onkeydown="if(event.key===\'Enter\'||event.key===\',\'){event.preventDefault();ntTagAdd(\''+id+'\');}" onblur="ntTagAdd(\''+id+'\')"></div>'
     +'<div class="tk-l" style="margin-top:8px">Colour</div><div class="nt-sws">'+sw+'</div>'
@@ -8463,6 +8487,12 @@ function ntEditorHtml(n,inline){
   return'<div class="tk-side detail nt-ed">'+head+writing+links+'<div class="tk-ft">'+acts+'</div>'+meta+ntPhotosHtml(id)+'</div><div class="tk-side-bd" onclick="ntClose()"></div>';
 }
 // -- updates --
+// a note linked to a task with no project chosen yet takes the task's project
+function ntLinkTask(id,taskId){
+  var n=ntGet(id),t=taskId?tkTask(taskId):null,p={taskId:taskId};
+  if(n&&!n.project&&t&&t.project&&t.project!=='General'&&getActiveProjects().some(function(x){return x.name===t.project;}))p.project=t.project;
+  ntUpdate(id,p);
+}
 function ntLayoutPatch(p){return['pinned','project','tags','size'].some(function(k){return k in p;});}
 function ntUpdate(id,patch,opts){
   var found=false;
