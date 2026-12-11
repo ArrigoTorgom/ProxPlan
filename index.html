@@ -674,6 +674,7 @@ body.app-dark .user-reminder{background:#1f2d1a!important;border-color:rgba(247,
 .proj-desc-area ul,.proj-desc-area ol{margin:6px 0;padding-left:20px;}
 .proj-desc-area mark{background:#fff2a8;color:inherit;border-radius:2px;padding:0 1px;}.proj-desc-area [style*="background-color"]{color:#233b46;}
 .proj-desc-area a{color:var(--primary);}
+body.rt-ctrl .proj-desc-area a[href]{cursor:pointer;}
 .proj-desc-toolbar{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:6px 7px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;background:var(--card);}
 .proj-desc-btn{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:5px;background:none;color:var(--text);cursor:pointer;padding:0;}
 .proj-desc-btn:hover{background:var(--bg);}
@@ -2314,7 +2315,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.4</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.7</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2322,7 +2323,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.4%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.7%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6268,7 +6269,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.0.4';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.0.7';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -7182,6 +7183,13 @@ function tkPlanIndex(){
   _tkPiC={raw:raw,min:min,v:{ahead:ahead,days:days}};
   return _tkPiC.v;
 }
+// a task belongs to a picked day when it is due then (today: on the Today list) or has planned time in the Planner that day
+function tkOnDay(t,fd,today){
+  if(t.done||t.someday)return false;
+  if(fd===today?tkBucket(t)==='today':(t.dueDate===fd&&!t.waiting))return true;
+  var pd=tkPlanIndex().days[t.id];
+  return!!(pd&&pd[fd]);
+}
 function tkShortD(ds){return new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'});}
 // Plan time for a task on a day: a block in the first free gap inside working hours (the Planner stays the one place that holds when)
 function tkPlanOnDay(id,ds){
@@ -7284,8 +7292,8 @@ function renderTaskUrgency(){
   var banner='';
   if(_tkDayFilter){
     var fd=_tkDayFilter;
-    tasks=tasks.filter(function(t){if(t.done||t.someday)return false;return fd===today?tkBucket(t)==='today':(t.dueDate===fd&&!t.waiting);});
-    banner='<div class="tk-filter">Showing '+tkShort(fd)+' <button class="task-act-btn" onclick="tkPickDay(\''+fd+'\')">Show all</button></div>';
+    tasks=tasks.filter(function(t){return tkOnDay(t,fd,today);});
+    banner='<div class="tk-filter">Showing '+tkShort(fd)+' - due or planned <button class="task-act-btn" onclick="tkPickDay(\''+fd+'\')">Show all</button></div>';
   }
   var B={overdue:[],today:[],waiting:[],week:[],later:[],someday:[],done:[]};
   tasks.forEach(function(t){B[tkBucket(t)].push(t);});
@@ -7914,6 +7922,12 @@ document.addEventListener('keydown',function(e){
 },true);
 window.addEventListener('scroll',function(e){var p=document.getElementById('lkPop');if(p&&p.style.display==='block'&&!(e.target&&e.target.closest&&e.target.closest('#lkPop')))lkClose(false);},true);
 window.addEventListener('resize',function(){lkClose(false);});
+// holding Ctrl (Cmd) turns the pointer over a link into a hand, as Ctrl+click opens it
+function rtCtrl(on){if(document.body&&on!==document.body.classList.contains('rt-ctrl'))document.body.classList.toggle('rt-ctrl',on);}
+document.addEventListener('keydown',function(e){if(e.key==='Control'||e.key==='Meta')rtCtrl(true);});
+document.addEventListener('keyup',function(e){if(e.key==='Control'||e.key==='Meta')rtCtrl(false);});
+document.addEventListener('mousemove',function(e){rtCtrl(e.ctrlKey||e.metaKey);},{passive:true});
+window.addEventListener('blur',function(){rtCtrl(false);});
 // links inside an editable note: Ctrl+click opens, hovering explains
 document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
@@ -9505,8 +9519,8 @@ function renderProjectTaskGroupHtml(project,hideName){
     var dayBar='';
     if(_pjDayFilter&&project===_selectedProject){
       var fd=_pjDayFilter;
-      visible=pt.filter(function(t){if(t.done||t.someday)return false;return fd===today?tkBucket(t)==='today':(t.dueDate===fd&&!t.waiting);}).sort(tkSort);
-      dayBar='<div class="tk-filter">Showing '+tkShort(fd)+' <button class="task-act-btn" onclick="tkPickDay(\''+fd+'\')">Show all</button> <button class="task-act-btn" onclick="pjDayToTodo(\''+fd+'\')">All projects that day</button></div>';
+      visible=pt.filter(function(t){return tkOnDay(t,fd,today);}).sort(tkSort);
+      dayBar='<div class="tk-filter">Showing '+tkShort(fd)+' - due or planned <button class="task-act-btn" onclick="tkPickDay(\''+fd+'\')">Show all</button> <button class="task-act-btn" onclick="pjDayToTodo(\''+fd+'\')">All projects that day</button></div>';
     }
     visible=visible.map(function(t){return Object.assign({},t,{quickNoteOpen:!!_quickNoteStates[t.id],subtaskAddOpen:!!_subtaskAddOpen[t.id]});});
     var taskRows=visible.length===0

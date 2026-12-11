@@ -5,6 +5,28 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.0.7] — 2026-12-11
+
+### Changed
+- To Do: clicking a day on the week strip now lists the tasks planned on that day as well as the tasks due. This includes tasks you dragged onto the day, so each one appears under the day it was planned for. The filter bar reads "Showing Mon 14 Dec - due or planned".
+- Projects: picking a day on the project calendar works the same way for that project's tasks.
+
+---
+
+## [1.0.6] — 2026-12-11
+
+### Changed
+- Notes and project Summary: a link shows the hand pointer only while you hold Ctrl (Cmd on Mac), the key that makes a click open it. Without Ctrl it keeps the text cursor, since a plain click edits the link text. Hovering still shows the address with "Ctrl+click to open".
+
+---
+
+## [1.0.5] — 2026-12-11
+
+### Fixed
+- Notes and project Summary: the pointer changes to a hand over a link, instead of staying as the text cursor. Ctrl+click still opens the link, and a plain click still places the cursor so you can edit the link text.
+
+---
+
 ## [1.0.4] — 2026-12-10
 
 ### Changed
