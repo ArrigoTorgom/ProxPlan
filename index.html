@@ -1271,6 +1271,21 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .tk-subdel{background:none;border:none;color:transparent;font-size:15px;cursor:pointer;padding:0 3px;line-height:1;}
 .tk-sub:hover .tk-subdel{color:var(--muted);}
 .tk-subdel:hover{color:var(--high)!important;}
+.tk-sub .tk-est,.subtask-row .tk-est{flex-shrink:0;margin-left:4px;}
+.tk-sub .tk-subpl,.subtask-row .tk-subpl{margin-left:4px;}
+.tk-dock{display:none;position:fixed;left:12px;right:12px;top:70px;max-width:640px;margin:0 auto;z-index:700;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.2);}
+.tk-dock-h{grid-column:1/-1;font-size:11px;color:var(--muted);padding:0 2px;}
+.tk-dock .tk-day{padding:6px 8px;}
+.task-row:hover .subtask-row .tk-add{opacity:0;}
+.task-row .subtask-row:hover .tk-add,.tk-sub:hover .tk-add{opacity:.8;}
+.tk-subpl{font-size:10px;color:var(--primary);background:var(--primary-light);border-radius:8px;padding:1px 6px;white-space:nowrap;flex-shrink:0;}
+.tk-from{font-style:normal;font-weight:400;color:var(--muted);}
+.tk-mhead{padding:4px 10px 7px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);margin:0 0 4px;max-width:280px;line-height:1.45;}
+.tk-mhead b{color:var(--text);font-weight:600;}
+.tk-side .tk-sub:not(.tk-rel):not(:hover) .nt-mk{display:none;}
+.tk-sub:not(.tk-rel) .nt-mk,.subtask-row .nt-mk{font-size:11px;padding:0 2px;}
+.tk-sub:not(.tk-rel):hover .nt-mk,.subtask-row:hover .nt-mk{color:var(--muted)!important;opacity:.8;}
+.tk-sub:not(.tk-rel) .nt-mk:hover,.subtask-row .nt-mk:hover{text-decoration:underline;}
 
 .tk-sub.tk-rel .tk-rel-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--primary);cursor:pointer;}
 .tk-sub.tk-rel .tk-rel-t:hover{text-decoration:underline;}
@@ -2315,7 +2330,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.8</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.3.0</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2323,7 +2338,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.8%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.3.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -3304,8 +3319,8 @@ function renderCalendarEvents(events){
     if(_blks.length>0&&!_hasLoggedHrs){
       parts.push(calCatHead('planned','Planned',_blks.length,date));
       if(!_dc.planned)_blks.slice().sort(function(a,b){return a.start-b.start;}).forEach(function(b){
-        var c=projColorForName(b.proj);
-        parts.push('<div class="planned-card" style="--chip-color:'+c+';--chip-bg:'+dpHexToRgba(c,0.13)+'" onclick="openDayPlan(\''+date+'\',\''+b.id+'\')"><span class="planned-hrs">'+(b.dur/60)+'h</span><span class="planned-body"><span class="planned-proj">'+escH(b.proj)+'</span>'+(dpBlockNote(b)?'<span class="planned-goal">'+escH(dpBlockNote(b))+'</span>':'')+'</span></div>');
+        var c=b.proj?projColorForName(b.proj):'#94a3b8';
+        parts.push('<div class="planned-card" style="--chip-color:'+c+';--chip-bg:'+dpHexToRgba(c,0.13)+'" onclick="openDayPlan(\''+date+'\',\''+b.id+'\')"><span class="planned-hrs">'+(b.dur/60)+'h</span><span class="planned-body"><span class="planned-proj">'+escH(b.proj||'No project')+'</span>'+(dpBlockNote(b)?'<span class="planned-goal">'+escH(dpBlockNote(b))+'</span>':'')+'</span></div>');
       });
     }
     // Manual events (sorted by start time)
@@ -3778,6 +3793,19 @@ function setBlocksForDate(ds,arr){var all=getTimeBlocksRaw();if(arr.length)all[d
 function projColorForName(name){var ps=getProjects();var idx=ps.findIndex(function(p){return p.name===name;});return projColor(idx>=0?ps[idx]:null,idx<0?0:idx);}
 function dpHexToRgba(hex,a){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return'rgba('+r+','+g+','+b+','+a+')';}
 function evMinFromTime(hhmm){var p=(hhmm||'').split(':');return(parseInt(p[0])||0)*60+(parseInt(p[1])||0);}
+// planned hours on a day with no project yet (a task planned before it had one)
+function dpUnassignedHrs(ds){return getBlocksForDate(ds).reduce(function(s,b){return s+(!b.away&&!b.sched&&!b.proj?b.dur/60:0);},0);}
+// a project picked for one of a task's planned blocks also books its other blocks that have none
+function dpFillTaskProj(taskId,proj,act){
+  if(!taskId||!proj)return;
+  var n=0,fix=function(x){if(x.taskId===taskId&&!x.away&&!x.proj){x.proj=proj;if(!x.activity&&act)x.activity=act;n++;}};
+  dpBlocks.forEach(fix);
+  if(n)dpPersist();
+  var all=getTimeBlocksRaw(),m=n;
+  Object.keys(all).forEach(function(ds){if(ds!==dpDate)(all[ds]||[]).forEach(fix);});
+  if(n>m)saveTimeBlocksData(all);
+  if(n)remToast('Also booked '+n+' other planned block'+(n===1?'':'s')+' for this task to '+proj);
+}
 function dpBlockTotalsForDate(ds){
   var totals={};
   function add(proj,activity,hrs){
@@ -3786,7 +3814,7 @@ function dpBlockTotalsForDate(ds){
     if(!totals[proj].activity&&activity)totals[proj].activity=activity;
     var ak=String(activity||'').trim();totals[proj].acts[ak]=(totals[proj].acts[ak]||0)+hrs;
   }
-  getBlocksForDate(ds).forEach(function(b){if(!b.away)add(b.proj,dpBlockAct(b),b.dur/60);});
+  getBlocksForDate(ds).forEach(function(b){if(!b.away&&b.proj)add(b.proj,dpBlockAct(b),b.dur/60);});
   getManualEvents().filter(function(e){return e.date===ds&&e.proj&&e.startTime&&e.endTime;}).forEach(function(e){
     var s=evMinFromTime(e.startTime),en=evMinFromTime(e.endTime);
     if(en>s)add(e.proj,e.activity,(en-s)/60);
@@ -4107,7 +4135,7 @@ function dpLaneCls(lanes,id){
   return' lane'+(l.cols>=3?' l3':'');
 }
 function dpItemsForDate(ds,blocks){
-  var out=(blocks||getBlocksForDate(ds)).map(function(b){return{kind:'block',id:b.id,start:b.start,end:b.start+b.dur,title:b.away?dpAwayLabel(b):b.proj,sub:b.away?dpAwayNote(b):dpBlockNote(b),date:ds};});
+  var out=(blocks||getBlocksForDate(ds)).map(function(b){return{kind:'block',id:b.id,start:b.start,end:b.start+b.dur,title:b.away?dpAwayLabel(b):(b.proj||'No project'),sub:b.away?dpAwayNote(b):dpBlockNote(b),date:ds};});
   getManualEvents().forEach(function(mt){
     if(mt.date!==ds||!mt.startTime||!mt.endTime)return;
     var _tt=dpMeetTimes(mt),s=_tt.s,en=_tt.en;
@@ -4175,16 +4203,12 @@ function dpPlanTask(taskId){
   var gaps=dpFreeGaps(dpDate,dpItemsForDate(dpDate,dpBlocks));
   if(!gaps.length)return;
   var g=gaps[0],want=60,dur=Math.min(want,g.end-g.start);
-  var bp=tkBlockProj(t),projOk=!!bp;
-  if(projOk){
+  var bp=tkBlockProj(t);
+  {
     dpBlocks.push({id:'blk_'+Date.now().toString()+'_'+Math.random().toString(36).slice(2,6),proj:bp,activity:t.activity||'',start:g.start,dur:dur,goal:'',taskId:t.id});
     dpPersist();dpSelectedBlock=null;dpNewRange=null;
     renderDayPlan();renderCalendarShell();
     var ed=document.getElementById('entryDate');if(ed)renderImportRow(ed.value);
-  }else{
-    dpNewRange={start:g.start,dur:dur,goal:'',activity:t.activity||'',taskId:t.id};
-    dpSelectedBlock='new';
-    renderDayPlan();
   }
 }
 function renderDpSide(){
@@ -4517,13 +4541,13 @@ function renderDayPlan(keepEd){
   var lanes=dpComputeLanes(dpBlocks,dpDate);
   var blocksHtml=dpBlocks.map(function(b){
     if(b.away)return dpAwayHtml(b,lanes);
-    var c=projColorForName(b.proj);
+    var c=b.proj?projColorForName(b.proj):'#94a3b8';
     var top=(b.start-DP_GRID_START)*DP_PX_PER_MIN,h=b.dur*DP_PX_PER_MIN;
     var sel=dpSelectedBlock===b.id?' selected':'';
     var hh=Math.max(3,Math.min(8,Math.floor(h/3)));
-    return'<div class="dp-block'+sel+dpLaneCls(lanes,b.id)+(h<30?' s1':h<50?' s2':'')+'" title="'+escH(b.proj)+' ('+dpFmtDur(b.dur)+')'+(b.taskId&&tkTask(b.taskId)?escH(' - Task: '+tkTask(b.taskId).title):'')+'" style="top:'+top+'px;height:'+h+'px;'+dpLaneStyle(lanes,b.id)+'--hh:'+hh+'px;--blk-color:'+c+';--blk-bg:'+dpHexToRgba(c,0.15)+'" onmousedown="dpStartMove(event,\''+b.id+'\')">'
+    return'<div class="dp-block'+sel+dpLaneCls(lanes,b.id)+(h<30?' s1':h<50?' s2':'')+'" title="'+escH(b.proj||'No project - click to pick one')+' ('+dpFmtDur(b.dur)+')'+(b.taskId&&tkTask(b.taskId)?escH(' - Task: '+tkTask(b.taskId).title):'')+'" style="top:'+top+'px;height:'+h+'px;'+dpLaneStyle(lanes,b.id)+'--hh:'+hh+'px;--blk-color:'+c+';--blk-bg:'+dpHexToRgba(c,0.15)+'" onmousedown="dpStartMove(event,\''+b.id+'\')">'
       +'<div class="dp-resize-top'+(dpResizing&&dpResizing.id===b.id&&dpResizing.edge==='top'?' on':'')+'" onmousedown="dpStartResize(event,\''+b.id+'\',\'top\')"></div>'
-      +'<div class="t">'+escH(b.proj)+'</div>'
+      +'<div class="t">'+(b.proj?escH(b.proj):'<i>No project</i>')+'</div>'
       +(dpBlockNote(b)?'<div class="g">'+escH(dpBlockNote(b))+'</div>':'')
       +'<div class="rt">'+dpFmtTime(b.start)+' - '+dpFmtTime(b.start+b.dur)+' ('+dpFmtDur(b.dur)+')</div>'
       +'<div class="dp-resize'+(dpResizing&&dpResizing.id===b.id&&dpResizing.edge==='bottom'?' on':'')+'" onmousedown="dpStartResize(event,\''+b.id+'\',\'bottom\')"></div>'
@@ -4872,8 +4896,10 @@ function dpAutoSave(){
   if(!proj){pe.value=b.proj||'';pe.dataset.valid=b.proj||'';return false;} // a block always keeps a project
   var act=ae.dataset.valid||'',goal=ge.value.trim();
   if(b.proj===proj&&(b.activity||'')===act&&(b.goal||'')===goal)return false;
+  var _was=b.proj;
   b.proj=proj;b.activity=act;b.goal=goal;
   dpPersist();
+  if(!_was&&b.taskId)dpFillTaskProj(b.taskId,proj,act);
   return true;
 }
 var _dpSavedT=null;
@@ -4904,9 +4930,11 @@ function dpSaveEdit(){
     dpBlocks.push({id:'blk_'+Date.now().toString()+'_'+Math.random().toString(36).slice(2,6),proj:proj,activity:activity,start:dpNewRange.start,dur:dpNewRange.dur,goal:goal,taskId:dpNewRange.taskId||undefined});
   } else {
     var b=dpBlocks.find(function(x){return x.id===dpSelectedBlock;});
+    var _was=b.proj;
     b.proj=proj;b.activity=activity;b.goal=goal;
   }
   dpPersist();
+  if(b&&!_was&&b.taskId)dpFillTaskProj(b.taskId,proj,activity);
   dpSelectedBlock=null;dpNewRange=null;
   renderDayPlan();
   renderCalendarShell();
@@ -5066,11 +5094,12 @@ function renderImportRow(date){
   var hrs=Object.values(totals).reduce(function(s,t){return s+t.hours;},0);
   var count=Object.keys(totals).length;
   if(hrs<=0){
-    el.innerHTML=inDay?'':'<div class="import-row disabled"><span class="import-text">No '+lbl+' for this day yet</span></div>';
+    var _un=dpUnassignedHrs(date);
+    el.innerHTML=(inDay&&!_un)?'':'<div class="import-row disabled"><span class="import-text">'+(_un?tkFmtH(_un)+' planned with no project yet: pick one on the block in the day plan to import it':'No '+lbl+' for this day yet')+'</span></div>';
     return;
   }
   var nl=0;Object.keys(totals).forEach(function(k){nl+=Math.max(1,Object.keys(totals[k].acts||{}).filter(function(a){return a&&totals[k].acts[a]>0.004;}).length);});
-  el.innerHTML='<div class="import-row"><span class="import-text">'+(inDay?lbl.charAt(0).toUpperCase()+lbl.slice(1)+': ':'Import from '+lbl+' - ')+'<b>'+hrs.toFixed(1)+'h</b> across '+count+' project'+(count===1?'':'s')+(!_simpleLog&&nl>count?', '+nl+' activities':'')+'</span><button class="btn primary-btn sm" onclick="importPlannedIntoLog()" title="Fill Log Time with these hours, one line per project and activity">'+(inDay?'Import to Log Time':'Import')+'</button></div>';
+  el.innerHTML='<div class="import-row"><span class="import-text">'+(inDay?lbl.charAt(0).toUpperCase()+lbl.slice(1)+': ':'Import from '+lbl+' - ')+'<b>'+hrs.toFixed(1)+'h</b> across '+count+' project'+(count===1?'':'s')+(!_simpleLog&&nl>count?', '+nl+' activities':'')+(dpUnassignedHrs(date)>0.004?'. '+tkFmtH(dpUnassignedHrs(date))+' with no project is left out':'')+'</span><button class="btn primary-btn sm" onclick="importPlannedIntoLog()" title="Fill Log Time with these hours, one line per project and activity">'+(inDay?'Import to Log Time':'Import')+'</button></div>';
 }
 function importPlannedIntoLog(){
   var date=document.getElementById('entryDate').value;
@@ -6269,7 +6298,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.0.8';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.3.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6653,7 +6682,7 @@ function exportCSV(){var logs=getLogs();if(logs.length===0){alert('No data to ex
 
 // ── Tasks ──
 function getTasks(){try{return JSON.parse(localStorage.getItem('plannerTasks')||'[]');}catch(e){return[];}}
-function saveTasks(t){var _old=getTasks();localStorage.setItem('plannerTasks',JSON.stringify(t));tkSyncWait(t);tkFreePlanned(_old,t);}
+function saveTasks(t){tkSubRoll(t);var _old=getTasks();localStorage.setItem('plannerTasks',JSON.stringify(t));tkSyncWait(t);tkFreePlanned(_old,t);}
 function createTask(proj,title,pri,due,notes,extra){var t=getTasks();var nt={id:'t_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),project:proj,title:title,priority:pri,dueDate:due||'',notes:notes||'',done:false,created:Date.now()};if(extra)Object.keys(extra).forEach(function(k){nt[k]=extra[k];});t.push(nt);saveTasks(t);return nt;}
 function toggleDone(id){saveTasks(getTasks().map(function(t){if(t.id!==id)return t;var nd=!t.done;return Object.assign({},t,{done:nd,doneAt:nd?Date.now():null,actual:nd?t.actual:undefined});}));}
 function deleteTask(id){saveTasks(getTasks().filter(function(t){return t.id!==id;}).map(function(t){return(t.rel&&t.rel.indexOf(id)>=0)?Object.assign({},t,{rel:t.rel.filter(function(r){return r!==id;})}):t;}));}
@@ -6998,6 +7027,7 @@ function tkMenu(e,k,items,pick){
   var el=document.createElement('div');
   el.className='snz-menu';el.onclick=function(ev){ev.stopPropagation();};
   items.forEach(function(o){
+    if(o.head){var hd=document.createElement('div');hd.className='tk-mhead';hd.innerHTML=o.head;el.appendChild(hd);return;}
     var b=document.createElement('button');
     b.className='snz-item'+(o.on?' tk-on':'');
     b.innerHTML='<b style="font-weight:500">'+o.n+'</b><span>'+(o.h||'')+'</span>';
@@ -7141,14 +7171,15 @@ function tkPickDay(ds){
 var _pjDayFilter='';
 // from a day picked on the Projects tab, see every project's tasks for that day in To Do
 function pjDayToTodo(ds){_pjDayFilter='';_tkDayFilter=ds;_tkSel='';switchTab('tasks');if(_taskSortMode!=='urgency')setTaskSort('urgency');}
-function tkDragStart(e,id){_tkDragId=id;try{e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';}catch(x){}}
-function tkDragEnd(){_tkDragId='';var c=document.querySelectorAll('.tk-day.drop');for(var i=0;i<c.length;i++)c[i].classList.remove('drop');}
+function tkDragStart(e,id){_tkDragId=id;try{e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';}catch(x){}setTimeout(tkDockShow,0);}
+function tkDragEnd(){_tkDragId='';var c=document.querySelectorAll('.tk-day.drop');for(var i=0;i<c.length;i++)c[i].classList.remove('drop');setTimeout(tkDockHide,0);}
 function tkDropOnDay(e,ds){
   e.preventDefault();
   var id=_tkDragId;
   try{id=id||e.dataTransfer.getData('text/plain');}catch(x){}
   tkDragEnd();
   if(!id||!tkTask(id))return;
+  if(featOn('planday')&&tkBigLeft(tkTask(id))>4){tkPlanChooser(e,id,ds);return;}
   tkPlanOnDay(id,ds);
   
 }
@@ -7168,7 +7199,7 @@ var _tkPiC={raw:null,min:-1,v:null};
 function tkPlanIndex(){
   var raw=featOn('planday')?(localStorage.getItem('plannerTimeBlocks')||'{}'):'{}',min=Math.floor(Date.now()/60000);
   if(_tkPiC.raw===raw&&_tkPiC.min===min)return _tkPiC.v;
-  var data={},today=todayStr(),nowM=dpMinNow(),ahead={},days={};
+  var data={},today=todayStr(),nowM=dpMinNow(),ahead={},days={},subs={};
   try{data=JSON.parse(raw)||{};}catch(e){}
   Object.keys(data).forEach(function(ds){
     if(ds<today)return;
@@ -7177,10 +7208,11 @@ function tkPlanIndex(){
       var m=b.dur;
       if(ds===today){var gone=Math.min(b.dur,nowM-b.start);if(gone>0)m-=gone;} // time already gone counts as spent
       var d=days[b.taskId]||(days[b.taskId]={});d[ds]=(d[ds]||0)+b.dur/60;
+      if(b.subId){var sd=subs[b.subId]||(subs[b.subId]={});sd[ds]=(sd[ds]||0)+b.dur/60;}
       if(m>0)ahead[b.taskId]=(ahead[b.taskId]||0)+m/60;
     });
   });
-  _tkPiC={raw:raw,min:min,v:{ahead:ahead,days:days}};
+  _tkPiC={raw:raw,min:min,v:{ahead:ahead,days:days,subs:subs}};
   return _tkPiC.v;
 }
 // a task belongs to a picked day when it is due then (today: on the Today list) or has planned time in the Planner that day
@@ -7204,20 +7236,13 @@ function tkPlanOnDay(id,ds){
   var want=unp>0?Math.min(120,Math.max(30,Math.round(unp*4)*15)):60;
   var g=gaps.filter(function(x){return x.end-x.start>=want;})[0]||gaps[0];
   var dur=Math.min(want,g.end-g.start),start=g.start;
-  var bp=tkBlockProj(t),projOk=!!bp;
-  if(projOk){
+  var bp=tkBlockProj(t);
+  {
     blocks.push({id:'blk_'+Date.now().toString()+'_'+Math.random().toString(36).slice(2,6),proj:bp,activity:t.activity||'',start:start,dur:dur,goal:'',taskId:t.id});
     setBlocksForDate(ds,blocks);
     tkRefresh();
     renderTaskWeekStrip();
-    remToast('Planned '+tkShort(ds)+', '+dpFmtTime(start)+' to '+dpFmtTime(start+dur)+(bp!==t.project?', booked to '+bp:'')+(wasParked?'. Moved back to your list.':''));
-  }else{
-    // no project to book the time to yet: open the day with a new block ready, the project is picked there
-    if(wasParked)_refreshTaskViews();
-    openDayPlan(ds);
-    dpNewRange={start:start,dur:dur,goal:'',activity:t.activity||'',taskId:t.id};
-    dpSelectedBlock='new';
-    renderDayPlan();
+    remToast('Planned '+tkShort(ds)+', '+dpFmtTime(start)+' to '+dpFmtTime(start+dur)+(!bp?', with no project yet (pick one on the block in the day plan)':bp!==t.project?', booked to '+bp:'')+(wasParked?'. Moved back to your list.':''));
   }
 }
 function tkOpenPlanMenu(e,id){
@@ -7231,7 +7256,162 @@ function tkOpenPlanMenu(e,id){
     }
     ds=tkAddDays(ds,1);n++;
   }
+  var _bl=tkBigLeft(t);
+  if(_bl>4)items.unshift({n:'Spread '+tkFmtH(_bl)+' over free time',h:(t.dueDate&&t.dueDate>today?'until due '+tkShortD(t.dueDate):'up to 4h a day'),fn:function(){tkSpreadPlan(id,today);}});
   tkMenu(e,'p'+id,items,{n:'Pick a date...',type:'date',value:today,fn:function(v){tkPlanOnDay(id,v);}});
+}
+// -- Long tasks: hours still to plan, filling free time, spreading over days, planning a subtask --
+function tkBigLeft(t){return t&&t.est>0&&!t.done?Math.max(0,tkLeft(t)-(tkPlanIndex().ahead[t.id]||0)):0;}
+// put up to min minutes of planned time for a task on a day: one block if a free gap holds it all, otherwise across the gaps (no slivers under 30 min)
+function tkFillDay(t,ds,min,extra){
+  var blocks=getBlocksForDate(ds),gaps=dpFreeGaps(ds,dpItemsForDate(ds,blocks)),bp=tkBlockProj(t),put=0;
+  if(!(min>0)||!gaps.length)return 0;
+  function add(st,len){blocks.push(Object.assign({id:'blk_'+Date.now().toString()+'_'+Math.random().toString(36).slice(2,6),proj:bp,activity:t.activity||'',start:st,dur:len,goal:'',taskId:t.id},extra||{}));put+=len;}
+  var whole=gaps.filter(function(g){return g.end-g.start>=min;})[0];
+  if(whole)add(whole.start,min);
+  else gaps.forEach(function(g){var rest=min-put;if(rest<=0)return;var len=Math.floor(Math.min(g.end-g.start,rest)/15)*15;if(len>=30||(len>=15&&len===rest))add(g.start,len);});
+  if(put)setBlocksForDate(ds,blocks);
+  return put;
+}
+function tkUnpark(id){var t=tkTask(id);if(t&&t.someday)saveTasks(getTasks().map(function(x){return x.id===id?Object.assign({},x,{someday:false}):x;}));}
+// spread what is left to plan over the free time from a day to the due date (no due date: up to 4h a day for two weeks)
+function tkSpreadPlan(id,fromDs){
+  if(!featOn('planday'))return;
+  var t=tkTask(id);if(!t||t.done)return;
+  var left=Math.round(tkBigLeft(t)*4)*15;
+  if(left<=0){remToast('This task is already fully planned');return;}
+  tkUnpark(id);t=tkTask(id);
+  var due=(t.dueDate&&t.dueDate>=fromDs)?t.dueDate:'',days=[],ds=fromDs,n=0;
+  while(n<120&&(due?ds<=due:days.length<10)){if(tkCap(ds)>0)days.push(ds);ds=tkAddDays(ds,1);n++;}
+  if(!days.length){remToast('No working days to plan on before it is due');return;}
+  var per=due?Math.max(60,Math.ceil(left/days.length/15)*15):240,total=left,used=[];
+  days.forEach(function(d){if(left<=0)return;var p=tkFillDay(t,d,Math.min(per,left));if(p){left-=p;used.push(d);}});
+  if(left>0&&due)days.forEach(function(d){if(left<=0)return;var p=tkFillDay(t,d,left);if(p){left-=p;if(used.indexOf(d)<0)used.push(d);}});
+  used.sort();
+  tkRefresh();renderTaskWeekStrip();
+  var put=total-left;
+  if(!put){remToast('No free working time '+(due?'before it is due':'in the next two weeks'));return;}
+  remToast('Planned '+tkFmtH(put/60)+' over '+used.length+' day'+(used.length===1?'':'s')+' ('+tkShortD(used[0])+(used.length>1?' to '+tkShortD(used[used.length-1]):'')+')'+(left>0?'. '+tkFmtH(left/60)+' did not fit'+(due?' before it is due':''):'')+(tkBlockProj(t)?'':'. No project yet: pick one on any of the blocks in the day plan and the rest follow'));
+}
+// plan one subtask on a day: its estimate (or 1h), linked to the task, with the subtask as the block's goal
+function tkPlanSub(id,sid,ds){
+  if(!featOn('planday'))return;
+  var t=tkTask(id),s=t&&(t.subtasks||[]).filter(function(x){return x.id===sid;})[0];
+  if(!t||!s||t.done)return;
+  var dur=s.est>0?Math.max(15,Math.round(s.est*4)*15):60;
+  tkUnpark(id);t=tkTask(id);
+
+  var put=tkFillDay(t,ds,dur,{goal:s.title,subId:sid});
+  tkRefresh();renderTaskWeekStrip();
+  if(!put){remToast('No free working time on '+tkShort(ds));return;}
+  remToast('Planned "'+(s.title.length>32?s.title.slice(0,32)+'...':s.title)+'" on '+tkShort(ds)+' ('+tkFmtH(put/60)+')'+(put<dur?'. '+tkFmtH((dur-put)/60)+' did not fit':'')+(tkBlockProj(t)?'':', with no project yet (pick one on the block in the day plan)'));
+}
+// a big task dropped on a day: choose how to plan it
+function tkPlanChooser(e,id,ds){
+  var t=tkTask(id),u=tkBigLeft(t),ps=tkPlanIndex().subs||{},subs=t.subtasks||[];
+  var due=(t.dueDate&&t.dueDate>=ds)?t.dueDate:'',items=[];
+  items.push({head:'<b>'+escH(t.title.length>40?t.title.slice(0,40)+'...':t.title)+'</b><br>'+tkFmtH(u)+' still to plan'});
+  items.push({n:'Plan 2h on '+tkShortD(ds),h:'one block',fn:function(){tkPlanOnDay(id,ds);}});
+  items.push({n:'Spread '+tkFmtH(u)+' over free time',h:due?tkShortD(ds)+' to '+tkShortD(due):'up to 4h a day',fn:function(){tkSpreadPlan(id,ds);}});
+  subs.filter(function(s){return!s.done&&!ps[s.id];}).slice(0,3).forEach(function(s){
+    items.push({n:'Subtask: '+escH(s.title.length>30?s.title.slice(0,30)+'...':s.title),h:s.est>0?tkFmtH(s.est):'1h',fn:function(){tkPlanSub(id,s.id,ds);}});
+  });
+  items.push({n:subs.length?'Edit subtasks':'Split into subtasks first',h:'steps you can drag onto days',fn:function(){tkOpenSubs(id);}});
+  tkMenu(e,'d'+id,items);
+}
+function tkOpenSubs(id){
+  tkSelect(id);
+  setTimeout(function(){var i=document.getElementById('tkSubAdd');if(i){i.scrollIntoView({block:'center'});i.focus();}},80);
+}
+
+// -- Subtask estimates: "Draft section 3 ~2h" (or ~30m) sets one; when any subtask has one, the task estimate is their sum --
+function tkSubParse(v){
+  v=String(v||'');
+  var m=v.match(/(^|\s)~\s*(\d+(?:[.,]\d+)?)\s*(h|hrs?|hours?|m|mins?|minutes?)?(?=\s|$)/i);
+  if(!m)return{title:v.trim(),est:0};
+  var n=parseFloat(m[2].replace(',','.')),u=(m[3]||'h').toLowerCase();
+  if(u.charAt(0)==='m')n=n/60;
+  return{title:(v.slice(0,m.index)+' '+v.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim(),est:Math.round(n*4)/4};
+}
+function tkSubNew(v){var p=tkSubParse(v),o={id:'st_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),title:p.title||String(v).trim(),done:false};if(p.est>0)o.est=p.est;return o;}
+function tkSubRoll(arr){
+  (arr||[]).forEach(function(t){
+    var s=(t&&t.subtasks||[]).filter(function(x){return x.est>0;});
+    if(s.length){var h=Math.round(s.reduce(function(a,x){return a+Number(x.est);},0)*100)/100;if(t.est!==h)t.est=h;}
+  });
+  return arr;
+}
+// the next n working days with their free time, for plan menus and the drop bar
+function tkNextDays(n){
+  var today=todayStr(),out=[],ds=today,k=0;
+  while(out.length<n&&k<21){
+    if(tkCap(ds)>0){
+      var free=dpFreeGaps(ds,dpItemsForDate(ds,getBlocksForDate(ds))).reduce(function(a,g){return a+(g.end-g.start);},0)/60;
+      out.push({ds:ds,n:ds===today?'Today':(ds===tkAddDays(today,1)?'Tomorrow':new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'})),free:free});
+    }
+    ds=tkAddDays(ds,1);k++;
+  }
+  return out;
+}
+// dragging a task or subtask with fewer than 5 days in view to drop on (narrow window, calendar folded away, details sheet on top): show a bar of days
+function tkDockShow(){
+  if(!_tkDragId||!featOn('planday'))return;
+  var vis=0,c=document.querySelectorAll('[ondrop*="tkDropOnDay"]');
+  for(var i=0;i<c.length&&vis<5;i++){
+    if(c[i].closest('#tkDropDock'))continue;
+    var r=c[i].getBoundingClientRect();
+    if(r.width&&r.top>=0&&r.bottom<=innerHeight){var x=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(x&&(x===c[i]||c[i].contains(x)))vis++;}
+  }
+  if(vis>=5)return;
+  var el=document.getElementById('tkDropDock');
+  if(!el){el=document.createElement('div');el.id='tkDropDock';el.className='tk-dock';document.body.appendChild(el);}
+  el.innerHTML='<div class="tk-dock-h">Drop on a day to plan it</div>'+tkNextDays(5).map(function(d){
+    return'<div class="tk-day" ondragover="event.preventDefault();this.classList.add(\'drop\')" ondragleave="this.classList.remove(\'drop\')" ondrop="tkDropOnDay(event,\''+d.ds+'\')"><b>'+new Date(d.ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+'</b><span class="tk-cnt">'+(d.free>0.01?tkFmtH(d.free)+' free':'full')+'</span></div>';
+  }).join('');
+  el.style.display='grid';
+}
+function tkDockHide(){var el=document.getElementById('tkDropDock');if(el)el.style.display='none';}
+// subtask "+ plan" (or the day it is planned on, which opens that day plan)
+function tkSubPlanHtml(id,s,ps){
+  if(s.done||!featOn('planday'))return'';
+  var pd=(ps||{})[s.id],pk=pd?Object.keys(pd).sort():[];
+  if(pk.length)return'<span class="tk-subpl tk-click" onclick="event.stopPropagation();openDayPlan(\''+pk[0]+'\')" title="Planned: '+escH(pk.map(function(d){return tkShortD(d)+' '+tkFmtH(pd[d]);}).join(', '))+'. Click to open the day plan.">'+tkShortD(pk[0])+'</span>';
+  return'<span class="tk-est tk-click tk-add" onclick="event.stopPropagation();tkOpenSubPlanMenu(event,\''+id+'\',\''+s.id+'\')" title="Plan time for this subtask">+ plan</span>';
+}
+function tkOpenSubPlanMenu(e,id,sid){
+  if(!featOn('planday'))return;
+  var t=tkTask(id),s=t&&(t.subtasks||[]).filter(function(x){return x.id===sid;})[0];if(!s)return;
+  var items=tkNextDays(5).map(function(d){return{n:d.n,h:tkShortD(d.ds)+' &middot; '+(d.free>0.01?tkFmtH(d.free)+' free':'full'),fn:function(){tkPlanSub(id,sid,d.ds);}};});
+  items.unshift({head:'<b>'+escH(s.title.length>40?s.title.slice(0,40)+'...':s.title)+'</b><br>'+(s.est>0?tkFmtH(s.est):'1h')+' block'});
+  tkMenu(e,'q'+sid,items,{n:'Pick a date...',type:'date',value:todayStr(),fn:function(v){tkPlanSub(id,sid,v);}});
+}
+function tkSubEstHtml(id,s){
+  if(s.done)return s.est>0?'<span class="tk-est">~'+tkFmtH(s.est)+'</span>':'';
+  return'<span class="tk-est tk-click'+(s.est>0?'':' tk-add')+'" onclick="event.stopPropagation();tkOpenSubEstMenu(event,\''+id+'\',\''+s.id+'\')" title="Subtask estimate">'+(s.est>0?'~'+tkFmtH(s.est):'+ est')+'</span>';
+}
+function tkOpenSubEstMenu(e,id,sid){
+  var t=tkTask(id),s=t&&(t.subtasks||[]).filter(function(x){return x.id===sid;})[0];if(!s)return;
+  var set=function(v){return function(){tkSubEst(id,sid,v);};};
+  var items=[0.25,0.5,1,2,3,4,6,8].map(function(v){return{n:tkFmtH(v),h:'',on:Number(s.est)===v,fn:set(v)};});
+  items.push({n:'No estimate',h:'',on:!s.est,fn:set(0)});
+  tkMenu(e,'s'+sid,items,{n:'Other hours...',type:'number',attrs:' min="0" step="0.25" style="width:80px"',value:s.est||'',fn:function(v){tkSubEst(id,sid,v);}});
+}
+function tkSubEst(id,sid,v){
+  var n=parseFloat(v);
+  tkSubs(id,function(c){c.subtasks.forEach(function(s){if(s.id===sid){if(n>0)s.est=Math.round(n*100)/100;else delete s.est;}});});
+}
+// -- Spreading: a task due on a later day counts its unplanned hours over the working days from tomorrow to the due date, weighted by free time --
+function tkSpreadable(t,today){return!t.done&&!t.someday&&!t.waiting&&t.est>0&&!!t.dueDate&&t.dueDate>today&&tkBucket(t)!=='today';}
+function tkFreeFn(){var c={};return function(ds){if(c[ds]==null)c[ds]=Math.max(0,tkCap(ds)-tkMeet(ds)-tkPlanHrs(ds));return c[ds];};}
+function tkSpreadShares(t,today,pm,fr){
+  var u=Math.max(0,tkLeft(t)-(pm[t.id]||0)),out={};
+  if(u<=0.001)return out;
+  var days=[],ds=tkAddDays(today,1),n=0;
+  while(ds<=t.dueDate&&n<370){if(tkCap(ds)>0)days.push(ds);ds=tkAddDays(ds,1);n++;}
+  if(!days.length){out[t.dueDate]=u;return out;}
+  var tot=0;days.forEach(function(d){tot+=fr(d);});
+  days.forEach(function(d){var v=tot>0?u*fr(d)/tot:u/days.length;if(v>0)out[d]=v;});
+  return out;
 }
 // Hours still to do on tasks, less what a planned block already covers (so a task is never counted twice)
 function tkSumHPl(list,pm){
@@ -7251,9 +7431,11 @@ function renderTaskWeekStrip(){
     days=[];for(var i=0;i<5;i++){var x=new Date(mon);x.setDate(mon.getDate()+i);days.push(localIsoDate(x));}
     if(pw===0||pw===6){days.shift();days.push(_tkDayFilter);}
   }
+  var spread={},_pm0=tkPlanIndex().ahead,_fr=tkFreeFn();
+  tasks.forEach(function(t){if(!tkSpreadable(t,today))return;var s=tkSpreadShares(t,today,_pm0,_fr);Object.keys(s).forEach(function(d){spread[d]=(spread[d]||0)+s[d];});});
   el.innerHTML=days.map(function(ds){
     var items=tasks.filter(function(t){return ds===today?tkBucket(t)==='today':(t.dueDate===ds&&!t.waiting);});
-    var pm=tkPlanIndex().ahead,hrs=tkSumHPl(items,pm).h,th=tkSumH(items).h,pl=tkPlanHrs(ds),cap=tkCap(ds),mt=tkMeet(ds),av=Math.max(0,cap-mt),lv=leaveDayInfo(ds);
+    var pm=tkPlanIndex().ahead,hrs=ds>today?(spread[ds]||0):tkSumHPl(items,pm).h,th=tkSumH(items).h,pl=tkPlanHrs(ds),cap=tkCap(ds),mt=tkMeet(ds),av=Math.max(0,cap-mt),lv=leaveDayInfo(ds);
     var mp=cap>0?Math.min(100,Math.round(mt/cap*100)):0;
     var pp=cap>0?Math.min(100-mp,Math.round(pl/cap*100)):(pl>0&&!(hrs>0)?100:0);
     if(pl>0.004&&cap>0&&pp<4)pp=Math.min(4,100-mp);
@@ -7264,7 +7446,7 @@ function renderTaskWeekStrip(){
     if(mt)lbl=(lbl?lbl+' &middot; ':'')+tkFmtH(mt)+' mtg';
     if(pl>0.004)lbl=(lbl?lbl+' &middot; ':'')+'<span class="tk-pl">'+tkFmtH(pl)+' planned</span>';
     var cnt=items.length+' task'+(items.length===1?'':'s')+(th?' &middot; '+tkFmtH(th):'');
-    return'<div class="tk-day'+(ds===today?' today':'')+(_tkDayFilter===ds?' on':'')+(lv?(lv.len==='half'?' leave-half':' leave'):'')+(over?' over':'')+(ds<today?' past':'')+'" onclick="tkPickDay(\''+ds+'\')"'+(ds<today?'':' ondragover="event.preventDefault();this.classList.add(\'drop\')" ondragleave="this.classList.remove(\'drop\')" ondrop="tkDropOnDay(event,\''+ds+'\')"')+' title="'+escH((lv?leaveDayLabel(ds,lv):(ds<today?'Past day: click to see the open tasks that were due.':'Click to show this day. Drop a task here to plan time for it.'))+(mt?' Meetings take '+tkFmtH(mt)+', leaving '+tkFmtH(av)+' for tasks.':'')+(pl>0.004?' Planned work: '+tkFmtH(pl)+'.':''))+'">'
+    return'<div class="tk-day'+(ds===today?' today':'')+(_tkDayFilter===ds?' on':'')+(lv?(lv.len==='half'?' leave-half':' leave'):'')+(over?' over':'')+(ds<today?' past':'')+'" onclick="tkPickDay(\''+ds+'\')"'+(ds<today?'':' ondragover="event.preventDefault();this.classList.add(\'drop\')" ondragleave="this.classList.remove(\'drop\')" ondrop="tkDropOnDay(event,\''+ds+'\')"')+' title="'+escH((lv?leaveDayLabel(ds,lv):(ds<today?'Past day: click to see the open tasks that were due.':'Click to show this day. Drop a task here to plan time for it.'))+(mt?' Meetings take '+tkFmtH(mt)+', leaving '+tkFmtH(av)+' for tasks.':'')+(pl>0.004?' Planned work: '+tkFmtH(pl)+'.':'')+(ds>today&&hrs>0.05?' Task work: about '+tkFmtH(hrs)+' (a task due later is shared over the working days before it is due).':''))+'">'
       +'<b>'+new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+'</b>'
       +'<span class="tk-sub">'+(lbl||'&nbsp;')+'</span>'
       +'<span class="tk-cnt">'+cnt+'</span>'
@@ -7384,14 +7566,14 @@ function tkSubs(id,fn,focusAdd){
 function tkSubAdd(id){
   var inp=document.getElementById('tkSubAdd'),v=inp?inp.value.trim():'';
   if(!v)return;
-  tkSubs(id,function(c){c.subtasks.push({id:'st_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),title:v,done:false});},true);
+  tkSubs(id,function(c){c.subtasks.push(tkSubNew(v));},true);
 }
 function tkSubToggle(id,sid){tkSubs(id,function(c){c.subtasks.forEach(function(s){if(s.id===sid)s.done=!s.done;});});}
 function tkSubDel(id,sid){tkSubs(id,function(c){c.subtasks=c.subtasks.filter(function(s){return s.id!==sid;});});}
 function tkSubRename(id,sid,v){
   v=String(v||'').trim();
   if(!v){tkSubDel(id,sid);return;}
-  tkSubs(id,function(c){c.subtasks.forEach(function(s){if(s.id===sid)s.title=v;});});
+  var p=tkSubParse(v);tkSubs(id,function(c){c.subtasks.forEach(function(s){if(s.id===sid){s.title=p.title||v;if(p.est>0)s.est=p.est;}});});
 }
 // -- Promote a subtask, link and merge tasks --
 var _tkUndo=null,_tkLmOpen='',_tkLmPick='';
@@ -7550,15 +7732,17 @@ function tkDetailHtml(t){
   var pOpts=projs.map(function(n){return'<option value="'+escH(n)+'"'+(n===t.project?' selected':'')+'>'+escH(n)+'</option>';}).join('');
   var prOpts=['high','medium','low'].map(function(p){return'<option value="'+p+'"'+(t.priority===p?' selected':'')+'>'+(p==='medium'?'Medium':p.charAt(0).toUpperCase()+p.slice(1))+'</option>';}).join('');
   var subs=t.subtasks||[],sd=subs.filter(function(s){return s.done;}).length;
+  var _se=subs.some(function(s){return s.est>0;}),_ps=tkPlanIndex().subs||{};
   var subHtml=subs.map(function(s){
-    return'<div class="tk-sub"><span class="subtask-cb'+(s.done?' done':'')+'" onclick="tkSubToggle(\''+id+'\',\''+s.id+'\')">'+(s.done?'&#10003;':'')+'</span><input type="text" class="tk-subin'+(s.done?' done':'')+'" value="'+escH(s.title)+'" onchange="tkSubRename(\''+id+'\',\''+s.id+'\',this.value)"><button class="nt-mk" onclick="tkPromote(\''+id+'\',\''+s.id+'\')" title="Make this subtask a task of its own">+ Task</button><button class="tk-subdel" onclick="tkSubDel(\''+id+'\',\''+s.id+'\')" title="Remove">&times;</button></div>';
+    return'<div class="tk-sub"><span class="subtask-cb'+(s.done?' done':'')+'" onclick="tkSubToggle(\''+id+'\',\''+s.id+'\')">'+(s.done?'&#10003;':'')+'</span><input type="text" class="tk-subin'+(s.done?' done':'')+'" value="'+escH(s.title)+'" onchange="tkSubRename(\''+id+'\',\''+s.id+'\',this.value)">'
+      +tkSubEstHtml(id,s)+tkSubPlanHtml(id,s,_ps)+'<button class="nt-mk" onclick="tkPromote(\''+id+'\',\''+s.id+'\')" title="Make this subtask a task of its own">+ Task</button><button class="tk-subdel" onclick="tkSubDel(\''+id+'\',\''+s.id+'\')" title="Remove">&times;</button></div>';
   }).join('');
   var seg=[['off','Off'],['today','Today'],['keep','Keep']].map(function(m){return'<button class="'+(mode===m[0]&&!t.someday?'on':'')+'" onclick="tkSetMode(\''+id+'\',\''+m[0]+'\')">'+m[1]+'</button>';}).join('');
   var w=t.waiting||{who:'',follow:''};
   return'<div class="tk-side detail"><div class="tk-sh"><input type="text" class="tk-title" value="'+escH(t.title)+'" onchange="tkSetTitle(\''+id+'\',this.value)" aria-label="Task title"><button class="tk-x" onclick="tkClose()" title="Close (Esc)" aria-label="Close">&times;</button></div>'
     +'<div class="tk-g2"><label>Project<select onchange="tkUpdate(\''+id+'\',{project:this.value})">'+pOpts+'</select></label><label>Priority<select onchange="tkUpdate(\''+id+'\',{priority:this.value})">'+prOpts+'</select></label></div>'
     +'<div class="tk-g2"><label style="grid-column:1/-1">Activity<input type="text" class="cb-input" data-cb="act" data-tk="'+id+'" placeholder="Type to search activities..." autocomplete="off" value="'+escH(t.activity||'')+'" data-valid="'+escH(t.activity||'')+'" oninput="cbInput(this)" onfocus="cbFocus(this)" onkeydown="cbKey(event,this)" onblur="cbBlur(this)"></label></div>'
-    +'<div class="tk-g2"><label>Due<input type="date" value="'+escH(t.dueDate||'')+'" onchange="tkUpdate(\''+id+'\',{dueDate:this.value})"></label><label>Estimate (h)<input type="number" min="0" step="0.25" value="'+(t.est>0?t.est:'')+'" onchange="tkSetNum(\''+id+'\',\'est\',this.value)"></label></div>'
+    +'<div class="tk-g2"><label>Due<input type="date" value="'+escH(t.dueDate||'')+'" onchange="tkUpdate(\''+id+'\',{dueDate:this.value})"></label><label>Estimate (h)'+(_se?' <em class="tk-from">from subtasks</em>':'')+'<input type="number" min="0" step="0.25" value="'+(t.est>0?t.est:'')+'"'+(_se?' readonly title="The sum of the subtask estimates - change those to change this"':' onchange="tkSetNum(\''+id+'\',\'est\',this.value)"')+'></label></div>'
     +(tkSpent(t.id).n?'<div class="tk-spent">'+tkSpentText(tkSpent(t.id))+(t.est>0&&!t.done?' &middot; '+tkFmtH(tkLeft(t))+' left':'')+'</div>':'')
     +(t.done?'<div class="tk-g2"><label>Took (h)<input type="number" min="0" step="0.25" placeholder="'+(tkSpent(t.id).h>0?Math.round(tkSpent(t.id).h*100)/100:'')+'" value="'+(t.actual>0?t.actual:'')+'" onchange="tkSetNum(\''+id+'\',\'actual\',this.value)"></label><span></span></div>':'')
     +'<div class="tk-l">Today list'+(t.someday?' <em>(parked as Someday)</em>':'')+'</div><div class="tk-seg">'+seg+'</div>'
@@ -7566,7 +7750,7 @@ function tkDetailHtml(t){
     +'<div class="tk-l">Subtasks'+(subs.length?'<span style="float:right">'+sd+' of '+subs.length+'</span>':'')+'</div>'
     +(subs.length?'<div class="tk-pb"><div style="width:'+Math.round(sd/subs.length*100)+'%"></div></div>':'')
     +subHtml
-    +'<input type="text" id="tkSubAdd" class="tk-subadd" placeholder="+ Add subtask" onkeydown="if(event.key===\'Enter\')tkSubAdd(\''+id+'\')">'
+    +'<input type="text" id="tkSubAdd" class="tk-subadd" placeholder="+ Add subtask (end with ~2h to estimate it)" onkeydown="if(event.key===\'Enter\')tkSubAdd(\''+id+'\')">'
     +tkRelHtml(t)
     +'<div class="tk-l" style="margin-top:8px">Notes</div><textarea id="tkNotes" rows="4" placeholder="Context, links, details&hellip;" onchange="tkSetNotes(\''+id+'\',this.value)">'+escH(t.notes||'')+'</textarea>'
     +tkNotesHtml(id)
@@ -9370,6 +9554,7 @@ function tkMonthHtml(y,m,map,today,showYear){
     var load=info.h>0?((cap>0&&info.h>cap)||(cap===0&&!lv)?' h2':(cap>0&&info.h>=cap*0.6?' h1':'')):'';
     var tip=lv?leaveDayLabel(ds,lv):'';
     if(info.n)tip+=(tip?' - ':'')+info.n+' task'+(info.n===1?'':'s')+(info.p?' ('+tkPriSum(info.p)+')':'')+(info.h?', '+tkFmtH(info.h)+(cap?' of '+tkFmtH(cap):''):'');
+    else if(info.h>0.05)tip+=(tip?' - ':'')+'About '+tkFmtH(info.h)+' of task work'+(cap?' of '+tkFmtH(cap):'');
     if(mt)tip+=(tip?' - ':'')+tkFmtH(mt)+' in meetings';
     var live=ds>=today;
     h+='<span class="tk-d'+(we?' we':'')+(lv?(lv.len==='half'?' lh':' l'):'')+load+(ds===today?' t':'')+((currentTab==='tasks'?_tkDayFilter:currentTab==='projects'?_pjDayFilter:'')===ds?' on':'')+(live?' live':' past')+'"'+(tip?' title="'+escH(tip)+'"':'')
@@ -9386,13 +9571,20 @@ function tkOutlookHtml(){
   if(col!=='1'){
     h+='<div class="project-group-body tk-cal-body">';
     var today=todayStr(),map={};
-    var pjOnly=(currentTab==='projects'&&_selectedProject)?_selectedProject:'';
+    var pjOnly=(currentTab==='projects'&&_selectedProject)?_selectedProject:'',_pix=tkPlanIndex(),_fr=tkFreeFn();
     (pjOnly?getTasks():tkVisibleTasks()).forEach(function(t){
       if(t.done||t.someday||(pjOnly&&t.project!==pjOnly))return;
       var b=tkBucket(t),ds=b==='today'?today:((t.waiting||!t.dueDate)?'':t.dueDate);
+      var addH=function(d,v){var x=map[d]||(map[d]={h:0,n:0});x.h+=v;x.est=1;};
+      if(t.est>0){
+        if(tkSpreadable(t,today)){
+          var sh=tkSpreadShares(t,today,_pix.ahead,_fr);Object.keys(sh).forEach(function(d){addH(d,sh[d]);});
+          var pdd=_pix.days[t.id]||{};Object.keys(pdd).forEach(function(d){addH(d,pdd[d]);});
+        }else if(ds)addH(ds,tkLeft(t));
+      }
       if(!ds)return;
       var e=map[ds]||(map[ds]={h:0,n:0});
-      e.n++;(e.p||(e.p=[])).push(t.priority||'medium');if(t.est>0){e.h+=tkLeft(t);e.est=1;}
+      e.n++;(e.p||(e.p=[])).push(t.priority||'medium');
     });
     var ny=tmcYear,nm=tmcMonth+1;if(nm>11){nm=0;ny++;}
     h+='<div class="tk-mos"><div class="tk-mo">'+tkMonthHtml(tmcYear,tmcMonth,map,today,true)+'</div><div class="tk-mo">'+tkMonthHtml(ny,nm,map,today,ny!==tmcYear)+'</div></div>';
@@ -9446,6 +9638,7 @@ function makeFlatTaskRow(t,hideProj){
       plHtml='<span class="tk-plan tk-click" onclick="event.stopPropagation();openDayPlan(\''+pks[0]+'\')" title="'+escH(pks.map(function(d){return tkShort(d)+' - '+tkFmtH(pd[d]);}).join('; ')+(unp>0.01?'. '+tkFmtH(unp)+' of the estimate is not planned yet.':''))+'">Planned '+(pks[0]===today?'today':tkShortD(pks[0]))+(pks.length>1?' +'+(pks.length-1):'')+(unp>0.01?' &middot; '+tkFmtH(unp)+' to plan':'')+'</span>';
     }
   }
+  if(!plHtml&&!isDone&&featOn('planday'))plHtml='<span class="tk-est tk-click tk-add" onclick="event.stopPropagation();tkOpenPlanMenu(event,\''+id+'\')" title="Plan time for this task in the day planner">+ plan</span>';
   var estHtml=isDone
     ?((t.est>0||t.actual>0)?'<span class="tk-est">'+(t.est>0?'est '+tkFmtH(t.est):'')+(t.est>0&&t.actual>0?' &middot; ':'')+(t.actual>0?'took '+tkFmtH(t.actual):'')+'</span>':'')
     :'<span class="tk-est tk-click'+((t.est>0||sp.h>0)?'':' tk-add')+'" onclick="tkOpenEstMenu(event,\''+id+'\')" title="Time estimate'+(sp.h>0?' - '+tkSpentText(sp):'')+'">'+(t.est>0?(sp.h>0?tkFmtH(sp.h)+' of ~'+tkFmtH(t.est):'~'+tkFmtH(t.est)):(sp.h>0?tkFmtH(sp.h)+' spent':'+ est'))+'</span>';
@@ -9466,7 +9659,7 @@ function makeFlatTaskRow(t,hideProj){
           +'<input class="subtask-edit-input" id="'+eid+'" type="text" value="'+escH(s.title)+'" onkeydown="if(event.key===\'Enter\')saveSubtaskEdit(\''+t.id+'\',\''+s.id+'\',\''+eid+'\');if(event.key===\'Escape\'){this.onblur=null;cancelSubtaskEdit(\''+s.id+'\');}" onblur="saveSubtaskEdit(\''+t.id+'\',\''+s.id+'\',\''+eid+'\')"></div>';
       }
       return'<div class="subtask-row"><div class="subtask-cb'+(s.done?' done':'')+'" onclick="toggleSubtask(\''+t.id+'\',\''+s.id+'\')">'+(s.done?'&#10003;':'')+'</div>'
-        +'<span class="subtask-title tr'+(s.done?' done-txt':'')+'">'+escH(s.title)+'</span>'
+        +'<span class="subtask-title tr'+(s.done?' done-txt':'')+'">'+escH(s.title)+'</span>'+(isDone?(s.est>0?'<span class="tk-est">~'+tkFmtH(s.est)+'</span>':''):tkSubEstHtml(t.id,s)+tkSubPlanHtml(t.id,s,tkPlanIndex().subs))
         +'<button class="nt-mk" onclick="tkPromote(\''+t.id+'\',\''+s.id+'\')" title="Make this subtask a task of its own">+ Task</button>'
         +'<button class="subtask-edit" onclick="openSubtaskEdit(\''+s.id+'\')" title="Edit">&#9998;</button>'
         +'<button class="subtask-del" onclick="deleteSubtask(\''+t.id+'\',\''+s.id+'\')" title="Delete">&#215;</button></div>';
@@ -11737,7 +11930,7 @@ function saveSubtaskEdit(taskId,subId,inputId){
   var t=tasks.find(function(x){return x.id===taskId;});
   if(t&&t.subtasks){
     var s=t.subtasks.find(function(x){return x.id===subId;});
-    if(s&&inp){var title=inp.value.trim();if(title)s.title=title;}
+    if(s&&inp){var p=tkSubParse(inp.value);if(p.title)s.title=p.title;if(p.est>0)s.est=p.est;}
   }
   saveTasks(tasks);
   _refreshTaskViews();
@@ -11747,7 +11940,7 @@ var _taskSortMode='urgency';
 function _refreshTaskViews(){if(currentTab==='tasks')renderTasksPanel();if(currentTab==='projects'&&_selectedProject)renderProjectsTab();}
 function _bindSubtaskInput(id){requestAnimationFrame(function(){var inp=document.getElementById('sta_'+id);if(!inp)return;inp.focus();inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();addSubtask(id,'sta_'+id);}if(e.key==='Escape'){_subtaskAddOpen[id]=false;_refreshTaskViews();}};});}
 function openSubtaskAdd(id){_subtaskAddOpen[id]=true;_refreshTaskViews();_bindSubtaskInput(id);}
-function addSubtask(taskId,inputId){var inp=document.getElementById(inputId);if(!inp)return;var title=inp.value.trim();if(!title)return;var tasks=getTasks();var idx=tasks.findIndex(function(t){return t.id===taskId;});if(idx<0)return;if(!tasks[idx].subtasks)tasks[idx].subtasks=[];tasks[idx].subtasks.push({id:'st_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),title:title,done:false});saveTasks(tasks);inp.value='';_refreshTaskViews();_bindSubtaskInput(taskId);}
+function addSubtask(taskId,inputId){var inp=document.getElementById(inputId);if(!inp)return;var title=inp.value.trim();if(!title)return;var tasks=getTasks();var idx=tasks.findIndex(function(t){return t.id===taskId;});if(idx<0)return;if(!tasks[idx].subtasks)tasks[idx].subtasks=[];tasks[idx].subtasks.push(tkSubNew(title));saveTasks(tasks);inp.value='';_refreshTaskViews();_bindSubtaskInput(taskId);}
 function toggleSubtask(taskId,subId){var tasks=getTasks();var t=tasks.find(function(x){return x.id===taskId;});if(!t||!t.subtasks)return;var s=t.subtasks.find(function(x){return x.id===subId;});if(s)s.done=!s.done;saveTasks(tasks);_refreshTaskViews();}
 function deleteSubtask(taskId,subId){var tasks=getTasks();var t=tasks.find(function(x){return x.id===taskId;});if(!t||!t.subtasks)return;t.subtasks=t.subtasks.filter(function(x){return x.id!==subId;});saveTasks(tasks);_refreshTaskViews();}
 function quickCompleteTask(id){toggleDone(id);renderTasksPanel();renderCalendarShell();renderPlannerTasks();}

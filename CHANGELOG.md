@@ -5,6 +5,68 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.3.0] — 2026-12-11
+
+### Changed
+- **Planning a task with no project.** Planning one (for example a General task with no general project set in Settings) now puts the time straight on the day as a grey **"No project"** block showing the task's name. You no longer have to fill in the new-block form and save it. This applies to dropping a task on a day, "+ plan", "Spread", subtasks, and adding a task from inside the day plan.
+- **Picking a project later.** Click the block in the day plan and pick a project. The task's other planned blocks that have no project get the same project, and a message says how many.
+
+### Timesheet
+- Blocks with no project are not imported into Log Time. The import row says how many hours were left out, or, if every block that day has no project, asks you to pick one in the day plan first.
+
+---
+
+## [1.2.1] — 2026-12-11
+
+### Removed
+- Dragging subtasks onto days. Subtasks are planned with "+ plan" now, so the ⋮⋮ handles are gone and subtask rows no longer start a drag when you click or select in them. Whole tasks can still be dragged onto the day strip, the calendar and the drop bar. The menu for big tasks still offers to plan their subtasks.
+
+---
+
+## [1.2.0] — 2026-12-11
+
+### Added
+- **"+ plan" on tasks and subtasks.** It sits next to "+ est" and shows when you hover over the row, so you can plan time without dragging:
+  - On a task it opens the same day menu as the Plan button. Big tasks also get the "Spread" option.
+  - On a subtask it lists the next five working days with their free time, plus "Pick a date...", and plans the subtask's estimate (or 1h) with the subtask as the block's goal.
+  - Once planned, "+ plan" changes to the planned day (for example "Thu 17"). Click the day to open that day plan.
+- **Drop bar while dragging.** When you drag a task or subtask and fewer than five days are in view to drop on, a bar of the next five working days, with their free time, appears at the top of the screen. This happens in a narrow window where the Projects calendar is folded under the list, when the task details cover the To Do strip, or when you've scrolled away. Dropping on it works like dropping on the strip, including the menu for big tasks. It does not appear when the strip or calendar is already in view.
+
+---
+
+## [1.1.2] — 2026-12-11
+
+### Changed
+- The "+ Task" button on subtasks now looks the same as "+ est": same size and grey, underlined on hover.
+
+---
+
+## [1.1.1] — 2026-12-11
+
+### Changed
+- Subtask estimates now work the same way as task estimates. Click "+ est" (shown when you hover over a subtask) or the "~2h" label to pick a time from the same menu, which includes "Other hours..." and "No estimate". This replaces the number box in the task details. Ending a subtask with "~2h" or "~30m" still works too.
+
+---
+
+## [1.1.0] — 2026-12-11
+
+### Added
+- **Planning long tasks.** Dropping a task with more than 4h left to plan onto a day on the To Do week strip or calendar now opens a short menu instead of quietly planning 2h:
+  - **Plan 2h on [day]:** one block, as before.
+  - **Spread Xh over free time:** fills free working time from that day up to the due date. A task with no due date gets up to 4h a day for two weeks. Weekends, leave and holidays are skipped, and a message says how much was planned, over which days, and anything that did not fit before the due date.
+  - **Subtask: [name]:** plans one of the task's subtasks that has no time planned yet.
+  - **Split into subtasks first:** opens the task with the subtask box ready.
+  - The Plan button on a task offers the same "Spread" option for big tasks.
+- **Subtask estimates.**
+  - Add an estimate by ending a subtask with "~2h" or "~30m", or type it in the small box beside each subtask in the task details.
+  - When any subtask has an estimate, the task's estimate becomes the total of its subtask estimates. It is marked "from subtasks" and can only be changed through the subtasks.
+- **Drag a subtask onto a day.** It plans its estimate (or 1h) as a block linked to the task, with the subtask as the block's goal. The subtask then shows the day it is planned for.
+
+### Changed
+- To Do week strip and calendar: a task due on a later day no longer puts its whole estimate on the due day. The hours not yet planned are shared over the working days from tomorrow up to the due date, with more on days that have more free time. A big task no longer turns its due day red on its own, and a day only shows as over when the work really doesn't fit. Hovering over a day shows its share of task work.
+
+---
+
 ## [1.0.8] — 2026-12-11
 
 ### Changed
