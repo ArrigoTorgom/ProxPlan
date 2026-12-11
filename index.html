@@ -2315,7 +2315,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.7</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.0.8</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2323,7 +2323,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.7%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.0.8%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6269,7 +6269,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.0.7';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.0.8';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -7059,7 +7059,7 @@ function tkOpenWaitMenu(e,id){
     {n:'Received - stop waiting',h:'',fn:function(){tkUpdate(id,{waiting:undefined});}}
   ],{n:'Chase on...',type:'date',value:w.follow||tkAddDays(todayStr(),3),fn:function(v){tkUpdate(id,{waiting:{who:w.who,follow:v}});}});
 }
-function tkCyclePri(id){var t=tkTask(id);if(!t)return;var n={high:'medium',medium:'low',low:'high'};tkUpdate(id,{priority:n[t.priority]||'high'});}
+function tkCyclePri(id){var t=tkTask(id);if(!t)return;var n={low:'medium',medium:'high',high:'low'};tkUpdate(id,{priority:n[t.priority]||'medium'});}
 
 // -- Time spent on a task, worked out from the planner: blocks linked to the task that have happened (or are under way) --
 var _tkSpC={raw:null,min:-1,map:{}};
@@ -9492,7 +9492,7 @@ function makeFlatTaskRow(t,hideProj){
       +'<button class="task-act-btn del" onclick="deleteTaskItem(\''+id+'\')" title="Delete">Delete</button>';
   return'<div class="task-row'+(isDone?' is-done':'')+(compact?' tk-c':'')+(compact&&_tkSel===id?' tk-sel':'')+'" id="tr_'+id+'"'+(isDone||(currentTab!=='tasks'&&currentTab!=='projects')?'':' draggable="true" ondragstart="tkDragStart(event,\''+id+'\')" ondragend="tkDragEnd()"')+(compact?' onmousedown="tkRowDown(event,\''+id+'\')"':'')+'>'
     +'<div class="task-cb'+(isDone?' done-cb':'')+'" onclick="toggleTaskDone(\''+id+'\')"></div>'
-    +'<span class="pri-badge '+t.priority+(isDone?'':' tk-click')+'"'+(isDone?'':' onclick="tkCyclePri(\''+id+'\')" title="Click to change priority"')+'>'+priLabel+'</span>'
+    +'<span class="pri-badge '+t.priority+(isDone?'':' tk-click')+'"'+(isDone?'':' onclick="tkCyclePri(\''+id+'\')" title="Click to raise priority (High goes back to Low)"')+'>'+priLabel+'</span>'
     +'<div class="task-body">'
       +'<div class="task-title">'+escH(t.title)+subCount+(hideProj?'':tkProjHtml(t.project))+'</div>'
       +'<div class="task-meta">'+pinHtml+waitHtml+dueHtml+estHtml+plHtml+subIco+relIco+notesHtml+'</div>'

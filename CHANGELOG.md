@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.0.8] — 2026-12-11
+
+### Changed
+- Tasks: clicking the priority badge now raises the priority: Low → Med → High, then back to Low. It used to step downwards. The badge's tooltip explains the order.
+
+---
+
 ## [1.0.7] — 2026-12-11
 
 ### Changed
