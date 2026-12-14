@@ -5,6 +5,51 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.9] — 2026-12-14
+
+### Changed
+- **Tidier, smaller styles.** Removed 172 style settings that were always overridden by a later setting for the same thing, and 53 rules left with nothing in them, many of them left over from earlier layouts. The logo image is now stored once instead of twice. The app file is about 43 KB smaller and looks exactly the same: every element was compared on every tab and the day planner, at four widths, in light and dark.
+
+---
+
+## [1.4.8] — 2026-12-14
+
+### Fixed
+- **Clean-up of false "Unsaved edits" left by the bug fixed in 1.4.7.** The first time each device opens this version, it removes unsaved timesheet drafts that sit on a day that already has a saved log, so those days show their saved hours again. Drafts on days with no saved log are kept. This runs once per device; drafts made after that are left alone.
+
+### Changed
+- **Fewer sync file writes.** Saving something that hasn't changed (for example, just browsing days on the Timesheet) no longer rewrites the sync file.
+- **Smaller sync file.** The sync file is now written without indentation, about a third smaller. Older versions read it the same way.
+
+---
+
+## [1.4.7] — 2026-12-14
+
+### Fixed
+- **Moving between days on the Timesheet no longer creates false "Unsaved edits".** Changing the date used to save the form before the new day's hours had loaded, so a day you only looked at got an unsaved draft. That draft held the previous day's numbers, or zeros. Going back to that day then showed the wrong hours instead of the saved log. Now only real edits make a draft.
+- **A clear warning when browser storage is full.** If a change can't be saved because the browser's storage is full, a bar now says so and points you to Settings to export a backup and free up space. Before, the save failed silently.
+
+### Changed
+- **Faster.** On a year of sample data, compared with 1.4.6:
+  - opening the Timesheet: about 45% quicker;
+  - stepping between days: about 60% quicker;
+  - To Do: about 40% quicker;
+  - Projects: about 55% quicker.
+- Where the speed comes from:
+  - The overtime balance and your work, leave and planned-time settings are now worked out once and reused until something changes, instead of being re-read from storage thousands of times.
+  - Dates are formatted with one reusable formatter.
+  - The Notes tab looks up project colours once rather than once per note.
+  - The day strip is drawn once per day change instead of twice.
+
+---
+
+## [1.4.6] — 2026-12-14
+
+### Fixed
+- **Timesheet columns no longer change width as you step through days.** When the week strip slid along a day, the split between the time entry and the day plan was measured mid-slide and ended up in the wrong place. It now always lines up with the gap between the third and fourth day cards.
+
+---
+
 ## [1.4.5] — 2026-12-14
 
 ### Fixed
