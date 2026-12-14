@@ -5,6 +5,22 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.0] — 2026-12-14
+
+### Added
+- **Estimates view on the Timesheet tab.** It sits next to Log history and Hours, uses the same Period choice (7, 30 or 90 days, or all time), and shows how long finished tasks took against their estimates:
+  - **Estimate accuracy:** the total time taken against the total estimated, e.g. "+13%" means tasks took 13% longer than estimated. It is compared with the previous period of the same length ("more accurate now", "less accurate now" or "about the same").
+  - **On target:** the share of tasks finished within 25% of their estimate, with the same comparison.
+  - **Tasks measured:** how many finished tasks with an estimate also have a took time.
+  - **Weekly trend:** one bar per week, red above the line when tasks took longer than estimated and blue below when they took less time. Weeks before the selected period are faded. Hover over a week for its numbers.
+  - **Finished tasks:** each task's estimate, took time and difference, newest first. Tasks without a took time get a box to fill it in, hinted with the planned sessions. Click a task to open it.
+  - Only shown when To Do is turned on.
+
+### Changed
+- The "Hours by project" button is now just "Hours". Its charts already show both By project and By activity.
+
+---
+
 ## [1.3.0] — 2026-12-11
 
 ### Changed

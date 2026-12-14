@@ -906,6 +906,46 @@ body.app-dark #panelTracker #tsSide::before,body.app-dark #panelTracker #tsSide>
 }
 @media(max-width:1023px){#panelTracker.active .tracker-wrap{grid-template-columns:minmax(0,1fr);}#panelTracker #tsSide{grid-column:1;grid-row:3;}#panelTracker .tracker-col>.card:not(#tsStrip):not(#tourLogTimeCard):not(#tsDayCard){grid-row:4;}}
 #tsHoursCard.sum-dash-on .chart-view-label,#tsHoursCard.sum-dash-on #chartViewSel{display:none;}
+:root{--est-over:#ec4647;--est-under:#2370cd;}
+@media(prefers-color-scheme:dark){:root{--est-over:#eb6263;--est-under:#338ced;}}
+body.app-dark{--est-over:#eb6263;--est-under:#338ced;}
+body.app-light{--est-over:#ec4647;--est-under:#2370cd;}
+#tsHoursCard.ts-est-on .chart-view-wrap{display:none!important;}
+.est-wrap{display:flex;flex-direction:column;gap:18px;}
+.est-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}
+.est-kpi{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;}
+.est-kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600;}
+.est-kpi .v{font-size:26px;font-weight:600;color:var(--text);line-height:1.25;}
+.est-kpi .s{font-size:12px;color:var(--muted);}
+.est-kpi .d{font-size:11px;color:var(--muted);margin-top:3px;}
+.est-kpi .d b{color:var(--text);font-weight:600;}
+.est-hd{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;}
+.est-hd span{font-weight:400;text-transform:none;letter-spacing:0;}
+.est-key{margin-left:auto;display:flex;align-items:center;gap:5px;color:var(--text);}
+.est-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:8px;}
+.est-sw.est-over{background:var(--est-over);}
+.est-sw.est-under{background:var(--est-under);}
+.est-chart svg{width:100%;height:auto;display:block;max-height:240px;}
+.est-chart .est-over,.est-mini .est-over{fill:var(--est-over);}
+.est-chart .est-under,.est-mini .est-under{fill:var(--est-under);}
+.est-chart .est-zero{fill:var(--muted);}
+.est-chart .est-out{opacity:.35;}
+.est-grid{stroke:var(--border);stroke-width:1;stroke-dasharray:3 3;}
+.est-base{stroke:var(--muted);stroke-width:1;opacity:.7;}
+.est-ax{fill:var(--muted);font-size:10px;}
+.est-tbl-wrap{overflow-x:auto;}
+.est-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.est-tbl th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;padding:4px 8px;border-bottom:1px solid var(--border);white-space:nowrap;}
+.est-tbl td{padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap;color:var(--text);vertical-align:middle;}
+.est-tbl td.t{white-space:normal;min-width:160px;}
+.est-tbl .n{text-align:right;}
+.est-tbl .lnk{cursor:pointer;}
+.est-tbl .lnk:hover{color:var(--primary);text-decoration:underline;}
+.est-tbl input.ts-est-in{width:62px;padding:2px 5px;font-size:12px;border:1px solid var(--border);border-radius:5px;text-align:right;background:var(--card);color:var(--text);}
+.est-na{color:var(--muted);font-style:italic;}
+.est-mini{display:block;}
+.est-more{margin-top:8px;}
+.est-tip{position:fixed;z-index:900;pointer-events:none;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.45;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.15);display:none;white-space:nowrap;}
 .sum-dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;}
 .sum-pane{min-width:0;}
 .sum-pane-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
@@ -2085,7 +2125,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     </div>
   </div>
   <div class="card" id="tsHoursCard">
-    <div class="sum-hdr"><div class="mode-toggle ts-btm-sw"><button data-v="hist" onclick="tsBottom('hist')">Log history</button><button data-v="hours" onclick="tsBottom('hours')">Hours by project</button></div><div class="chart-view-wrap"><span class="chart-view-label">View by:</span><select id="chartViewSel" class="chart-view-sel" onchange="setChartView(this.value)"><option value="project">Project</option><option value="activity">Activity</option></select><div class="chart-type-toggle"><button id="cttBar" onclick="setChartType('bar')" class="btn secondary-btn sm act-toggle-btn">Bar</button><button id="cttPie" onclick="setChartType('pie')" class="btn secondary-btn sm act-toggle-btn">Pie</button></div></div></div>
+    <div class="sum-hdr"><div class="mode-toggle ts-btm-sw"><button data-v="hist" onclick="tsBottom('hist')">Log history</button><button data-v="hours" onclick="tsBottom('hours')">Hours</button><button data-v="est" class="ft-todo" onclick="tsBottom('est')" title="How long finished tasks took against their estimates">Estimates</button></div><div class="chart-view-wrap"><span class="chart-view-label">View by:</span><select id="chartViewSel" class="chart-view-sel" onchange="setChartView(this.value)"><option value="project">Project</option><option value="activity">Activity</option></select><div class="chart-type-toggle"><button id="cttBar" onclick="setChartType('bar')" class="btn secondary-btn sm act-toggle-btn">Bar</button><button id="cttPie" onclick="setChartType('pie')" class="btn secondary-btn sm act-toggle-btn">Pie</button></div></div></div>
     <div class="sum-period">
       <label>Period:</label>
       <select id="sumPeriod" onchange="renderSummary()">
@@ -2112,7 +2152,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
   </div>
 
   <div class="card">
-    <div class="ts-btm-hdr"><div class="mode-toggle ts-btm-sw"><button data-v="hist" onclick="tsBottom('hist')">Log history</button><button data-v="hours" onclick="tsBottom('hours')">Hours by project</button></div></div>
+    <div class="ts-btm-hdr"><div class="mode-toggle ts-btm-sw"><button data-v="hist" onclick="tsBottom('hist')">Log history</button><button data-v="hours" onclick="tsBottom('hours')">Hours</button><button data-v="est" class="ft-todo" onclick="tsBottom('est')" title="How long finished tasks took against their estimates">Estimates</button></div></div>
     <div class="history-controls">
       <input type="text" id="historySearch" placeholder="Filter by project…" oninput="renderHistory()">
       <select id="historyPeriod" class="sm-select" onchange="renderHistory()" title="Filter by period"><option value="all">All time</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
@@ -2330,7 +2370,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.3.0</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.0</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2338,7 +2378,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.3.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.0%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -5074,12 +5114,12 @@ function renderTsStrip(){
 function tsBottom(v){
   if(v){try{localStorage.setItem('plannerTsBottom',v);}catch(e){}}
   else{try{v=localStorage.getItem('plannerTsBottom');}catch(e){}}
-  v=v==='hours'?'hours':'hist';
+  v=(v==='hours'||v==='est')?v:'hist';if(v==='est'&&!featOn('todo'))v='hours';
   var hc=document.getElementById('tsHoursCard'),ht=document.getElementById('historyListTable'),hi=ht&&ht.closest('.card');
-  if(hc)hc.style.display=v==='hours'?'':'none';
+  if(hc){hc.style.display=v==='hist'?'none':'';hc.classList.toggle('ts-est-on',v==='est');}
   if(hi)hi.style.display=v==='hist'?'':'none';
   document.querySelectorAll('.ts-btm-sw button').forEach(function(b){b.classList.toggle('active',b.dataset.v===v);});
-  if(v==='hours'&&typeof renderSummary==='function')renderSummary();
+  if(v!=='hist'&&typeof renderSummary==='function')renderSummary();
   if(v==='hist'&&typeof renderHistory==='function'){renderHistory();applyHistColW();}
 }
 function renderImportRow(date){
@@ -6298,7 +6338,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.3.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.4.0';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6527,6 +6567,7 @@ var _tsWideState='';
 function renderSummary(){
   var grid=document.getElementById('summaryGrid'),card=document.getElementById('tsHoursCard');
   if(!grid)return;
+  if(card&&card.classList.contains('ts-est-on')){card.classList.remove('sum-dash-on');renderEstStats();return;}
   var wide=grid.clientWidth>=900;
   if(card)card.classList.toggle('sum-dash-on',wide);
   if(!wide){renderSummaryOne();return;}
@@ -6535,6 +6576,99 @@ function renderSummary(){
   finally{_chartView=keep;_updateChartBtns();}
   if(parts[0].indexOf('empty-state')>=0){grid.innerHTML=parts[0];return;}
   grid.innerHTML='<div class="sum-dash"><div class="sum-pane"><div class="sum-pane-hd">By project</div>'+parts[0]+'</div><div class="sum-pane"><div class="sum-pane-hd">By activity</div>'+parts[1]+'</div></div>';
+}
+// -- Timesheet, Estimates view: how long finished tasks took against their estimates, over the same period as Hours --
+var _tsEstAll=false,_tsEstW=[];
+function tsEstStats(list){
+  var m=list.filter(function(t){return t.actual>0;}),e=0,a=0,on=0;
+  m.forEach(function(t){e+=Number(t.est);a+=Number(t.actual);if(Math.abs(t.actual/t.est-1)<=0.25)on++;});
+  return{n:m.length,all:list.length,e:e,a:a,on:on,dev:e>0?a/e-1:null,onP:m.length?on/m.length:null};
+}
+function tsEstPct(d){if(d==null)return'-';var p=Math.round(d*100);return p===0?'0%':(p>0?'+':'\u2212')+Math.abs(p)+'%';}
+function tsEstSay(d){if(d==null)return'';var p=Math.round(Math.abs(d)*100);return p<8?'about as estimated':p+'% '+(d>0?'longer':'quicker')+' than estimated';}
+function tsEstD(ds){var d=new Date(ds+'T12:00:00'),o={day:'numeric',month:'short'};if(ds.slice(0,4)!==todayStr().slice(0,4))o.year='numeric';return d.toLocaleDateString('en-GB',o);}
+function tsEstWk(ds){var d=new Date(ds+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return localIsoDate(d);}
+// a bar from the baseline y0 to y1, rounded only at its data end
+function tsEstBar(x,w,y0,y1){
+  var h=Math.abs(y1-y0),r=Math.min(4,w/2,h),s=y1<y0?1:-1;
+  return'M'+x+','+y0+'V'+(y1+s*r)+'Q'+x+','+y1+' '+(x+r)+','+y1+'H'+(x+w-r)+'Q'+(x+w)+','+y1+' '+(x+w)+','+(y1+s*r)+'V'+y0+'Z';
+}
+function tsEstTip(e,i){
+  var w=_tsEstW[i],tip=document.getElementById('estTip');if(!w||!tip)return;
+  tip.innerHTML='<b>Week of '+tsEstD(w.wk)+'</b><br>'+(w.s.n?w.s.n+' task'+(w.s.n===1?'':'s')+': took '+tkFmtH(w.s.a)+' for '+tkFmtH(w.s.e)+' estimated<br>'+tsEstPct(w.s.dev)+', '+tsEstSay(w.s.dev):'No finished tasks with a took time');
+  tip.style.display='block';
+  var r=tip.getBoundingClientRect(),x=e.clientX+14,y=e.clientY+14;
+  if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;
+  if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function tsEstTipOff(){var t=document.getElementById('estTip');if(t)t.style.display='none';}
+function tsEstOpen(id){switchTab('tasks');setTimeout(function(){tkSelect(id);},60);}
+function tsEstSetTook(id,v){var n=parseFloat(v);if(!(n>0))return;tkUpdate(id,{actual:Math.round(n*100)/100});renderEstStats();}
+function renderEstStats(){
+  var grid=document.getElementById('summaryGrid');if(!grid)return;
+  tsEstTipOff();
+  var per=(document.getElementById('sumPeriod')||{}).value||'7',days=per==='all'?0:parseInt(per,10),today=todayStr();
+  var dOf=function(t){return localIsoDate(new Date(t.doneAt));};
+  var all=getTasks().filter(function(t){return t.done&&t.doneAt&&t.est>0;});
+  if(!all.length){grid.innerHTML='<div class="empty-state">No finished tasks with an estimate yet. Give a task an estimate (+ est) and, when you tick it off, say how long it took. This view then shows how close your estimates are and whether they improve.</div>';return;}
+  var from=days?tkAddDays(today,-(days-1)):'',pFrom=days?tkAddDays(today,-(2*days-1)):'';
+  var cur=all.filter(function(t){return!from||dOf(t)>=from;}),prev=days?all.filter(function(t){var d=dOf(t);return d>=pFrom&&d<from;}):[];
+  var S=tsEstStats(cur),P=tsEstStats(prev),d1='',d2='';
+  if(days&&S.n&&P.n){
+    var a1=Math.abs(S.dev),a0=Math.abs(P.dev);
+    d1='<span class="d">Previous '+days+' days: '+tsEstPct(P.dev)+(a1<a0-0.03?' &middot; <b>more accurate now</b>':a1>a0+0.03?' &middot; less accurate now':' &middot; about the same')+'</span>';
+    d2='<span class="d">Previous '+days+' days: '+Math.round(P.onP*100)+'%'+(S.onP>P.onP+0.03?' &middot; <b>better now</b>':S.onP<P.onP-0.03?' &middot; lower now':' &middot; about the same')+'</span>';
+  }else if(days&&S.n)d1=d2='<span class="d">Nothing measured in the previous '+days+' days to compare with</span>';
+  var h='<div class="est-wrap"><div class="est-kpis">'
+    +'<div class="est-kpi"><span class="l">Estimate accuracy</span><span class="v">'+tsEstPct(S.dev)+'</span><span class="s">'+(S.n?'Took '+tkFmtH(S.a)+' for '+tkFmtH(S.e)+' estimated: '+tsEstSay(S.dev):'No took times in this period')+'</span>'+d1+'</div>'
+    +'<div class="est-kpi"><span class="l">On target</span><span class="v">'+(S.onP==null?'-':Math.round(S.onP*100)+'%')+'</span><span class="s">'+(S.n?S.on+' of '+S.n+' task'+(S.n===1?'':'s')+' within 25% of the estimate':'Tasks finished within 25% of their estimate')+'</span>'+d2+'</div>'
+    +'<div class="est-kpi"><span class="l">Tasks measured</span><span class="v">'+S.n+'</span><span class="s">of '+S.all+' finished task'+(S.all===1?'':'s')+' with an estimate'+(S.all>S.n?'. '+(S.all-S.n)+' still need'+(S.all-S.n===1?'s':'')+' a took time (below)':'')+'</span></div>'
+    +'</div>';
+  // weekly trend: how much longer (up) or quicker (down) tasks took than estimated, week by week
+  var first=all.reduce(function(m,t){return t.doneAt<m?t.doneAt:m;},Date.now());
+  var nW=per==='90'?13:per==='all'?Math.min(26,Math.max(8,Math.ceil((Date.now()-first)/6048e5)+1)):8;
+  var wk0=tsEstWk(today),W=[];
+  for(var i=nW-1;i>=0;i--){(function(wk){var we=tkAddDays(wk,6);W.push({wk:wk,s:tsEstStats(all.filter(function(t){var d=dOf(t);return d>=wk&&d<=we;})),inP:!from||we>=from});})(tkAddDays(wk0,-7*i));}
+  _tsEstW=W;
+  var mx=0;W.forEach(function(w){if(w.s.dev!=null)mx=Math.max(mx,Math.abs(w.s.dev));});
+  var R=Math.max(0.25,Math.ceil(mx*4-0.0001)/4);
+  var VW=640,VH=170,L=44,Rt=8,T=10,B=24,pw=VW-L-Rt,ph=VH-T-B,y0=T+ph/2,sl=pw/nW,bw=Math.max(4,Math.min(22,sl*0.6)),k=Math.ceil(nW/8);
+  var Y=function(d){return y0-(d/R)*(ph/2);};
+  var svg='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="Weekly estimate accuracy: how much longer or quicker tasks took than estimated">'
+    +'<line x1="'+L+'" x2="'+(VW-Rt)+'" y1="'+T+'" y2="'+T+'" class="est-grid"/><line x1="'+L+'" x2="'+(VW-Rt)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'" class="est-grid"/>'
+    +'<line x1="'+L+'" x2="'+(VW-Rt)+'" y1="'+y0+'" y2="'+y0+'" class="est-base"/>'
+    +'<text x="'+(L-6)+'" y="'+(T+4)+'" class="est-ax" text-anchor="end">'+tsEstPct(R)+'</text><text x="'+(L-6)+'" y="'+(y0+4)+'" class="est-ax" text-anchor="end">0</text><text x="'+(L-6)+'" y="'+(T+ph+4)+'" class="est-ax" text-anchor="end">'+tsEstPct(-R)+'</text>';
+  W.forEach(function(w,i){
+    var cx=L+sl*i+sl/2,x=cx-bw/2,op=w.inP?'':' est-out';
+    if(w.s.dev!=null){
+      var y1=Y(w.s.dev);
+      svg+=Math.abs(y1-y0)<2?'<rect x="'+x+'" y="'+(y0-1)+'" width="'+bw+'" height="2" rx="1" class="est-zero'+op+'"/>':'<path d="'+tsEstBar(x,bw,y0,y1)+'" class="'+(w.s.dev>0?'est-over':'est-under')+op+'"/>';
+    }
+    if(i%k===(nW-1)%k)svg+='<text x="'+cx+'" y="'+(VH-7)+'" class="est-ax" text-anchor="middle">'+tsEstD(w.wk)+'</text>';
+  });
+  W.forEach(function(w,i){svg+='<rect x="'+(L+sl*i)+'" y="'+T+'" width="'+sl+'" height="'+ph+'" fill="transparent" onmousemove="tsEstTip(event,'+i+')" onmouseleave="tsEstTipOff()"/>';});
+  svg+='</svg>';
+  h+='<div class="est-chart"><div class="est-hd">Weekly trend<span>last '+nW+' weeks'+(from?', faded weeks are before the period':'')+'</span><span class="est-key"><i class="est-sw est-over"></i>Took longer<i class="est-sw est-under"></i>Took less time</span></div>'+svg+'</div>';
+  // the finished tasks themselves
+  var rows=cur.slice().sort(function(a,b){return b.doneAt-a.doneAt;}),shown=_tsEstAll?rows:rows.slice(0,30);
+  h+='<div><div class="est-hd">Finished tasks<span>'+rows.length+' with an estimate in this period, newest first</span></div>';
+  if(!rows.length)h+='<div class="empty-state">No tasks with an estimate were finished in this period.</div>';
+  else{
+    h+='<div class="est-tbl-wrap"><table class="est-tbl"><thead><tr><th>Done</th><th>Task</th><th>Project</th><th class="n">Estimate</th><th class="n">Took</th><th class="n">vs estimate</th><th></th></tr></thead><tbody>';
+    shown.forEach(function(t){
+      var dv=t.actual>0?t.actual/t.est-1:null,sp=tkSpent(t.id).h,bar='';
+      if(dv!=null){var bwd=Math.round(Math.min(1,Math.abs(dv))*26);bar='<svg width="60" height="10" class="est-mini" aria-hidden="true"><line x1="30" x2="30" y1="0" y2="10" class="est-base"/>'+(bwd>=1?'<rect x="'+(dv>0?30:30-bwd)+'" y="2" width="'+bwd+'" height="6" rx="2" class="'+(dv>0?'est-over':'est-under')+'"/>':'')+'</svg>';}
+      h+='<tr><td>'+tsEstD(dOf(t))+'</td><td class="t"><span class="lnk" onclick="tsEstOpen(\''+t.id+'\')" title="Open the task">'+escH(t.title)+'</span></td><td>'+escH(t.project||'General')+'</td><td class="n">'+tkFmtH(Number(t.est))+'</td>'
+        +'<td class="n">'+(t.actual>0?tkFmtH(Number(t.actual)):'<input type="number" class="ts-est-in" min="0" step="0.25" placeholder="'+(sp>0?Math.round(sp*100)/100:'h')+'" title="How long did it take?'+(sp>0?' Planned sessions add up to '+tkFmtH(sp)+'.':'')+'" onchange="tsEstSetTook(\''+t.id+'\',this.value)">')+'</td>'
+        +'<td class="n">'+(dv==null?'<span class="est-na">add took time</span>':tsEstPct(dv))+'</td><td>'+bar+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    if(rows.length>30)h+='<button class="btn secondary-btn sm est-more" onclick="_tsEstAll=!_tsEstAll;renderEstStats()">'+(_tsEstAll?'Show fewer':'Show all '+rows.length)+'</button>';
+  }
+  h+='</div></div>';
+  grid.innerHTML=h;
+  if(!document.getElementById('estTip')){var tp=document.createElement('div');tp.id='estTip';tp.className='est-tip';document.body.appendChild(tp);}
 }
 function histNotePop(e,btn){
   e.stopPropagation();
