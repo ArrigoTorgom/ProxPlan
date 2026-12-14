@@ -1282,7 +1282,15 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .tasks-col-left{min-width:0;}
 .tasks-col-right{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;}
 /* scrolling side panels always keep room for a thin scrollbar, so their cards don't narrow when it appears */
-.tasks-col-right,.proj-side,.nt-side,#projSidebar,.dp-body,.dp-side{scrollbar-gutter:stable;scrollbar-width:thin;}
+.tasks-col-right,.proj-side,.nt-side,.dp-body,.dp-side{scrollbar-gutter:stable;scrollbar-width:thin;}
+/* project list card: only the list scrolls, so the header, search and groups stay put and the card's rounded corners clip the scrollbar; the list keeps equal room on both sides so it stays symmetric */
+.proj-sidebar{display:flex;flex-direction:column;}
+.proj-sidebar>*{flex-shrink:0;}
+#projSidebar>#projNavList{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable both-edges;scrollbar-width:thin;padding:2px 0 4px;}
+#projNavList .proj-nav-item{padding-left:6px;padding-right:6px;border-radius:6px;}
+#projNavList .proj-archived-header{padding-left:6px;padding-right:6px;}
+#groupFilterProjects{min-width:0;}
+#groupFilterProjects+button{flex-shrink:0;}
 /* right-hand side panels: the kept room sits in the page margin, so cards still line up with the page edge */
 @media(min-width:921px){.tasks-col-right,.proj-side,.nt-side{margin-right:-10px;}}
 .task-row.tk-c{cursor:pointer;}
@@ -1405,9 +1413,9 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .projects-wrap.proj-has-side{grid-template-columns:220px minmax(0,1fr) 320px;}
 .projects-wrap.proj-has-side.proj-sidebar-collapsed{grid-template-columns:minmax(0,1fr) 320px;}
 @media(max-width:1180px){.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed){grid-template-columns:minmax(0,1fr) 320px;}.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed) #projSidebar{display:none;}}
-@media(max-width:920px){.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed){grid-template-columns:220px minmax(0,1fr);}.projects-wrap.proj-has-side.proj-sidebar-collapsed{grid-template-columns:minmax(0,1fr);}.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed) #projSidebar{display:block;}.proj-side{position:static;max-height:none;overflow:visible;grid-column:1/-1;}}
+@media(max-width:920px){.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed){grid-template-columns:220px minmax(0,1fr);}.projects-wrap.proj-has-side.proj-sidebar-collapsed{grid-template-columns:minmax(0,1fr);}.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed) #projSidebar{display:flex;}.proj-side{position:static;max-height:none;overflow:visible;grid-column:1/-1;}}
 @media(max-width:700px){.projects-wrap.proj-has-side:not(.proj-sidebar-collapsed),.projects-wrap.proj-has-side.proj-sidebar-collapsed{grid-template-columns:minmax(0,1fr);}}
-@media(min-width:921px) and (max-width:1180px){.projects-wrap.proj-has-side .proj-main-toolbar{display:block;}.projects-wrap.proj-has-side.proj-nav-open #projSidebar{display:block!important;position:fixed;top:0;left:0;bottom:0;width:260px;z-index:850;border-radius:0;overflow-y:auto;box-shadow:2px 0 12px rgba(0,0,0,.25);}.projects-wrap.proj-has-side.proj-nav-open ~ #projSidebarBackdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:800;}}
+@media(min-width:921px) and (max-width:1180px){.projects-wrap.proj-has-side .proj-main-toolbar{display:block;}.projects-wrap.proj-has-side.proj-nav-open #projSidebar{display:flex!important;position:fixed;top:0;left:0;bottom:0;width:260px;z-index:850;border-radius:0;overflow-y:auto;box-shadow:2px 0 12px rgba(0,0,0,.25);}.projects-wrap.proj-has-side.proj-nav-open ~ #projSidebarBackdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:800;}}
 .tk-qprev{margin:0 16px 10px;}
 .nt-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;}
 .nt-wrap.has-side{grid-template-columns:minmax(0,1fr) 340px;}
@@ -2375,7 +2383,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.4</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.5</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2383,7 +2391,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.4%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.5%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6367,7 +6375,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.4.4';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.4.5';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{

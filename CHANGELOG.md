@@ -5,6 +5,17 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.5] — 2026-12-14
+
+### Fixed
+- **Project list card on the Projects tab.**
+  - Only the list of projects scrolls now. The header, search box and group filter stay in place at the top.
+  - The scrollbar no longer covers the card's rounded corners.
+  - The list keeps the same space on both sides, so it looks even whether or not it scrolls. The selected project is shown as a rounded highlight.
+  - The search box and the Manage button line up on the right. A long group name no longer pushes Manage out of line.
+
+---
+
 ## [1.4.4] — 2026-12-14
 
 ### Fixed
