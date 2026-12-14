@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.4] — 2026-12-14
+
+### Fixed
+- **Side panels no longer change width when their scrollbar appears.** The To Do task details, the Projects side panel and project list, the Notes side panel and the Plan Day editor now always keep room for a thin scrollbar. Their cards stay the same size whether the panel scrolls or not. On wide screens, the right-hand panels sit slightly into the page margin, so their cards still line up with the right edge of the page.
+
+---
+
 ## [1.4.3] — 2026-12-14
 
 ### Fixed
