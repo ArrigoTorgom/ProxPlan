@@ -5,6 +5,29 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.3] — 2026-12-14
+
+### Fixed
+- **Timesheet header on narrower screens stays on one line.** The week total ("Week 51 · 0h of 40h logged") no longer drops onto a second line. The hidden Today button no longer takes up space when you're already on today. If the day summary is too long to fit, it is shortened with "…", and hovering over it shows the full text.
+
+---
+
+## [1.4.2] — 2026-12-14
+
+### Changed
+- **Timesheet week strip scrolls continuously.** The five days stay where they are while you step through them with ‹ and ›. The strip only slides on, one day at a time, when you step past either end. Going from Sunday to Monday no longer jumps to the next Mon–Fri; it shows Thu–Mon. Picking a date further away, or pressing Today, starts again from that week's Mon–Fri.
+- The week total follows the selected day's week.
+
+---
+
+## [1.4.1] — 2026-12-14
+
+### Changed
+- **Timesheet week strip always shows five days.** Moving onto a Saturday or Sunday no longer adds a sixth or seventh card and squeezes the strip. Instead, the strip slides along one day: Saturday shows Tue–Sat and Sunday shows Wed–Sun, with Monday sliding out on the left. Weekdays always show Mon–Fri.
+- The week total ("Week 51 · 0h of 40h logged") always covers the whole Monday–Sunday week, whichever five days are showing.
+
+---
+
 ## [1.4.0] — 2026-12-14
 
 ### Added
