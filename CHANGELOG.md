@@ -5,6 +5,22 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.11] — 2026-12-15
+
+### Fixed
+- **Only one note editor on the page at a time.** A note left open on Notes stayed on the page, hidden, so opening a note on Projects put a second copy of the editor's boxes on the page. It worked only because of the order the two copies happened to sit in. Leaving Notes now closes its board, as To Do and Projects already did, and it's redrawn when you come back.
+- **An edit in progress is saved before a panel is cleared.** When switching tabs empties a panel, any box you were still typing in is finished first, so its change is saved.
+
+---
+
+## [1.4.10] — 2026-12-15
+
+### Fixed
+- **Adding subtasks could stop working until you reloaded.** If you had opened a task on To Do and then opened a task on Projects (or the other way round), pressing Enter in the "+ Add subtask" box did nothing. The app was reading the hidden copy of the task details on the other tab. Only one copy is kept now, and the box reads what you typed.
+- **"Waiting on" could save the wrong name or chase date** in the same situation, for the same reason. Fixed the same way.
+
+---
+
 ## [1.4.9] — 2026-12-14
 
 ### Changed

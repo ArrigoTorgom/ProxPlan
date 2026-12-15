@@ -2330,7 +2330,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.9</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.11</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2338,7 +2338,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.9%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.11%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -2553,8 +2553,9 @@ function switchTab(tab){
   if(!featTabOk(tab))tab='planner';
   var prevTab=currentTab;
   if(prevTab==='tracker')saveDraft();
-  if(prevTab==='tasks'&&tab!=='tasks'){var tgc=document.getElementById('taskGroupsContainer');if(tgc)tgc.innerHTML='';}
-  if(prevTab==='projects'&&tab!=='projects'){var pd=document.getElementById('projDetail');if(pd)pd.innerHTML='';}
+  if(prevTab==='tasks'&&tab!=='tasks'){var tgc=document.getElementById('taskGroupsContainer');if(tgc){blurWithin(tgc);tgc.innerHTML='';}}
+  if(prevTab==='projects'&&tab!=='projects'){var pd=document.getElementById('projDetail');if(pd){blurWithin(pd);pd.innerHTML='';}}
+  if(prevTab==='notes'&&tab!=='notes'){var nb=document.getElementById('ntBoard');if(nb){blurWithin(nb);nb.innerHTML='';}} // its open editor has fixed ids that Projects also uses
   currentTab=tab;
   if(prevTab!==tab){if(_ntSel)ntPrune(_ntSel);_tkSel='';_ntSel='';}
   document.body.classList.remove('tab-planner','tab-tasks','tab-tracker');
@@ -6347,7 +6348,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.4.9';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.4.11';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -7691,8 +7692,8 @@ function tkSetMode(id,mode){
   else if(mode==='keep')tkUpdate(id,{today:today,persist:true,someday:false});
   else tkUpdate(id,{someday:true,today:'',persist:false});
 }
-function tkSetWait(id){
-  var w=(document.getElementById('tkWw')||{}).value||'',d=(document.getElementById('tkWd')||{}).value||'';
+function tkSetWait(id,box){
+  var g=(box&&box.parentNode)||document,w=(g.querySelector('#tkWw')||{}).value||'',d=(g.querySelector('#tkWd')||{}).value||'';
   w=w.trim();
   tkUpdate(id,{waiting:w?{who:w,follow:d}:undefined});
 }
@@ -7708,8 +7709,8 @@ function tkSubs(id,fn,focusAdd){
   _refreshTaskViews();renderPlannerTasks();
   if(focusAdd){var i=document.getElementById('tkSubAdd');if(i)i.focus();}
 }
-function tkSubAdd(id){
-  var inp=document.getElementById('tkSubAdd'),v=inp?inp.value.trim():'';
+function tkSubAdd(id,box){
+  var inp=box||document.getElementById('tkSubAdd'),v=inp?inp.value.trim():'';
   if(!v)return;
   tkSubs(id,function(c){c.subtasks.push(tkSubNew(v));},true);
 }
@@ -7891,11 +7892,11 @@ function tkDetailHtml(t){
     +(tkSpent(t.id).n?'<div class="tk-spent">'+tkSpentText(tkSpent(t.id))+(t.est>0&&!t.done?' &middot; '+tkFmtH(tkLeft(t))+' left':'')+'</div>':'')
     +(t.done?'<div class="tk-g2"><label>Took (h)<input type="number" min="0" step="0.25" placeholder="'+(tkSpent(t.id).h>0?Math.round(tkSpent(t.id).h*100)/100:'')+'" value="'+(t.actual>0?t.actual:'')+'" onchange="tkSetNum(\''+id+'\',\'actual\',this.value)"></label><span></span></div>':'')
     +'<div class="tk-l">Today list'+(t.someday?' <em>(parked as Someday)</em>':'')+'</div><div class="tk-seg">'+seg+'</div>'
-    +'<div class="tk-l">Waiting on</div><div class="tk-g2"><input type="text" id="tkWw" placeholder="Name" value="'+escH(w.who)+'" onchange="tkSetWait(\''+id+'\')"><input type="date" id="tkWd" value="'+escH(w.follow||'')+'" title="Chase on" onchange="tkSetWait(\''+id+'\')"></div>'
+    +'<div class="tk-l">Waiting on</div><div class="tk-g2"><input type="text" id="tkWw" placeholder="Name" value="'+escH(w.who)+'" onchange="tkSetWait(\''+id+'\',this)"><input type="date" id="tkWd" value="'+escH(w.follow||'')+'" title="Chase on" onchange="tkSetWait(\''+id+'\',this)"></div>'
     +'<div class="tk-l">Subtasks'+(subs.length?'<span style="float:right">'+sd+' of '+subs.length+'</span>':'')+'</div>'
     +(subs.length?'<div class="tk-pb"><div style="width:'+Math.round(sd/subs.length*100)+'%"></div></div>':'')
     +subHtml
-    +'<input type="text" id="tkSubAdd" class="tk-subadd" placeholder="+ Add subtask (end with ~2h to estimate it)" onkeydown="if(event.key===\'Enter\')tkSubAdd(\''+id+'\')">'
+    +'<input type="text" id="tkSubAdd" class="tk-subadd" placeholder="+ Add subtask (end with ~2h to estimate it)" onkeydown="if(event.key===\'Enter\')tkSubAdd(\''+id+'\',this)">'
     +tkRelHtml(t)
     +'<div class="tk-l" style="margin-top:8px">Notes</div><textarea id="tkNotes" rows="4" placeholder="Context, links, details&hellip;" onchange="tkSetNotes(\''+id+'\',this.value)">'+escH(t.notes||'')+'</textarea>'
     +tkNotesHtml(id)
@@ -9741,6 +9742,7 @@ function tkOutlookHtml(){
   return h+'</div>';
 }
 function renderTaskSide(){
+  blurWithin(document.getElementById(currentTab==='projects'?'taskSide':'projSide')); // save a pending edit in the other copy first
   var t=_tkSel?tkTask(_tkSel):null;
   if(_tkSel&&!t)_tkSel='';
   if(currentTab==='projects'){
@@ -9750,12 +9752,14 @@ function renderTaskSide(){
     if(_ntSel&&!nn)_ntSel='';
     if(nn&&nn.project!==_selectedProject){nn=null;_ntSel='';}
     if(t&&t.project!==_selectedProject){t=null;_tkSel='';}
+    var ot=document.getElementById('taskSide');if(ot&&ot.innerHTML){blurWithin(ot);ot.innerHTML='';} // one details panel at a time: its inputs have fixed ids
     pe.innerHTML=t?tkDetailHtml(t):tkOutlookHtml();
     if(pw)pw.classList.add('proj-has-side');
     return;
   }
   var el=document.getElementById('taskSide');
   if(!el)return;
+  var op=document.getElementById('projSide');if(op&&op.innerHTML){blurWithin(op);op.innerHTML='';}
   el.innerHTML=t?tkDetailHtml(t):tkOutlookHtml();
 }
 var _tmcNow=new Date();
@@ -12097,6 +12101,7 @@ function saveSubtaskEdit(taskId,subId,inputId){
 }
 function cancelSubtaskEdit(subId){delete _subtaskEditOpen[subId];_refreshTaskViews();}
 var _taskSortMode='urgency';
+function blurWithin(el){var a=document.activeElement;if(el&&a&&a!==document.body&&el.contains(a))a.blur();}
 function _refreshTaskViews(){if(currentTab==='tasks')renderTasksPanel();if(currentTab==='projects'&&_selectedProject)renderProjectsTab();}
 function _bindSubtaskInput(id){requestAnimationFrame(function(){var inp=document.getElementById('sta_'+id);if(!inp)return;inp.focus();inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();addSubtask(id,'sta_'+id);}if(e.key==='Escape'){_subtaskAddOpen[id]=false;_refreshTaskViews();}};});}
 function openSubtaskAdd(id){_subtaskAddOpen[id]=true;_refreshTaskViews();_bindSubtaskInput(id);}
