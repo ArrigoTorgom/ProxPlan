@@ -1266,9 +1266,14 @@ button.tk-chip:hover{border-color:var(--primary);color:var(--primary);}
 .tk-pb div{height:100%;background:var(--primary);}
 .tk-sub{display:flex;align-items:center;gap:7px;padding:1px 0;}
 .tk-side .tk-sub:not(.tk-rel){position:relative;}
-.tk-subact{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;gap:7px;padding-left:22px;background:linear-gradient(to right,transparent,var(--card) 18px);opacity:0;pointer-events:none;transition:opacity .12s;}
+.tk-side input.tk-subin{text-overflow:ellipsis;}
+.tk-subend{position:relative;display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.tk-subend.e{margin-left:-7px;}
+.tk-subact{position:absolute;right:100%;top:50%;transform:translateY(-50%);height:26px;display:flex;align-items:center;gap:2px;padding:0 3px 0 20px;background:linear-gradient(to right,transparent,var(--card) 16px);opacity:0;pointer-events:none;transition:opacity .12s;}
 .tk-sub:hover .tk-subact{opacity:1;pointer-events:auto;}
-.tk-sub .tk-subin:focus~.tk-subact{opacity:0;pointer-events:none;}
+.tk-sub .tk-subin:focus~.tk-subend .tk-subact{opacity:0;pointer-events:none;}
+.tk-subplus{padding:0 3px;border:none;background:none;color:var(--muted);font-size:11px;line-height:1;white-space:nowrap;cursor:pointer;}
+.tk-subplus:hover{color:var(--primary);text-decoration:underline;}
 .tk-side input.tk-subin{flex:1;min-width:0;width:auto;border:1px solid transparent;background:transparent;margin:0;padding:3px 4px;}
 .tk-side input.tk-subin:hover{border-color:var(--border);}
 .tk-side input.tk-subin.done{text-decoration:line-through;color:var(--muted);}
@@ -2334,7 +2339,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.12</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.14</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2342,7 +2347,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.12%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.14%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -6354,7 +6359,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.4.12';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.4.14';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -7541,6 +7546,15 @@ function tkSubEstHtml(id,s){
   if(s.done)return s.est>0?'<span class="tk-est">~'+tkFmtH(s.est)+'</span>':'';
   return'<span class="tk-est tk-click'+(s.est>0?'':' tk-add')+'" onclick="event.stopPropagation();tkOpenSubEstMenu(event,\''+id+'\',\''+s.id+'\')" title="Subtask estimate">'+(s.est>0?'~'+tkFmtH(s.est):'+ est')+'</span>';
 }
+// one "+" per subtask row: estimate, plan time, make it a task (the sub-menus open from the same button)
+function tkSubMore(e,id,sid){
+  var t=tkTask(id),s=t&&(t.subtasks||[]).filter(function(x){return x.id===sid;})[0];if(!s)return;
+  var ev={stopPropagation:function(){},currentTarget:e.currentTarget},it=[];
+  if(!s.done)it.push({n:s.est>0?'Change estimate':'Estimate',h:s.est>0?'~'+tkFmtH(s.est):'',fn:function(){tkOpenSubEstMenu(ev,id,sid);}});
+  if(!s.done&&featOn('planday'))it.push({n:'Plan time',h:'',fn:function(){tkOpenSubPlanMenu(ev,id,sid);}});
+  it.push({n:'Make it a task',h:'',fn:function(){tkPromote(id,sid);}});
+  tkMenu(e,'m'+sid,it);
+}
 function tkOpenSubEstMenu(e,id,sid){
   var t=tkTask(id),s=t&&(t.subtasks||[]).filter(function(x){return x.id===sid;})[0];if(!s)return;
   var set=function(v){return function(){tkSubEst(id,sid,v);};};
@@ -7887,8 +7901,8 @@ function tkDetailHtml(t){
   var _se=subs.some(function(s){return s.est>0;}),_ps=tkPlanIndex().subs||{};
   var subHtml=subs.map(function(s){
     return'<div class="tk-sub"><span class="subtask-cb'+(s.done?' done':'')+'" onclick="tkSubToggle(\''+id+'\',\''+s.id+'\')">'+(s.done?'&#10003;':'')+'</span><input type="text" class="tk-subin'+(s.done?' done':'')+'" value="'+escH(s.title)+'" onchange="tkSubRename(\''+id+'\',\''+s.id+'\',this.value)">'
-      +(function(){var eh=tkSubEstHtml(id,s),ph=tkSubPlanHtml(id,s,_ps),ad=function(h){return h.indexOf(' tk-add')>=0;};
-        return(ad(eh)?'':eh)+(ad(ph)?'':ph)+'<span class="tk-subact">'+(ad(eh)?eh:'')+(ad(ph)?ph:'')+'<button class="nt-mk" onclick="tkPromote(\''+id+'\',\''+s.id+'\')" title="Make this subtask a task of its own">+ Task</button><button class="tk-subdel" onclick="tkSubDel(\''+id+'\',\''+s.id+'\')" title="Remove">&times;</button></span>';})()+'</div>';
+      +(function(){var eh=tkSubEstHtml(id,s),ph=tkSubPlanHtml(id,s,_ps),ad=function(h){return h.indexOf(' tk-add')>=0;},ch=(ad(eh)?'':eh)+(ad(ph)?'':ph);
+        return'<span class="tk-subend'+(ch?'':' e')+'">'+ch+'<span class="tk-subact"><button type="button" class="tk-subplus" onclick="tkSubMore(event,\''+id+'\',\''+s.id+'\')" title="Estimate, plan time or make it a task">+ plan</button><button type="button" class="tk-subdel" onclick="tkSubDel(\''+id+'\',\''+s.id+'\')" title="Remove">&times;</button></span></span>';})()+'</div>';
   }).join('');
   var seg=[['off','Off'],['today','Today'],['keep','Keep']].map(function(m){return'<button class="'+(mode===m[0]&&!t.someday?'on':'')+'" onclick="tkSetMode(\''+id+'\',\''+m[0]+'\')">'+m[1]+'</button>';}).join('');
   var w=t.waiting||{who:'',follow:''};

@@ -5,6 +5,24 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.14] — 2026-12-15
+
+### Changed
+- **The subtask "+" button is now a "+ plan" link.** It's plain text like the other small links, with no border. It opens the same menu: estimate, plan time, or make it a task.
+
+---
+
+## [1.4.13] — 2026-12-15
+
+### Changed
+- **One "+" button per subtask.** Hovering over a subtask now shows just "+" and ×. The "+" opens a short menu: Estimate (or Change estimate), Plan time, and Make it a task. The hover buttons take half the space they did, so more of the title stays visible.
+
+### Fixed
+- **Subtask estimates can be changed again.** A set estimate (like "~30m") or planned day stays visible at the end of the row and can be clicked to change it. The hover buttons now appear to its left instead of on top of it, which was hiding it and catching the click.
+- **Long subtask titles end in "…"** instead of being cut through the middle of a letter.
+
+---
+
 ## [1.4.12] — 2026-12-15
 
 ### Changed
