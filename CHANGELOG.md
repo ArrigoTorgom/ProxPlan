@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.4.12] — 2026-12-15
+
+### Changed
+- **Subtask titles use the full width.** The "+ est", "+ plan", "+ Task" and remove buttons no longer keep space at the end of each subtask. They now appear over the end of the row when you hover over it. An estimate or planned day that's already set still shows in the row. When a long title scrolls on hover, it now fades out before the buttons instead of running over them.
+
+---
+
 ## [1.4.11] — 2026-12-15
 
 ### Fixed
