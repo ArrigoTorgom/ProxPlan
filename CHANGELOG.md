@@ -5,6 +5,30 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.5.4] — 2026-12-17
+
+### Fixed
+- **Planned time on an archived project now reaches the Timesheet.** If you archived a project before logging a day, its planned blocks had no row to go into, so "Import planned" skipped them and the day came up short. An archived project with planned time on a day now gets its row back, tagged "archived", just like one with hours already logged. Import fills it and Save keeps it.
+
+### Added
+- **Archive asks first when work is outstanding.** If the project still has planned time from today on, planned time on recent days (the last two weeks) not yet on your timesheet, or open tasks, Archive lists them and asks before going ahead. Projects with nothing outstanding archive straight away, as before.
+
+---
+
+## [1.5.3] — 2026-12-17
+
+### Changed
+- **Clearer overtime recoveries help.** The Recoveries panel now explains when to record a recovery: when you're paid out or take a whole day off in lieu. For part of a day off, just log the hours you worked: the short day already comes off your balance, so recording it as well would count it twice.
+
+---
+
+## [1.5.2] — 2026-12-17
+
+### Fixed
+- **The one-off correction also removes the 4h recovery recorded on 10 November 2026.** That recovery only cleared the Friday overtime that 1.5.1 removes, so keeping it took the same 4h off the balance twice. Only that one recovery is removed (matched exactly); every other recovery stays.
+
+---
+
 ## [1.5.1] — 2026-12-17
 
 ### Fixed

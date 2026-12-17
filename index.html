@@ -2339,7 +2339,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.5.1</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.5.4</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2347,7 +2347,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.5.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.5.4%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -5363,6 +5363,11 @@ function archiveProject(name){
   var p=getProjects();
   var idx=p.findIndex(function(x){return x.name===name;});
   if(idx<0)return;
+  var o=projOutstanding(name),ls=[];
+  if(o.ahead>0.004)ls.push('- '+dpHf(o.ahead)+' planned from today on');
+  if(o.unlogged>0.004)ls.push('- '+dpHf(o.unlogged)+' planned on '+o.unloggedDays+' recent day'+(o.unloggedDays===1?'':'s')+' not yet on your timesheet');
+  if(o.tasks)ls.push('- '+o.tasks+' open task'+(o.tasks===1?'':'s'));
+  if(ls.length&&!confirm('"'+name+'" still has:\n'+ls.join('\n')+'\n\nArchive it anyway? Planned time still goes onto your timesheet, tagged as archived.'))return;
   p[idx]=Object.assign({},p[idx],{archived:true});
   saveProjects(p);
   if(_selectedProject===name)_selectedProject=null;
@@ -5494,21 +5499,35 @@ function tsDraftRename(a,b){
     localStorage.setItem('plannerTimeDraft',JSON.stringify(dr));
   }
 }
-// -- Projects archived after time was logged against them: still shown (tagged) on that day's entry so the total adds up and a save keeps them --
+// -- Projects archived after time was logged or planned against them: still shown (tagged) on that day's entry so the total adds up, Import planned has a row to fill and a save keeps them --
 function tsArchNames(date){
   if(!date)return[];
   var d=getDraft(),src=(d&&d.date===date)?d.allocs:null;
   if(!src){var l=getLogsForDate(date);src=l?l.allocs:null;}
-  if(!src)return[];
-  var arch={};
-  getProjects().forEach(function(p){if(p.archived)arch[p.name]=1;});
-  return Object.keys(src).filter(function(k){
+  var arch={},n=0;
+  getProjects().forEach(function(p){if(p.archived){arch[p.name]=1;n++;}});
+  if(!n)return[];
+  var out=Object.keys(src||{}).filter(function(k){
     if(!arch[k])return false;
     var a=src[k]||{};
     var h=(parseFloat(a.hrs)||0)+(parseFloat(a.pct)||0);
     (a.extras||[]).forEach(function(x){h+=(parseFloat(x.hrs)||0)+(parseFloat(x.pct)||0);});
     return h>0;
   });
+  // time planned that day (Plan Day blocks, meetings with a project) on an archived project
+  var pl=dpBlockTotalsForDate(date);
+  Object.keys(pl).forEach(function(k){if(arch[k]&&pl[k].hours>0.004&&out.indexOf(k)<0)out.push(k);});
+  return out;
+}
+// what is still outstanding on a project, asked before archiving it: planned time from today on, planned time on recent days with no timesheet entry, open tasks
+function projOutstanding(name){
+  var td=todayStr(),cut=new Date(td+'T00:00:00');cut.setDate(cut.getDate()-14);cut=cut.toLocaleDateString('en-CA',{timeZone:TZ});
+  var r={ahead:0,unlogged:0,unloggedDays:0,tasks:0},per={};
+  if(featOn('planday')){var tb=lsMemo('tblocks',getTimeBlocksRaw);Object.keys(tb).forEach(function(ds){if(ds<cut)return;(tb[ds]||[]).forEach(function(b){if(b&&!b.away&&b.proj===name&&b.dur>0)per[ds]=(per[ds]||0)+b.dur/60;});});}
+  getManualEvents().forEach(function(e){if(e.proj===name&&e.date>=cut&&e.startTime&&e.endTime){var s=evMinFromTime(e.startTime),en=evMinFromTime(e.endTime);if(en>s)per[e.date]=(per[e.date]||0)+(en-s)/60;}});
+  Object.keys(per).forEach(function(ds){if(ds>=td)r.ahead+=per[ds];else if(featOn('timesheet')&&!getLogsForDate(ds)){r.unlogged+=per[ds];r.unloggedDays++;}});
+  if(featOn('todo'))r.tasks=getTasks().filter(function(t){return t&&t.project===name&&!t.done;}).length;
+  return r;
 }
 function renderAllocGrid(_ad){var p=getVisibleProjects();var _an=tsArchNames(_ad||(document.getElementById('entryDate')||{}).value);window._tsArchKey=_an.join('|');if(_an.length){var _allp=getProjects();_an.forEach(function(_n){var _q=_allp.find(function(x){return x.name===_n;});if(_q)p=p.concat([Object.assign({},_q,{_arch:1})]);});}var grid=document.getElementById('allocGrid');var tr=document.getElementById('totalRow');if(p.length===0){grid.innerHTML='<div class="no-projects">Add projects above to start logging</div>';tr.style.display='none';return;}tr.style.display='flex';grid.innerHTML=p.map(function(proj,i){var n=proj.name;var unit=trackerMode==='pct'?'%':'h';return'<div class="alloc-row'+(proj._arch?' alloc-arch':'')+'" data-project="'+escA(n)+'">'+'<div class="proj-drag-handle"'+(proj._arch?' style="visibility:hidden"':' onmousedown="startProjDrag(event,\''+escA(n)+'\')"')+' title="Drag to reorder">⋮⋮</div>'+(proj._arch?'<span class="alloc-label alloc-label-arch" title="'+escH(n)+' (archived project)"><span class="alloc-lname">'+escH(n)+'</span>'+(proj.code?'<span class="alloc-code">'+escH(proj.code)+'</span>':'')+'<span class="alloc-archtag">archived</span></span>':'<span class="alloc-label" title="'+escH(n)+(proj.code?' ('+escH(proj.code)+')':'')+'">'+escH(n)+(proj.code?'<span class="alloc-code">'+escH(proj.code)+'</span>':'')+'</span>')+'<div class="alloc-lines">'+'<div class="alloc-line">'+'<div class="alloc-act-col">'+
 '<div class="alloc-act-wrap"><input type="text" class="alloc-activity-input" data-project="'+escA(n)+'" placeholder="Activity\u2026" autocomplete="off" oninput="showActDropdown(this)" onfocus="showActDropdown(this)" onkeydown="(function(el,e){if(e.key===\'Tab\'){var dd=el.nextElementSibling;var f=dd&&dd.querySelector(\'.act-opt\');if(f&&dd.classList.contains(\'open\')){e.preventDefault();el.value=f.textContent;dd.classList.remove(\'open\');saveDraft();}}})(this,event)" onblur="(function(el){setTimeout(function(){closeActDropdown(el);},150);})(this)"><div class="act-dropdown"></div></div>'
@@ -6358,7 +6377,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.5.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.5.4';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6505,7 +6524,7 @@ function renderOtBar(){
     +'<button class="btn secondary-btn sm" onclick="otToggle()">'+(_otOpen?'Close':(bal>0?'Clear or recover':'Recoveries'))+'</button>';
   if(!_otOpen){pan.style.display='none';return;}
   pan.style.display='flex';
-  var h='<div class="ot-help">Taken time off in lieu or been paid for overtime? Record the hours recovered and they come off your balance. Your daily overtime badges stay as they were logged.</div>';
+  var h='<div class="ot-help">Paid out, or took a whole day off in lieu? Record the hours here and they come off your balance. Left early or took part of a day off? Just log the hours you worked: the short day already comes off your balance, so don\'t record it here as well.</div>';
   if(bal>0){
     h+='<div class="ot-row"><label>Hours recovered <input type="number" id="otHrs" min="0" max="'+bal+'" step="0.25" value="'+bal+'" style="width:78px"></label>'
       +'<label>On <input type="date" id="otDate" value="'+todayStr()+'"></label>'
@@ -11899,6 +11918,9 @@ function tsWhFix151(){
       l.totalHrs=8;n++;
     });
     if(n)saveLogs(logs);
+    // 1.5.2: the 4h recovery recorded on 10 Nov 2026 only cleared that Friday overtime, so with the overtime gone it would come off twice. Matched by its id.
+    var rec=getOtRec(),keep=rec.filter(function(x){return!(x&&x.id==='ot_mwasqu64'&&x.date==='2026-11-10'&&Number(x.hrs)===4);});
+    if(keep.length!==rec.length)saveOtRec(keep);
   }catch(e){}
 }
 tsWhFix151();
