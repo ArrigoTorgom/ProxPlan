@@ -5,6 +5,29 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.5.1] — 2026-12-17
+
+### Fixed
+- **One-off correction for six early timesheet days.** Six days from June to September 2026 were saved in percentage mode before working hours existed, so no working hours were stored with them. They were being compared with today's hours: the Fridays each counted +1h overtime and two midweek days 0.25h short. They now store the 8h that applied at the time. Only those six entries are changed, and only while they still match exactly; nothing else is affected.
+
+---
+
+## [1.5.0] — 2026-12-17
+
+### Changed
+- **Short days now count against your overtime balance.** If you log fewer hours than a day's working hours, the difference comes off your overtime balance, whether or not you marked the time as a break or out of office in Plan Day. Before, only time marked as away counted, and an unexplained short day was ignored.
+  - Days off are never short: a full day of leave or a public holiday doesn't count. On a half day of leave, booked leave hours count towards the day.
+  - Days you haven't logged are left alone.
+  - This applies to every logged day, including past ones, so your balance may change when you first open this version.
+- **Where you see it:**
+  - The overtime bar now reads "… worked, … short".
+  - The Timesheet total shows "−2h OT" on a short day.
+  - Plan Day shows "−2h overtime" on a booked short day, instead of "2h not booked".
+  - With "Split to working hours" on, the weekly view and export list the hours used to top up short days under "Short days" (previously "Away").
+- Break and out-of-office blocks still show as "away" in Plan Day, but they no longer change the overtime figures on their own.
+
+---
+
 ## [1.4.14] — 2026-12-15
 
 ### Changed

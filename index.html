@@ -2339,7 +2339,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.4.14</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.5.1</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2347,7 +2347,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.4.14%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.5.1%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -4015,11 +4015,12 @@ function dpAwayMin(ds,blocks){
   var iv=dpAwayIvsOf(blocks);
   return(iv.length?dpOverlapMin(iv,wcDaySched(ds).blocks):0)+wcBreakExtraMin(ds);
 }
-// hours of declared away time that count against overtime: only up to what you fell short of the working day by
-function otAwayHrs(ds,worked,wh,blocks){
+// hours a logged day falls short of its working hours: they count against overtime (since 1.5.0; before, only declared away time did).
+// A full day off (leave or a public holiday) is never short; booked leave hours are part of the day's logged total.
+function otAwayHrs(ds,worked,wh){
   if(!ds||!(worked>0)||!(wh>0))return 0;
-  var aw=dpAwayMin(ds,blocks||getBlocksForDate(ds))/60;
-  return aw>0?Math.min(aw,Math.max(0,wh-worked)):0;
+  var lv=leaveDayInfo(ds);if(lv&&lv.len!=='half')return 0;
+  return Math.round(Math.max(0,wh-worked)*100)/100;
 }
 function otAwayOfLog(l){
   var t=0;
@@ -4118,7 +4119,7 @@ function dpWhRender(){
     if(bk.wh>0)h+='<span class="bar" title="Booked hours against your working hours"><i class="w" style="width:'+Math.min(100,bk.hrs/bk.wh*100)+'%"></i></span>';
     h+='<span title="Hours booked on your timesheet. Planned in this view: '+dpHf(st.planned)+'">Booked '+dpHf(bk.hrs)+(bk.wh>0?' of '+dpHf(bk.wh):'')+'</span>';
     if(ot>0.004&&featOn('overtime'))h+='<span class="warn" title="Booked beyond your working hours for the day">'+dpHf(ot)+' overtime</span>';
-    else if(ot<-0.004)h+='<span class="mut">'+dpHf(-ot)+' not booked</span>';
+    else if(ot<-0.004){var _sh=featOn('overtime')?otAwayHrs(dpDate,bk.hrs,bk.wh):0;h+=_sh>0.004?'<span class="neg" title="Booked less than your working hours for the day: the shortfall comes off your overtime balance">-'+dpHf(_sh)+' overtime</span>':'<span class="mut">'+dpHf(-ot)+' not booked</span>';}
     else h+='<span class="mut">fully booked</span>';
   }else if(st.cap>0){
     var open=st.cap-st.planned,wp=Math.min(100,st.workAll/st.cap*100),mp=Math.min(100-wp,st.meetAll/st.cap*100),ap=Math.max(0,Math.min(100-wp-mp,st.away/st.cap*100));
@@ -4131,9 +4132,7 @@ function dpWhRender(){
     h+='<span>'+dpHf(st.planned)+' planned</span>'+(featOn('overtime')?'<span class="warn" title="Planned on a day with no working hours">'+dpHf(st.planned)+' overtime</span>':'');
   }
   if(st.away>0.004){
-    h+='<span class="mut" title="Break and out-of-office time inside your working hours. Not counted as work.'+(featOn('overtime')?' If you end up working less than the day requires, it counts against your overtime balance.':'')+'">'+dpHf(st.away)+' away</span>';
-    var _ng=bk?otAwayHrs(dpDate,bk.hrs,bk.wh,dpBlocks):0;
-    if(_ng>0.004&&featOn('overtime'))h+='<span class="neg" title="You worked less than the day requires, so this away time counts against your overtime balance once the day is on your timesheet">-'+dpHf(_ng)+' overtime</span>';
+    h+='<span class="mut" title="Break and out-of-office time inside your working hours. Not counted as work.">'+dpHf(st.away)+' away</span>';
   }
   var wk=dpWeekStats(dpDate);
   if(wk.cap>0)h+='<span class="mut wk" title="This week (Mon to Sun): booked hours where a day is booked, planned hours for the rest, against your working hours">Week: '+dpHf(wk.planned)+' of '+dpHf(wk.cap)+'</span>';
@@ -5545,7 +5544,7 @@ function updateTotal(){
     if(unit)unit.textContent='h';
     var otRow=document.getElementById('otRow');
     var _ng=(ot>0||!featOn('overtime'))?0:otAwayHrs((document.getElementById('entryDate')||{}).value,grandTotal,wh);
-    if(otRow){otRow.title='';if(ot>0){otRow.style.display='';otRow.textContent='+'+dpHf(ot)+' OT';}else if(_ng>0.004){otRow.style.display='';otRow.textContent='-'+dpHf(_ng)+' OT';otRow.title='Break or out-of-office time, counted against overtime because you worked less than the day requires';}else{otRow.style.display='none';}}
+    if(otRow){otRow.title='';if(ot>0){otRow.style.display='';otRow.textContent='+'+dpHf(ot)+' OT';}else if(_ng>0.004){otRow.style.display='';otRow.textContent='-'+dpHf(_ng)+' OT';otRow.title='Logged less than the working hours for the day: the shortfall comes off your overtime balance';}else{otRow.style.display='none';}}
     num.className='total-num ok';
   }
 }
@@ -6359,7 +6358,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.4.14';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.5.1';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
@@ -6465,7 +6464,7 @@ function renderHistoryReplicon(){
   }
   var out=section(rows,_sp?'Total, working hours':'Total');
   if(otRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="11">Overtime: outside working hours, not for Replicon</td></tr>'+section(otRows,'Total overtime');
-  if(awRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="11">Away: breaks and out of office used to top up short days, not for Replicon</td></tr>'+section(awRows,'Total away',true);
+  if(awRows.length)out+='<tr class="hist-repl-ot-head"><td colspan="11">Short days: hours under the working day, taken from overtime, not for Replicon</td></tr>'+section(awRows,'Total short',true);
   tbody.innerHTML=out;
 }
 // -- Overtime balance: overtime logged on past days, less what has been recovered (time off or paid out) --
@@ -6502,7 +6501,7 @@ function renderOtBar(){
   if(!acc&&!aw&&!list.length){bar.style.display='none';pan.style.display='none';return;}
   bar.style.display='flex';
   bar.innerHTML='<span class="ot-bal">Overtime balance <b>'+(bal>0.004?'+':bal<-0.004?'-':'')+dpHf(Math.abs(bal))+'</b></span>'
-    +'<span class="ot-sub">'+dpHf(acc)+' worked'+(aw>0?', '+dpHf(aw)+' away':'')+(rec>0?', '+dpHf(rec)+' recovered':'')+'</span>'
+    +'<span class="ot-sub">'+dpHf(acc)+' worked'+(aw>0?', '+dpHf(aw)+' short':'')+(rec>0?', '+dpHf(rec)+' recovered':'')+'</span>'
     +'<button class="btn secondary-btn sm" onclick="otToggle()">'+(_otOpen?'Close':(bal>0?'Clear or recover':'Recoveries'))+'</button>';
   if(!_otOpen){pan.style.display='none';return;}
   pan.style.display='flex';
@@ -11887,6 +11886,22 @@ function tsDraftFix(){
   }catch(e){}
 }
 tsDraftFix();
+// One-off correction (1.5.1): these percentage-mode days were saved before working hours existed, so none were stored and they were compared with
+// today's hours (Fridays +1h overtime, Wed/Thu 0.25h short). Store the 8h that applied then. Only an entry that still matches exactly is touched;
+// it runs at every start but changes nothing once corrected, so a device still on an older version cannot bring the gap back for good.
+function tsWhFix151(){
+  try{
+    var D={'2026-06-05':1,'2026-06-19':1,'2026-08-27':1,'2026-08-28':1,'2026-09-04':1,'2026-09-09':1},logs=getLogs(),n=0;
+    logs.forEach(function(l){
+      if(!D[l.date]||l.mode!=='pct'||(l.totalHrs!=null&&l.totalHrs!==''))return;
+      var t=0;Object.values(l.allocs||{}).forEach(function(a){t+=parseFloat(a.hrs)||0;(a.extras||[]).forEach(function(x){t+=parseFloat(x.hrs)||0;});});
+      if(Math.abs(t-8)>0.001)return;
+      l.totalHrs=8;n++;
+    });
+    if(n)saveLogs(logs);
+  }catch(e){}
+}
+tsWhFix151();
 // Restore any draft for today on load
 (function(){applyDraftOrLog(todayStr());})();
 applyFeatures();renderFeaturesSettings();setTimeout(featFirstRun,700);
@@ -12203,7 +12218,7 @@ function weekBounds(wn,yr){var jan4=new Date(yr,0,4);var dow=(jan4.getDay()+6)%7
 function fmtShort(d){var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}
 function _fmtH(v){var s=parseFloat(v.toFixed(2));return s===0?'':String(s);}
 var _exportSelectedWeeks={};
-// split=true fits each day to its working hours: hours beyond them move into otRows; a short day is topped up by the away time recorded in Plan Day (otAwayHrs, capped at the shortfall), kept in awRows. Both are shared out across that day's lines in proportion
+// split=true fits each day to its working hours: hours beyond them move into otRows; a short day is topped up to its working hours (otAwayHrs, the shortfall, taken from overtime), kept in awRows. Both are shared out across that day's lines in proportion
 function computeExportWeeks(split){
   var logs=getLogs();
   var weeks={};
@@ -12305,7 +12320,7 @@ function exportByWeek(){
     var _awr=Object.values(w.awRows||{}).sort(function(a,b){return a.proj.localeCompare(b.proj)||a.activity.localeCompare(b.activity);});
     if(_awr.length){
       var _neg=function(v){var s=_fmtH(v);return s?'-'+s:'';};
-      out.push(lead('Away: breaks and out of office used to top up short days, not for Replicon','','','','').concat(dayHdrs).concat(['Total']));
+      out.push(lead('Short days: hours under the working day, taken from overtime, not for Replicon','','','','').concat(dayHdrs).concat(['Total']));
       _awr.forEach(function(r){
         var avals=days.map(function(d){return _neg(r.days[isoStr(d)]||0);});
         var atotal=Object.values(r.days).reduce(function(s,v){return s+v;},0);
@@ -12332,7 +12347,7 @@ function exportByWeek(){
       <label class="export-opt">
         <input type="radio" name="exportMode" value="week" onchange="toggleExportWeekPicker()">
         <div><div class="export-opt-title">By Week — Replicon</div>
-        <div class="export-opt-desc">One row per project entry, grouped by ISO week (e.g. Week 28: 6 Jul – 10 Jul 2026) — easy to copy into Replicon week by week. Includes a Code column when your projects have a Project / Tender Code</div><div class="export-opt-desc" id="exportOtNote" style="display:none;color:var(--primary);margin-top:4px">Split to working hours is on: the weekly rows are fitted to each day's working hours. Hours beyond them are listed in an Overtime block, and breaks or out-of-office time used to top up short days in a negative Away block, under each week.</div></div>
+        <div class="export-opt-desc">One row per project entry, grouped by ISO week (e.g. Week 28: 6 Jul – 10 Jul 2026) — easy to copy into Replicon week by week. Includes a Code column when your projects have a Project / Tender Code</div><div class="export-opt-desc" id="exportOtNote" style="display:none;color:var(--primary);margin-top:4px">Split to working hours is on: the weekly rows are fitted to each day's working hours. Hours beyond them are listed in an Overtime block, and the hours used to top up short days (taken from overtime) in a negative Short days block, under each week.</div></div>
       </label>
     </div>
     <div id="exportWeekPicker" style="display:none;margin-top:4px">
