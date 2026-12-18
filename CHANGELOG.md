@@ -5,6 +5,14 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.5.5] — 2026-12-18
+
+### Fixed
+- **Booking leave no longer hides the day's plan on This Week.** A day card only lists planned blocks until time is logged. Booking leave writes the leave hours into the day's timesheet, so a half day of leave hid the morning's plan. Booked leave alone no longer counts as logged, and the plan stays listed until you log project hours.
+- **No overwrite question when you save work onto a day with booked leave.** Saving asked "An entry for this date already exists. Overwrite it?", because the leave had created the entry. Nothing was lost by saying OK, since the leave line is part of the save, but the question was confusing. It's skipped when the existing entry holds only booked leave, and still asked when it has logged time.
+
+---
+
 ## [1.5.4] — 2026-12-17
 
 ### Fixed

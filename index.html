@@ -2339,7 +2339,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
 </div>
   <div class="card" style="margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.5.4</span>
+      <span style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-light);border:1px solid var(--primary);border-radius:20px;padding:2px 10px;letter-spacing:.04em" id="appVerBadge">V1.5.5</span>
       <span style="font-size:11px;color:var(--muted)">ProXPlan</span>
       <a href="#" onclick="event.preventDefault();pwaManualCheck()" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Check for updates</a>
       <a href="https://github.com/ArrigoTorgom/proxplan/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--border)">Changelog ↗</a>
@@ -2347,7 +2347,7 @@ body:not(.app-light) .sync-btn.sw-go{background:#dc2626;border-color:#dc2626;col
     <div style="display:flex;gap:6px;align-items:center">
       <button class="btn secondary-btn sm" onclick="startTour()">&#x1F9ED; Take the tour</button>
       <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Feature%20Request" class="btn secondary-btn sm" style="text-decoration:none">💡 Request a feature</a>
-      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.5.4%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
+      <a href="mailto:AFadda@proxawater.com?subject=ProXPlan%20Bug%20Report&body=Version%3A%20V1.5.5%0ADescribe%20the%20bug%3A%0A" class="btn secondary-btn sm" style="text-decoration:none">🐛 Report a bug</a>
     </div>
   </div>
 </div>
@@ -3350,7 +3350,7 @@ function renderCalendarEvents(events){
     if(_lv)parts.push(leavePillHtml(date,_lv));
     var _blks=getBlocksForDate(date).filter(function(b){return!b.away;});
     var _logForBlks=featOn('timesheet')?getLogsForDate(date):null;
-    var _hasLoggedHrs=_logForBlks&&Object.keys(_logForBlks.allocs).length>0;
+    var _lpN=(getLeaveProject()||{}).name,_hasLoggedHrs=_logForBlks&&Object.keys(_logForBlks.allocs).some(function(k){if(k===_lpN)return false;var a=_logForBlks.allocs[k]||{};return(parseFloat(a.hrs)||0)+(parseFloat(a.pct)||0)>0||(a.extras||[]).some(function(x){return(parseFloat(x.hrs)||0)+(parseFloat(x.pct)||0)>0;});}); // booked leave alone does not count: the plan still shows
     if(_blks.length>0&&!_hasLoggedHrs){
       parts.push(calCatHead('planned','Planned',_blks.length,date));
       if(!_dc.planned)_blks.slice().sort(function(a,b){return a.start-b.start;}).forEach(function(b){
@@ -5744,7 +5744,8 @@ function saveEntry(){
   var logs=getLogs();
   var ex=logs.findIndex(function(l){return l.date===date;});
   var entry={date:date,mode:trackerMode,totalHrs:trackerMode==='hrs'?totalHrs:null,allocs:allocs,notes:notes,saved:Date.now()};
-  if(ex>=0){if(!confirm('An entry for this date already exists. Overwrite it?'))return;logs[ex]=entry;}
+  // an entry holding only booked leave is not asked about: the leave line is part of this save anyway
+  if(ex>=0){var _lpS=(getLeaveProject()||{}).name,_lvOnly=Object.keys(logs[ex].allocs||{}).every(function(k){return k===_lpS;});if(!_lvOnly&&!confirm('An entry for this date already exists. Overwrite it?'))return;logs[ex]=entry;}
   else logs.push(entry);
   logs.sort(function(a,b){return b.date.localeCompare(a.date);});
   saveLogs(logs);
@@ -6377,7 +6378,7 @@ if(window.showDirectoryPicker){
 }
 
 // Version-update one-time reminder
-(function(){var V='V1.5.4';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
+(function(){var V='V1.5.5';var sv=localStorage.getItem('plannerSeenVersion');if(sv!==V){var ra=JSON.parse(localStorage.getItem('plannerReminders')||'[]');if(!ra.find(function(r){return r.id==='version-update';})){ra.push({id:'version-update',title:'New features! Open Settings > Changelog to see what\'s new.',recur:'none',date:(function(){var d=new Date();return d.toLocaleDateString('en-CA',{timeZone:'Africa/Johannesburg'});})(),dismissedDates:[]});}localStorage.setItem('plannerReminders',JSON.stringify(ra));localStorage.setItem('plannerSeenVersion',V);}})();
 var _simpleLog=(function(){try{return localStorage.getItem('plannerSimpleLog')==='1';}catch(e){return false;}})();
 var _firstDow=(function(){
   try{
