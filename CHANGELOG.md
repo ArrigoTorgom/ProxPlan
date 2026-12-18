@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` — patches (1.0.x) are bug fixes and sma
 
 ---
 
+## [1.5.6] — 2026-12-18
+
+### Fixed
+- **No misleading "−OT" under the subtotal on a leave day.** The form clears after a save. On a day with half-day leave, the cleared form still held the leave hours, so it showed "−4h OT" even though the saved day was complete. The badge now shows only once there's work in the form, and works as before from then on.
+
+---
+
 ## [1.5.5] — 2026-12-18
 
 ### Fixed
